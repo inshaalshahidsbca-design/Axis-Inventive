@@ -1,0 +1,62 @@
+/* Portfolio filters ("Choose your perspective"): one row of round filters that drifts on its own
+   (portfolio-filters.js), arrows above, selected filter blue in both themes. */
+
+/* Arrow bar above the row. */
+.filter-rail-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.filter-rail-label { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--surface-text); opacity: .8; }
+.filter-rail-arrows { display: flex; gap: 10px; }
+html body .filter-rail-arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--surface-line); background: var(--surface-card); color: var(--surface-text) !important; font-size: 18px; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .2s; }
+html body .filter-rail-arrow:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) {
+  html body .filter-rail-arrow:not(:disabled):hover { background: #175cd3 !important; border-color: #175cd3 !important; color: #fff !important; transform: translateY(-2px); }
+}
+html body .filter-rail-arrow:focus-visible { outline: 2px solid #175cd3; outline-offset: 3px; }
+
+/* One scrolling row instead of a wrapped box. */
+html body .all-portfolio .portfolio-filter-buttons,
+html body .portfolio-filter-buttons#portfolio-filter-rail {
+  display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain;
+  padding: 6px 2px 10px; margin: 0; background: transparent !important; border: 0 !important; border-radius: 0;
+  scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+}
+html body .portfolio-filter-buttons#portfolio-filter-rail::-webkit-scrollbar { display: none; }
+
+/* Round pill filters. */
+html body .all-portfolio .portfolio-filter-buttons button,
+html body .portfolio-filter-buttons#portfolio-filter-rail button {
+  flex: 0 0 auto; white-space: nowrap; border-radius: 999px; padding: 12px 22px; min-height: 46px;
+  border: 1px solid var(--surface-line); background: var(--surface-card); font-size: 13px; font-weight: 500;
+  transition: background .2s, border-color .2s, color .2s, box-shadow .2s;
+}
+html body .portfolio-filter-buttons#portfolio-filter-rail button:first-child { margin-left: 24px; }
+html body .portfolio-filter-buttons#portfolio-filter-rail button:last-child { margin-right: 24px; }
+
+/* Selected filter: blue in both themes. */
+html body .portfolio-filter-buttons button[aria-pressed="true"],
+html body .all-portfolio .portfolio-filter-buttons button[aria-pressed="true"] {
+  background: #175cd3 !important;
+  border-color: #175cd3 !important;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow: 0 6px 18px #175cd340;
+}
+html body .portfolio-filter-buttons button[aria-pressed="true"] * { color: #fff !important; }
+
+/* Unselected filters: light blue tint on hover so the selected one stays the strongest. */
+@media (hover: hover) {
+  html body .portfolio-filter-buttons button[aria-pressed="false"]:hover {
+    background: #175cd326 !important;
+    border-color: #175cd3 !important;
+    color: var(--hover-blue, #579bff) !important;
+    box-shadow: none;
+  }
+  html[data-theme="light"] body .portfolio-filter-buttons button[aria-pressed="false"]:hover { color: #175cd3 !important; }
+}
+
+html body .portfolio-filter-buttons button:focus-visible { outline: 2px solid #175cd3; outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .filter-rail-arrow { width: 40px; height: 40px; }
+  html body .portfolio-filter-buttons#portfolio-filter-rail button { padding: 10px 18px; min-height: 42px; }
+}

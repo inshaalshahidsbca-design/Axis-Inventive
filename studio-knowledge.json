@@ -1,0 +1,62 @@
+{
+  "studio": "Axis Inventive",
+  "services": [
+    {
+      "name": "Architecture Visualization",
+      "description": "Hyper-photorealistic 3D interior & exterior renders, lighting studies, and CGI imagery for architects and luxury developers.",
+      "page": "/service-architecture-visualization.html"
+    },
+    {
+      "name": "Realtime Interactive Solutions",
+      "description": "High-performance realtime 3D walkthroughs and interactive architectural simulations powered by Unreal Engine 5.",
+      "page": "/service-realtime-interactive.html"
+    },
+    {
+      "name": "3D Web Configurators",
+      "description": "Zero-install WebGL & Three.js real-time product customizers enabling buyers to customize materials, colors, and features instantly.",
+      "page": "/service-3d-web-configurators.html"
+    },
+    {
+      "name": "3D Animations",
+      "description": "Cinematic camera choreography, promotional commercial animations, architectural fly-throughs, and exploded mechanical views.",
+      "page": "/service-3d-animations.html"
+    },
+    {
+      "name": "Web & Software Development",
+      "description": "Bespoke high-performance web platforms, enterprise software, interactive web portals, and custom API integrations.",
+      "page": "/service-web-software-development.html"
+    },
+    {
+      "name": "360 Virtual Tours",
+      "description": "Interactive spherical panoramas and seamless navigational hotspots for luxury properties, galleries, and resorts.",
+      "page": "/service-360-virtual-tours.html"
+    },
+    {
+      "name": "SEO & Digital Growth",
+      "description": "Data-driven technical SEO, search engine visibility, schema architecture, and conversion rate optimization.",
+      "page": "/service-seo-digital-growth.html"
+    },
+    {
+      "name": "VR Development",
+      "description": "Next-generation spatial computing and fully immersive virtual reality applications built for Apple Vision Pro & Meta Quest.",
+      "page": "/service-vr-development.html"
+    },
+    {
+      "name": "UI / UX Design",
+      "description": "Human-centered digital interfaces, glassmorphic design systems, interactive prototypes, and luxury user experiences.",
+      "page": "/service-ux-ui-design.html"
+    },
+    {
+      "name": "Virtual Staging",
+      "description": "Digitally furnishing and restyling empty or outdated spaces with contemporary designer furniture and decor to accelerate sales.",
+      "page": "/service-virtual-staging.html"
+    }
+  ],
+  "contact": {
+    "email": "info@axisinventive.com",
+    "whatsapp": "https://wa.me/923718064140",
+    "address": "Office # 3, Ground Floor Plot 1, 1-P Shahra-e-Faisal, PECHS Extension Block 6 P.E.C.H.S., Karachi, 74500"
+  },
+  "pricing": "A tailored quote requires a project brief and confirmation from the studio. No fixed prices or timelines are provided.",
+  "portfolio_page": "/portfolio.html"
+}

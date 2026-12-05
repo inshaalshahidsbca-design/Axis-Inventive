@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#06080c">
+  <title>Studio Admin | Axis Inventive</title>
+  <link rel="icon" href="assets/brand/axis-inventive-logo.webp">
+  <script src="admin.js" defer></script>
+  <script src="admin-forms.js" defer></script>
+  <style>
+    :root {
+      --bg: #06080c; --panel: #0d1117cc; --card: #111722; --card-2: #151c29; --line: #ffffff14; --line-2: #ffffff24;
+      --text: #eef2f8; --soft: #9aa6b8; --accent: #4f8cff; --accent-2: #22d3ee; --good: #34d399; --warn: #fbbf24; --bad: #f87171;
+      --grad: linear-gradient(135deg, #4f8cff 0%, #22d3ee 100%); --radius: 18px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font: 15px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(900px 520px at 85% -10%, #4f8cff26, transparent 60%), radial-gradient(700px 480px at -10% 110%, #22d3ee1c, transparent 60%); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: var(--accent); }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* ---------- Login ---------- */
+    #login-view { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .login { width: min(420px, 100%); padding: 36px; border-radius: 26px; background: linear-gradient(180deg, #121a28ee, #0c1119ee); border: 1px solid var(--line-2); box-shadow: 0 30px 80px #00000080, inset 0 1px 0 #ffffff12; backdrop-filter: blur(14px); }
+    .login .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .login .logo { justify-content: space-between; }
+    .logo-crop { position: relative; display: block; flex: none; width: 150px; height: 44px; overflow: hidden; }
+    .logo-crop img { position: absolute; display: block; width: 127.45%; max-width: none; height: auto; left: -13.32%; top: 50%; transform: translateY(-50%); filter: brightness(0) invert(1); }
+    .login .logo b { display: block; font-size: 17px; letter-spacing: .02em; }
+    .login .logo span { font-size: 12px; color: var(--soft); letter-spacing: .14em; text-transform: uppercase; }
+    .login h1 { font-size: 28px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.03em; }
+    .login form { display: grid; gap: 16px; margin-top: 24px; }
+    .login .btn { width: 100%; justify-content: center; min-height: 48px; }
+
+    /* ---------- Layout ---------- */
+    .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+    .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px; padding: 24px 16px; border-right: 1px solid var(--line); background: #0a0e15d9; backdrop-filter: blur(16px); }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 10px 22px; }
+    .brand { justify-content: space-between; }
+    .brand .logo-crop { width: 140px; height: 40px; }
+    .brand > .admin-badge { padding: 3px 8px; border-radius: 999px; border: 1px solid #4f8cff55; color: var(--accent-2) !important; font-weight: 700; font-size: 10px !important; }
+    .brand b { display: block; font-size: 15px; }
+    .brand span { font-size: 11px; color: var(--soft); letter-spacing: .14em; text-transform: uppercase; }
+    .nav-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); padding: 14px 12px 6px; }
+    .tabs { display: contents; }
+    .tabs button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--soft); cursor: pointer; text-align: left; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+    .tabs button svg { width: 18px; height: 18px; flex: none; }
+    .tabs button:hover { background: #ffffff0a; color: var(--text); }
+    .tabs button[aria-selected="true"] { background: linear-gradient(135deg, #4f8cff26, #22d3ee14); border-color: #4f8cff4d; color: var(--text); }
+    .tabs button[aria-selected="true"] svg { color: var(--accent-2); }
+    .tabs .count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--grad); color: #04101f; font-size: 11px; font-weight: 700; text-align: center; }
+    .tabs .count:empty { display: none; }
+    .side-foot { margin-top: auto; display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .side-foot a, .side-foot button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; color: var(--soft); text-decoration: none; background: none; border: 0; cursor: pointer; }
+    .side-foot a:hover, .side-foot button:hover { background: #ffffff0a; color: var(--text); }
+
+    main.content { padding: 34px clamp(18px, 4vw, 48px) 90px; min-width: 0; }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+    .page-head h1 { margin: 0; font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; line-height: 1.1; }
+    .page-head p { margin: 6px 0 0; color: var(--soft); }
+    .hello { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+
+    /* ---------- Building blocks ---------- */
+    .card { border: 1px solid var(--line); background: linear-gradient(180deg, var(--card), #0e131c); border-radius: var(--radius); padding: 22px; margin-bottom: 16px; box-shadow: inset 0 1px 0 #ffffff08; }
+    .card h2, .card h3 { margin-top: 0; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+    .grid .full { grid-column: 1 / -1; }
+    label { display: grid; gap: 7px; font-size: 13px; font-weight: 600; color: #d6dde8; }
+    label small { font-weight: 400; color: var(--soft); }
+    input, select, textarea { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: #0a0e15; transition: border-color .2s, box-shadow .2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px #4f8cff26; }
+    textarea { min-height: 96px; resize: vertical; }
+    input[type="file"] { padding: 9px; font-size: 13px; color: var(--soft); }
+    input[type="file"]::file-selector-button { margin-right: 10px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card-2); color: var(--text); cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; border: 1px solid transparent; background: var(--grad); color: #04101f; cursor: pointer; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px #4f8cff33; transition: transform .2s, box-shadow .2s, background .2s, border-color .2s, color .2s; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 30px #4f8cff4d; }
+    .btn.ghost { background: #ffffff08; color: var(--text); border-color: var(--line-2); box-shadow: none; }
+    .btn.ghost:hover { background: #ffffff12; border-color: #ffffff3d; }
+    .btn.danger { background: transparent; color: var(--bad); border-color: #f8717155; box-shadow: none; }
+    .btn.danger:hover { background: #f871711a; }
+    .btn.small { padding: 7px 13px; font-size: 13px; border-radius: 10px; }
+    .btn:disabled { opacity: .5; cursor: wait; transform: none; }
+    :is(.btn, .tabs button, input, select, textarea):focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+    .muted { color: var(--soft); font-size: 13.5px; }
+    .section-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 6px 0 14px; }
+    .section-head h2 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+    .preview { max-width: 240px; max-height: 150px; border-radius: 12px; margin-top: 8px; display: block; border: 1px solid var(--line); }
+    .progress { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
+    .progress i { display: block; height: 100%; width: 0; background: var(--grad); }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .stat { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(160deg, #141b28, #0d121b); border-radius: var(--radius); padding: 18px 18px 16px; }
+    .stat::after { content: ""; position: absolute; width: 120px; height: 120px; right: -40px; top: -40px; border-radius: 50%; background: radial-gradient(circle, #4f8cff2e, transparent 70%); }
+    .stat b { display: block; font-size: 32px; line-height: 1.1; letter-spacing: -.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stat span { font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* Overview */
+    .overview-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .quick button { display: grid; gap: 4px; text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: #ffffff05; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+    .quick button:hover { border-color: #4f8cff66; background: #4f8cff12; transform: translateY(-2px); }
+    .quick b { font-size: 14px; }
+    .quick span { font-size: 12.5px; color: var(--soft); }
+
+    /* Connections */
+    .conn-list { display: grid; gap: 10px; }
+    .conn { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: #ffffff05; }
+    .conn .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #ffffff0d; flex: none; }
+    .conn .ico svg { width: 20px; height: 20px; }
+    .conn b { display: block; font-size: 14.5px; }
+    .conn small { color: var(--soft); font-size: 12.5px; overflow-wrap: anywhere; }
+    .badge { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+    .badge.on { color: var(--good); background: #34d3991a; border: 1px solid #34d39940; }
+    .badge.off { color: var(--warn); background: #fbbf241a; border: 1px solid #fbbf2440; }
+    .steps { margin: 10px 0 0; padding-left: 20px; color: var(--soft); font-size: 13.5px; }
+    .steps li { margin: 4px 0; }
+
+    /* Lists */
+    .service-group h3 { margin: 26px 0 10px; font-size: 15px; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+    .project-row { display: flex; gap: 14px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; background: var(--card); transition: border-color .2s; }
+    .project-row:hover { border-color: var(--line-2); }
+    .project-row img, .thumb-empty { width: 96px; height: 60px; object-fit: cover; border-radius: 10px; flex: 0 0 96px; background: var(--card-2); }
+    .project-row .info { flex: 1; min-width: 0; }
+    .project-row strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .project-row .meta { font-size: 12px; color: var(--soft); }
+    .benefit { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; margin-bottom: 8px; align-items: start; }
+    .lead { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; transition: border-color .2s; }
+    .lead:hover { border-color: var(--line-2); }
+    .lead.done { opacity: .55; }
+    .lead-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .lead-head strong { font-size: 16px; }
+    .lead-head a { color: var(--accent-2); text-decoration: none; word-break: break-all; }
+    .lead-head time { margin-left: auto; font-size: 12px; color: var(--soft); }
+    .lead dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; font-size: 14px; }
+    .lead dt { color: var(--soft); }
+    .lead dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-2); background: #22d3ee14; border: 1px solid #22d3ee33; }
+    .lead.done .pill { color: var(--soft); background: transparent; border-color: var(--line-2); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 600; background: #ffffff05; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #ffffff05; }
+    td a { color: var(--accent-2); text-decoration: none; }
+    .client-row { display: grid; grid-template-columns: 110px 1fr 1fr auto; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; background: var(--card); }
+    .client-row img { width: 110px; height: 56px; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+    .client-row > div:first-child:not(:has(img:not([hidden]))) { width: 110px; height: 56px; border-radius: 10px; background: var(--card-2); }
+    .empty { text-align: center; padding: 34px 20px; border: 1px dashed var(--line-2); border-radius: 16px; color: var(--soft); }
+
+    .status { position: fixed; right: 24px; bottom: 24px; padding: 13px 18px; border-radius: 14px; background: #101826; border: 1px solid #34d39955; color: var(--text); font-weight: 600; z-index: 50; max-width: min(420px, calc(100% - 32px)); box-shadow: 0 20px 50px #0009; }
+    .status::before { content: "✓  "; color: var(--good); }
+    .status.error { border-color: #f8717166; }
+    .status.error::before { content: "!  "; color: var(--bad); }
+
+    @media (max-width: 1100px) { .overview-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; }
+      .side { position: sticky; top: 0; z-index: 10; height: auto; flex-direction: row; align-items: center; gap: 6px; padding: 10px 12px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+      .side::-webkit-scrollbar { display: none; }
+      .brand { padding: 0 8px 0 0; }
+      .brand > .admin-badge, .nav-label { display: none; }
+      .brand .logo-crop { width: 96px; height: 32px; }
+      .tabs button { width: auto; white-space: nowrap; padding: 9px 12px; }
+      .side-foot { margin: 0; padding: 0 0 0 6px; border: 0; display: flex; }
+      .side-foot a span, .side-foot button span { display: none; }
+      main.content { padding-top: 24px; }
+    }
+    @media (max-width: 700px) {
+      .grid, .quick { grid-template-columns: 1fr; }
+      .benefit { grid-template-columns: 1fr; }
+      .project-row { flex-wrap: wrap; }
+      .client-row { grid-template-columns: 1fr; }
+      .lead dl { grid-template-columns: 1fr; } .lead dt { margin-top: 6px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .status { left: 16px; right: 16px; bottom: 16px; }
+    }
+  
+  .case-picker { display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+  .case-picker label { flex:1; min-width:240px; }
+  .case-card { position:relative; }
+  .case-card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  .case-card-head h2 { margin:0; font-size:18px; }
+  .case-card-head .row { gap:8px; }
+  .slide-list { display:grid; gap:10px; margin-top:6px; }
+  .slide-row { display:grid; grid-template-columns:72px minmax(140px, 220px) 1fr auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--line, #ffffff1a); border-radius:14px; background:#ffffff05; }
+  .slide-row img.thumb { width:72px; height:54px; object-fit:cover; border-radius:8px; background:#ffffff0d; display:block; }
+  .slide-fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:8px; }
+  .slide-fields label { font-size:12px; }
+  .slide-actions { display:flex; gap:6px; }
+  .icon-btn { width:34px; height:34px; padding:0; display:grid; place-items:center; border-radius:10px; }
+  .slide-row > .slide-body { grid-column:1 / -1; grid-row:2; }
+  .slide-row > .slide-actions { grid-column:4; grid-row:1; }
+  .slide-fields input[type=file] { width:100%; }
+  .slide-fields input:not([type=file]) { margin-top:6px; }
+
+  /* ===== Friendlier forms ===== */
+  label { gap: 8px; font-size: 13.5px; color: #e8edf5; letter-spacing: .005em; }
+  label small { display: block; margin-top: -4px; font-size: 12.5px; line-height: 1.45; }
+  input, select, textarea { padding: 12px 15px; font-size: 14.5px; line-height: 1.5; color: var(--text); background: #0b1019; border-color: #ffffff1c; border-radius: 13px; }
+  input:hover, select:hover, textarea:hover { border-color: #ffffff33; }
+  input::placeholder, textarea::placeholder { color: #6b7686; }
+  textarea { min-height: 110px; line-height: 1.6; resize: vertical; }
+  input[readonly] { background: #ffffff05; border-style: dashed; color: var(--soft); font-size: 13px; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239aa4b2' stroke-width='1.8'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+  input[type="file"] { padding: 18px 14px; border: 1.5px dashed #ffffff2b; border-radius: 14px; background: #ffffff04; cursor: pointer; text-align: center; transition: border-color .2s, background .2s; }
+  input[type="file"]:hover { border-color: var(--accent); background: #4f8cff0d; }
+  .grid { gap: 20px 22px; }
+  .card { padding: 26px; }
+  .card > h2 { font-size: 20px; letter-spacing: -.02em; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .char-count { justify-self: end; margin-top: -3px; font-size: 11.5px; font-weight: 500; color: #6b7686; font-variant-numeric: tabular-nums; }
+  .char-count.near { color: var(--warn); }
+  /* Sticky save bar at the bottom of long forms */
+  .form-actions { position: sticky; bottom: 0; z-index: 4; margin: 26px -26px -26px; padding: 16px 26px; border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); background: #0e131cf2; backdrop-filter: blur(10px); }
+  /* List panels keep their Save button in view */
+  [data-panel="cases"] > .page-head, [data-panel="pages"] > .page-head, [data-panel="testimonials"] > .page-head, [data-panel="clients"] > .page-head { position: sticky; top: 0; z-index: 6; margin: -34px calc(-1 * clamp(18px, 4vw, 48px)) 22px; padding: 20px clamp(18px, 4vw, 48px) 16px; background: #06080cf0; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .unsaved-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--warn); background: #fbbf241a; border: 1px solid #fbbf2440; }
+  .unsaved-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .unsaved-pill[hidden] { display: none; }
+  .tabs button.has-unsaved::after { content: ""; width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+  .kbd-hint { font-size: 12px; color: var(--soft); }
+  .kbd-hint kbd { padding: 2px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; font: 600 11px/1 inherit; color: var(--text); }
+  /* List editor ("one per line" fields) */
+  .line-editor { display: grid; gap: 8px; }
+  .line-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; counter-reset: line; }
+  .line-items li { counter-increment: line; display: grid; grid-template-columns: 26px 1fr auto auto auto; align-items: center; gap: 6px; padding: 4px 6px 4px 8px; border: 1px solid #ffffff14; border-radius: 12px; background: #0b1019; transition: border-color .2s; }
+  .line-items li:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px #4f8cff1f; }
+  .line-items li::before { content: counter(line); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: #ffffff0d; font-size: 11px; font-weight: 700; color: var(--soft); }
+  .line-items input { border: 0; background: transparent; padding: 9px 6px; box-shadow: none !important; }
+  .line-items input:focus-visible { outline: none; }
+  .line-btn { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--soft); cursor: pointer; font-size: 14px; opacity: .55; transition: opacity .2s, background .2s, color .2s; }
+  .line-items li:hover .line-btn, .line-items li:focus-within .line-btn { opacity: 1; }
+  .line-btn:hover { background: #ffffff12; color: var(--text); }
+  .line-btn.remove:hover { background: #f871711f; color: var(--bad); }
+  .line-items li:first-child .line-btn.up, .line-items li:last-child .line-btn.down { visibility: hidden; }
+  .line-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .line-add { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; border: 1px dashed #ffffff2e; background: transparent; color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .line-add span { font-size: 16px; line-height: 1; color: var(--accent-2); }
+  .line-add:hover { border-color: var(--accent); background: #4f8cff12; }
+  .line-add:disabled { opacity: .4; cursor: not-allowed; }
+  .line-note { font-size: 11.5px; color: #6b7686; font-variant-numeric: tabular-nums; }
+  /* Case study cards: numbered, with grouped sections */
+  #case-list { counter-reset: case; }
+  .case-card { counter-increment: case; border-left: 3px solid #4f8cff66; }
+  .case-card-head { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .case-card-head h2::before { content: counter(case); display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 12px; border-radius: 9px; background: var(--grad); color: #04101f; font-size: 13px; font-weight: 800; vertical-align: 2px; }
+  .case-card .grid > .full > strong { display: block; margin: 6px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+  .benefit { gap: 10px; padding: 10px; border: 1px solid #ffffff14; border-radius: 14px; background: #ffffff04; }
+  [data-panel="cases"] > .page-head p, [data-panel="pages"] > .page-head p, [data-panel="testimonials"] > .page-head p, [data-panel="clients"] > .page-head p { max-width: 640px; font-size: 13.5px; }
+
+  /* ===== Case study list ===== */
+  #case-list { display: grid; gap: 10px; }
+  .case-row { display: grid; grid-template-columns: 30px 112px minmax(0,1fr) auto; align-items: center; gap: 16px; padding: 12px 14px 12px 12px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, var(--card), #0e131c); transition: border-color .2s, transform .2s; }
+  .case-row:hover { border-color: #4f8cff55; transform: translateY(-1px); }
+  .case-row-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: #ffffff0d; font-size: 12px; font-weight: 800; color: var(--soft); }
+  .case-row img, .case-row .thumb-empty { width: 112px; height: 72px; object-fit: cover; object-position: top; border-radius: 10px; background: var(--card-2); }
+  .case-row-info { min-width: 0; cursor: pointer; display: grid; gap: 4px; }
+  .case-row-info strong { font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .case-row-info span { font-size: 12.5px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .case-row-actions { display: flex; gap: 6px; align-items: center; }
+  .case-row-actions .btn:disabled { opacity: .3; cursor: default; }
+  .case-empty-state { display: grid; justify-items: start; gap: 6px; padding: 34px; border: 1.5px dashed var(--line-2); border-radius: 18px; }
+  .case-empty-state p { margin: 0 0 10px; }
+  @media (max-width: 760px) { .case-row { grid-template-columns: 72px minmax(0,1fr); } .case-row-num { display: none; } .case-row img, .case-row .thumb-empty { width: 72px; height: 54px; } .case-row-actions { grid-column: 1 / -1; justify-content: flex-end; } }
+  /* ===== Full-page editor ===== */
+  html.editor-open { overflow: hidden; }
+  .editor-page { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: radial-gradient(1200px 600px at 70% -10%, #4f8cff14, transparent 60%), var(--bg); animation: editorIn .25s ease; }
+  .editor-page[hidden] { display: none; }
+  @keyframes editorIn { from { opacity: 0; transform: translateY(12px); } }
+  .editor-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 16px clamp(18px, 4vw, 48px); border-bottom: 1px solid var(--line); background: #06080cf2; backdrop-filter: blur(12px); }
+  .editor-heading { flex: 1; min-width: 0; }
+  .editor-heading h1 { margin: 2px 0 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; }
+  .editor-kicker { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 700; }
+  .editor-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 28px; align-items: start; max-width: 1320px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 48px) 80px; }
+  .editor-form .case-card { border-left: 0; margin: 0; }
+  .editor-form .case-card-head { display: none; }
+  .editor-preview { position: sticky; top: 96px; display: grid; gap: 12px; }
+  .pv-card { border: 1px solid var(--line-2); border-radius: 20px; overflow: hidden; background: #0b0d12; box-shadow: 0 30px 60px #0007; }
+  .pv-media { position: relative; aspect-ratio: 16 / 10; background: #111; display: grid; place-items: center; }
+  .pv-media img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .pv-empty { color: var(--soft); font-size: 13px; }
+  .pv-count { position: absolute; right: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: #000a; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .pv-thumbs { display: flex; gap: 6px; padding: 8px 10px 0; }
+  .pv-thumbs:empty { display: none; }
+  .pv-thumbs img { width: 52px; height: 38px; object-fit: cover; border-radius: 6px; opacity: .7; }
+  .pv-body { padding: 18px 20px 22px; }
+  .pv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pv-tags span { padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .pv-body h3 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.02em; line-height: 1.15; }
+  .pv-label { margin: 0 0 4px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--soft); }
+  .pv-body p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.6; color: #c9d1dc; }
+  .pv-body ul { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .pv-body li { position: relative; padding-left: 18px; font-size: 13px; }
+  .pv-body li::before { content: "↗"; position: absolute; left: 0; opacity: .6; }
+  .pv-button { display: inline-block; padding: 9px 16px; border-radius: 999px; background: #fff; color: #0b0b0e; font-size: 12.5px; font-weight: 700; }
+  @media (max-width: 1000px) { .editor-body { grid-template-columns: 1fr; } .editor-preview { position: static; order: -1; } .editor-top .kbd-hint { display: none; } }
+  /* Project + new-service forms open as full pages too */
+  #project-form:not([hidden]), #new-service-form:not([hidden]) { position: fixed; inset: 0; z-index: 60; overflow-y: auto; margin: 0; border: 0; border-radius: 0; padding: 0 max(clamp(18px, 4vw, 48px), calc((100vw - 980px) / 2)) 0; background: radial-gradient(1200px 600px at 70% -10%, #4f8cff14, transparent 60%), var(--bg); animation: editorIn .25s ease; }
+  #project-form > h2, #new-service-form > h2 { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; margin: 0 calc(-1 * max(clamp(18px, 4vw, 48px), calc((100vw - 980px) / 2))) 26px; padding: 18px max(clamp(18px, 4vw, 48px), calc((100vw - 980px) / 2)); border-bottom: 1px solid var(--line); background: #06080cf2; backdrop-filter: blur(12px); font-size: clamp(20px, 2.4vw, 26px); }
+  #project-form .form-actions, #new-service-form .form-actions { margin: 30px calc(-1 * max(clamp(18px, 4vw, 48px), calc((100vw - 980px) / 2))) 0; padding: 16px max(clamp(18px, 4vw, 48px), calc((100vw - 980px) / 2)); border-radius: 0; background: #06080cf2; }
+  .form-back { flex: none; }
+  /* Service form sections, step lists and the Page text panel */
+  .form-section { margin: 18px 0 -4px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted, #9aa4b2); }
+  .form-section small { display: block; margin-top: 4px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .grid > .form-section:first-of-type { border-top: 0; }
+  .hint { display: block; margin: 0 0 8px; font-size: 12.5px; color: var(--muted, #9aa4b2); line-height: 1.5; }
+  .step-list { display: grid; gap: 8px; margin-bottom: 10px; counter-reset: step; }
+  .step-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 10px; border: 1px solid #ffffff14; border-radius: 14px; background: #ffffff04; }
+  .step-row::before { counter-increment: step; content: counter(step, decimal-leading-zero); padding-top: 11px; font-size: 12px; font-weight: 700; color: var(--muted, #9aa4b2); text-align: center; }
+  .step-row::before { grid-column: 1; grid-row: 1; }
+  .step-row > input { grid-column: 2; grid-row: 1; }
+  .step-row > .step-actions { grid-column: 3; grid-row: 1; }
+  .step-row > textarea { grid-column: 2 / -1; grid-row: 2; min-height: 44px; }
+  .step-row input { font-weight: 600; }
+  .step-actions { display: flex; gap: 4px; }
+  html body .step-actions button { width: 34px; min-width: 34px; height: 40px; font-size: 15px; line-height: 1; padding: 0; border-radius: 10px; border: 1px solid #ffffff1f; background: transparent; color: inherit; cursor: pointer; }
+  .step-actions button:hover { background: #ffffff10; }
+  .pages-form { display: grid; gap: 18px; }
+  .pages-group h2 { margin: 0 0 4px; }
+  .pages-group .grid label small { opacity: .8; }
+  .pages-group .is-default { opacity: .55; font-size: 11px; margin-left: 6px; }
+  @media (max-width: 520px) { .step-row { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 8px; } html body .step-actions button { width: 30px; min-width: 30px; } }
+
+  @media (max-width: 700px) {
+    #login-view { padding: 16px; min-height: 100svh; }
+    .login { padding: clamp(18px, 5vw, 30px); min-width: 0; }
+    .shell, .editor-body { grid-template-columns: minmax(0, 1fr); }
+    .case-picker label, .editor-form, .grid > *, .side { min-width: 0; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .editor-top { flex-wrap: wrap; gap: 8px 12px; padding-block: 10px; }
+    .editor-heading { flex: 1 1 130px; overflow-wrap: anywhere; }
+    .editor-top .row { margin-left: auto; }
+    input, select, textarea { min-width: 0; font-size: 16px; }
+    .tabs button { min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+  <section id="login-view" hidden>
+    <div class="login">
+      <div class="logo"><span class="logo-crop"><img src="assets/brand/axis-inventive-logo.webp" alt="Axis Inventive"></span><span>Studio admin</span></div>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to manage the website, messages and subscribers.</p>
+      <form id="login-form">
+        <label>Email <input type="email" name="email" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Sign in →</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-view" class="shell" hidden>
+    <aside class="side">
+      <div class="brand"><span class="logo-crop"><img src="assets/brand/axis-inventive-logo.webp" alt="Axis Inventive"></span><span class="admin-badge">Admin</span></div>
+      <nav class="tabs" role="tablist" aria-label="Admin sections">
+        <span class="nav-label">Dashboard</span>
+        <button type="button" role="tab" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
+        <button type="button" role="tab" data-tab="messages" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg>Messages<span class="count" id="count-messages"></span></button>
+        <button type="button" role="tab" data-tab="subscribers" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Newsletter</button>
+        <span class="nav-label">Website</span>
+        <button type="button" role="tab" data-tab="projects" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Portfolio</button>
+        <button type="button" role="tab" data-tab="cases" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2M3 12h18"/></svg>Case studies<span class="count" id="count-cases"></span></button>
+        <button type="button" role="tab" data-tab="services" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Services</button>
+        <button type="button" role="tab" data-tab="pages" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg>Page text</button>
+        <button type="button" role="tab" data-tab="clients" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Clients</button>
+        <button type="button" role="tab" data-tab="testimonials" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>Testimonials</button>
+        <span class="nav-label">System</span>
+        <button type="button" role="tab" data-tab="connections" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg>Connections<span class="count" id="count-connections"></span></button>
+      </nav>
+      <div class="side-foot">
+        <a href="index.html" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>View website</span></a>
+        <button id="logout" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- Overview -->
+      <section data-panel="overview">
+        <div class="page-head"><div><span class="hello" id="greeting">Good day</span><h1>Studio dashboard</h1><p>Everything happening on axisinventive.com, in one place.</p></div><button class="btn ghost small" type="button" data-reload-leads>↻ Refresh</button></div>
+        <div class="stats" id="stats"></div>
+        <div class="overview-grid">
+          <div class="card">
+            <div class="section-head"><h2>Latest messages</h2><button class="btn ghost small" type="button" data-go="messages">View all →</button></div>
+            <div id="recent-list"></div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="section-head"><h2>Connections</h2><button class="btn ghost small" type="button" data-go="connections">Manage →</button></div>
+              <div class="conn-list" id="connection-summary"></div>
+            </div>
+            <div class="card">
+              <h2 style="font-size:18px">Quick actions</h2>
+              <div class="quick">
+                <button type="button" data-go="projects" data-click="new-project"><b>+ Portfolio project</b><span>Add new work</span></button>
+                <button type="button" data-go="services" data-click="new-service"><b>+ Service</b><span>New service page</span></button>
+                <button type="button" data-go="clients" data-click="add-client"><b>+ Client logo</b><span>Home page strip</span></button>
+                <button type="button" data-go="testimonials" data-click="add-testimonial"><b>+ Testimonial</b><span>Client video</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Messages -->
+      <section data-panel="messages" hidden>
+        <div class="page-head"><div><h1>Messages</h1><p>Everything sent through the contact forms and the “Book a call” form.</p></div><div class="row"><button class="btn ghost small" type="button" data-reload-leads>↻ Refresh</button></div></div>
+        <div class="section-head"><h2>Contact form</h2><button class="btn ghost small" type="button" data-export="inquiries">↓ Download CSV</button></div>
+        <div id="inquiry-list"></div>
+        <div class="section-head" style="margin-top:30px"><h2>Call requests</h2><button class="btn ghost small" type="button" data-export="calls">↓ Download CSV</button></div>
+        <div id="call-list"></div>
+      </section>
+
+      <!-- Newsletter -->
+      <section data-panel="subscribers" hidden>
+        <div class="page-head"><div><h1>Newsletter</h1><p>People who signed up with the box in the footer of every page.</p></div><div class="row"><button class="btn ghost small" type="button" data-reload-leads>↻ Refresh</button><button class="btn small" type="button" data-export="subscribers">↓ Download CSV</button></div></div>
+        <div id="subscriber-list"></div>
+      </section>
+
+      <!-- Portfolio -->
+      <section data-panel="projects" hidden>
+        <div class="page-head"><div><h1>Portfolio</h1><p>Projects appear on the Portfolio page and on their service page.</p></div><button class="btn" type="button" id="new-project">+ Add project</button></div>
+        <form id="project-form" class="card" hidden>
+          <h2><span id="project-form-title">Add project</span></h2>
+          <input type="hidden" name="id">
+          <div class="grid">
+            <label>Service <select name="service" required></select></label>
+            <label>Type <select name="kind"><option value="original">Portfolio entry (real work)</option><option value="concept">Concept example</option></select></label>
+            <label class="full">Title <input name="title" maxlength="120" required placeholder="e.g. Emerald Residences exterior renders"></label>
+            <label class="full">Short description <small>Shown on the project card.</small><textarea name="description" maxlength="600" required></textarea></label>
+            <label>Cover image <small>JPG, PNG or WebP.</small><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="image"><div class="progress" hidden><i></i></div></label>
+            <label>Image path <small>Filled in after upload.</small><input name="image" placeholder="assets/uploads/…"><img class="preview" alt="" hidden></label>
+            <label>Image description <small>Helps search engines and screen readers.</small><input name="imageAlt" maxlength="300" placeholder="e.g. Modern villa exterior at dusk"></label>
+            <label>Caption <small>One short line under the title.</small><input name="caption" maxlength="200" placeholder="e.g. Residential / Exterior CGI"></label>
+            <label class="full">Detail heading <input name="overviewHeading" maxlength="200"></label>
+            <label class="full">Detail text <small>Shown when a visitor opens the project.</small><textarea name="overview" maxlength="6000" style="min-height:140px"></textarea></label>
+            <label class="full">Second paragraph <small>Optional, shown under the detail text.</small><textarea name="overviewExtra" maxlength="6000"></textarea></label>
+            <label class="full">Benefits heading <input name="benefitsHeading" maxlength="200"></label>
+            <div class="full"><strong style="font-size:13px">Benefits</strong><div id="benefits" style="margin-top:8px"></div><button class="btn ghost small" type="button" id="add-benefit">+ Add benefit</button></div>
+          </div>
+          <div class="row form-actions"><button class="btn" type="submit">Save project</button><button class="btn ghost" type="button" id="cancel-project">Cancel</button></div>
+        </form>
+        <div id="project-list"></div>
+      </section>
+
+      <!-- Services -->
+      <!-- Case studies -->
+      <section data-panel="cases" hidden>
+        <div class="page-head"><div><h1>Case studies</h1><p>The work slider and “how we helped” text on each service page, and the case cards on the Portfolio page. Click a case study to edit it on its own page.</p></div><div class="row"><button class="btn" type="button" id="add-case">+ Add case study</button></div></div>
+        <div class="card case-picker"><label>Service <select id="case-service"></select></label><a class="btn ghost small" id="case-preview" href="#" target="_blank" rel="noopener">View service page ↗</a></div>
+        <div id="case-list"></div>
+        <!-- Full-page case study editor -->
+        <div id="case-editor" class="editor-page" hidden role="dialog" aria-modal="true" aria-labelledby="case-editor-title">
+          <header class="editor-top">
+            <button class="btn ghost small" type="button" id="case-editor-back">← Back</button>
+            <div class="editor-heading"><span class="editor-kicker" id="case-editor-service"></span><h1 id="case-editor-title">Edit case study</h1></div>
+            <div class="row"><span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>S</kbd></span><button class="btn" type="button" id="case-editor-save" data-save>Save case study</button></div>
+          </header>
+          <div class="editor-body">
+            <div class="editor-form" id="case-editor-form"></div>
+            <aside class="editor-preview" aria-label="Live preview"><span class="nav-label">Live preview</span><div id="case-preview-card" class="pv-card"></div><p class="muted">This is how the case study appears on the Portfolio page and service page.</p></aside>
+          </div>
+        </div>
+      </section>
+
+      <section data-panel="services" hidden>
+        <div class="page-head"><div><h1>Services</h1><p>A new service gets its own page, a card on the Services page and a Portfolio filter.</p></div><button class="btn" type="button" id="new-service">+ Add new service</button></div>
+        <form id="new-service-form" class="card" hidden>
+          <h2>Add a new service</h2>
+          <div class="grid">
+            <label>Service name <input name="name" maxlength="80" required placeholder="e.g. Product Photography"></label>
+            <label>Short tag <input name="tag" maxlength="60" placeholder="e.g. Studio Imagery"></label>
+            <label class="full">Headline <small>Big title on the service page.</small><input name="headline" maxlength="160"></label>
+            <label class="full">Description <textarea name="description" maxlength="600" required></textarea></label>
+            <label>Card banner <input type="file" accept="image/jpeg,image/png,image/webp" data-upload="image"><div class="progress" hidden><i></i></div></label>
+            <label>Card banner path <input name="image" placeholder="assets/uploads/…"><img class="preview" alt="" hidden></label>
+            <label>Page photo <small>Shown behind the title.</small><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="heroImage"><div class="progress" hidden><i></i></div></label>
+            <label>Page photo path <input name="heroImage" placeholder="assets/uploads/…"><img class="preview" alt="" hidden></label>
+            <label>Features <small>What this service includes.</small><textarea name="features" data-lines="Add a feature, e.g. Photoreal interiors"></textarea></label>
+            <label>Tags <small>Short labels shown on the page.</small><textarea name="tags" data-lines="Add a tag, e.g. Residential"></textarea></label>
+            <label class="full">Work process steps <small>Optional — in the order you work.</small><textarea name="process" data-lines="Add a step, e.g. Discovery call"></textarea></label>
+          </div>
+          <div class="row form-actions"><button class="btn" type="submit">Create service</button><button class="btn ghost" type="button" id="cancel-service">Cancel</button></div>
+        </form>
+        <form id="service-form" class="card">
+          <h2>Edit a service</h2>
+          <div class="grid">
+            <label class="full">Service <select name="slug"></select></label>
+            <p class="form-section full">Top of the page</p>
+            <label>Service name <small>Menu, Services page, filters and page title.</small><input name="name" maxlength="80" required></label>
+            <label>Tag <small>Small label on the Services page card.</small><input name="tag" maxlength="60" required></label>
+            <label class="full">Headline <input name="headline" maxlength="160" required></label>
+            <label class="full">Description <small>Under the headline, and on the Services page card.</small><textarea name="description" maxlength="600" required></textarea></label>
+            <label>Button text <small>“Start a project” / “Discuss your project”. Empty = the default from Page text.</small><input name="quoteLabel" maxlength="60" placeholder="e.g. Get a Quote"></label>
+            <label>Tags <small>Short labels.</small><textarea name="tags" data-lines="Add a tag, e.g. Residential"></textarea></label>
+            <p class="form-section full">Photos</p>
+            <label>Page photo <small>Shown behind the title.</small><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="heroImage"><div class="progress" hidden><i></i></div></label>
+            <label>Page photo path <input name="heroImage" placeholder="assets/uploads/…"><img class="preview" alt="" hidden></label>
+            <label>Card banner <small>Services page card.</small><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="image"><div class="progress" hidden><i></i></div></label>
+            <label>Card banner path <small>Empty = first project image.</small><input name="image" placeholder="assets/uploads/…"><img class="preview" alt="" hidden></label>
+            <label>Banner description <small>For screen readers and Google.</small><input name="imageAlt" maxlength="300"></label>
+            <label>Banner caption <input name="imageCaption" maxlength="200"></label>
+            <p class="form-section full">01 · Features</p>
+            <label class="full">Features <small>The numbered list under “From first idea to final detail”.</small><textarea name="features" data-lines="Add a feature, e.g. Photoreal interiors"></textarea></label>
+            <p class="form-section full">03 · How we work together</p>
+            <div class="full"><small class="hint">The numbered steps near the bottom of the page. A description is optional.</small><div id="service-process" class="step-list"></div><button class="btn ghost small" type="button" id="add-process">+ Add step</button></div>
+            <p class="form-section full">“Read the full story” window <small>Extra details shown when a visitor opens the story.</small></p>
+            <label class="full">Overview heading <input name="overviewHeading" maxlength="200" placeholder="e.g. What is VR Development"></label>
+            <label class="full">Overview paragraphs <small>Leave an empty line between paragraphs. **bold** makes words bold.</small><textarea name="overview" maxlength="20000" style="min-height:160px"></textarea></label>
+            <label>Details label <small>Small text above the heading.</small><input name="processKicker" maxlength="80" placeholder="e.g. 01 / OUR SERVICES"></label>
+            <label>Details heading <input name="processHeading" maxlength="200" placeholder="Our Work Process"></label>
+            <div class="full"><div id="service-details" class="step-list"></div><button class="btn ghost small" type="button" id="add-detail">+ Add detail</button></div>
+            <label>“Before” photo <small>Optional before/after comparison.</small><input type="file" accept="image/jpeg,image/png,image/webp" data-upload="comparisonBefore"><div class="progress" hidden><i></i></div><input name="comparisonBefore" placeholder="assets/uploads/…" style="margin-top:8px"><img class="preview" alt="" hidden></label>
+            <label>“After” photo <input type="file" accept="image/jpeg,image/png,image/webp" data-upload="comparisonAfter"><div class="progress" hidden><i></i></div><input name="comparisonAfter" placeholder="assets/uploads/…" style="margin-top:8px"><img class="preview" alt="" hidden></label>
+            <p class="full hint">The portfolio slider and case-study text on this page come from <b>Case studies</b>. The story text comes from <b>Portfolio</b>. Headings shared by every service page are in <b>Page text</b>.</p>
+          </div>
+          <div class="row form-actions"><button class="btn" type="submit">Save service</button><button class="btn danger" type="button" id="delete-service">Delete this service</button></div>
+        </form>
+      </section>
+
+      <!-- Clients -->
+      <section data-panel="pages" hidden>
+        <div class="page-head"><div><h1>Page text</h1><p>Headings, intros and button labels on the Services page, the Portfolio page and every service page. Leave a box empty to use the original text.</p></div><button class="btn" type="submit" form="pages-form" id="save-pages">Save page text</button></div>
+        <form id="pages-form" class="pages-form"></form>
+      </section>
+
+      <section data-panel="clients" hidden>
+        <div class="page-head"><div><h1>Clients</h1><p>Logos in the “Our valued clients” strip on the home page. PNG or WebP with a transparent background works best.</p></div><div class="row"><button class="btn ghost" type="button" id="add-client">+ Add client</button><button class="btn" type="button" id="save-clients">Save clients</button></div></div>
+        <div id="client-list"></div>
+      </section>
+
+      <!-- Testimonials -->
+      <section data-panel="testimonials" hidden>
+        <div class="page-head"><div><h1>Testimonials</h1><p>Add a YouTube link or upload an MP4 for each client. Only add testimonials the client approved.</p></div><div class="row"><button class="btn ghost" type="button" id="add-testimonial">+ Add testimonial</button><button class="btn" type="button" id="save-testimonials">Save testimonials</button></div></div>
+        <div id="testimonial-list"></div>
+      </section>
+
+      <!-- Connections -->
+      <section data-panel="connections" hidden>
+        <div class="page-head"><div><h1>Connections</h1><p>Live status of the services the website uses.</p></div><button class="btn ghost small" type="button" id="refresh-status">↻ Check again</button></div>
+        <div class="card"><div class="conn-list" id="connection-cards"></div></div>
+        <form id="settings-form" class="card">
+          <h2>EmailJS: forward form messages to your inbox</h2>
+          <p class="muted">Messages are always saved here in the admin. Add EmailJS to also receive each one by email. In your <a href="https://dashboard.emailjs.com/" target="_blank" rel="noopener">EmailJS dashboard</a>: Account → Public Key, Email Services → Service ID, Email Templates → Template ID. Public values only, never a password or private key.</p>
+          <div class="grid">
+            <label>Public key <input name="publicKey" autocomplete="off" spellcheck="false" placeholder="e.g. aBcD1234efGH"></label>
+            <label>Service ID <input name="serviceId" autocomplete="off" spellcheck="false" placeholder="service_xxxxxxx"></label>
+            <label>Contact form template ID <input name="templateId" autocomplete="off" spellcheck="false" placeholder="template_xxxxxxx"></label>
+            <label>Call request template ID <small>Optional.</small><input name="bookingTemplateId" autocomplete="off" spellcheck="false" placeholder="template_xxxxxxx"></label>
+            <label>Newsletter template ID <small>Emails you each new footer sign-up.</small><input name="newsletterTemplateId" autocomplete="off" spellcheck="false" placeholder="template_xxxxxxx"></label>
+          </div>
+          <h2 style="margin-top:28px">Google Meet / booking link</h2>
+          <p class="muted">Shown in the “Book a call” window. Use a Google Calendar appointment page (visitors pick a time and get a Google Meet link automatically), or paste a fixed Google Meet, Zoom or Calendly link.</p>
+          <div class="grid">
+            <label class="full">Link <input name="bookingUrl" type="url" placeholder="https://calendar.app.google/…  or  https://meet.google.com/…"></label>
+            <label>Link type <select name="bookingType"><option value="schedule">Booking page (visitor picks a time)</option><option value="meeting">Direct meeting link</option></select></label>
+          </div>
+          <div class="row form-actions"><button class="btn" type="submit">Save connections</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

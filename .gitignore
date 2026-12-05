@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+*.csv
+_backup-before-cleanup/
+.claude/settings.local.json

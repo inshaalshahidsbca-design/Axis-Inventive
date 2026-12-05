@@ -1,0 +1,1239 @@
+{
+  "services": [
+    {
+      "anchor": "service-archviz",
+      "name": "Architecture Visualization",
+      "description": "Hyper-photorealistic 3D interior & exterior renders, lighting studies, and CGI imagery for architects and luxury developers.",
+      "features": [
+        "Raytraced photorealistic lighting",
+        "Interior & exterior masterplans",
+        "Ultra 8K print & digital output"
+      ],
+      "tag": "Raytraced CGI",
+      "slug": "architecture-visualization",
+      "headline": "Spaces, before they exist.",
+      "art": "architecture",
+      "tags": [
+        "Architects & developers",
+        "Interiors & exteriors",
+        "Still imagery"
+      ],
+      "process": [
+        "Share your drawings and references",
+        "Explore materials, lighting and viewpoints",
+        "Refine the final images"
+      ],
+      "projects": [
+        {
+          "id": "architecture-admin-building",
+          "title": "Architecture Visualization",
+          "kind": "original",
+          "description": "Photorealistic interior and exterior renders that show form, materials, light and landscape before anything is built.",
+          "art": "architecture",
+          "image": "assets/heroes/architecture-visualization.jpg",
+          "imageAlt": "Architect reviewing a lit 3D-printed building model in a dark studio",
+          "caption": "Architecture Visualization / Interior and exterior CGI",
+          "overviewHeading": "What is Architectural Visualization",
+          "overview": "Architectural visualization is transforming the way architects, designers, and clients interact and make decisions by providing highly realistic and immersive representations of proposed architectural projects. Through advanced digital tools and techniques, architectural visualization allows stakeholders to visualize designs in detail before construction begins. This enables more effective communication and collaboration, as stakeholders can better understand the spatial layout, materials, lighting, and overall aesthetics of the proposed project.",
+          "benefitsHeading": "Key benefits of architectural visualization include:",
+          "benefits": [
+            {
+              "title": "Enhanced Communication",
+              "description": "Visualization helps bridge the communication gap between architects, designers, and clients by presenting designs in a visually compelling and easily understandable manner."
+            },
+            {
+              "title": "Improved Decision-Making",
+              "description": "Clients can make informed decisions about design elements, materials, and layouts by experiencing the project in a virtual environment before any physical work begins. This reduces the risk of costly changes during the construction phase."
+            },
+            {
+              "title": "Cost and Time Savings",
+              "description": "By identifying potential issues early in the design process, architectural visualization helps to minimize revisions and alterations during construction, saving both time and money."
+            },
+            {
+              "title": "Design Exploration",
+              "description": "Visualization tools allow architects and designers to explore various design options quickly and efficiently, facilitating creativity and innovation in the design process."
+            },
+            {
+              "title": "Marketing and Presentation",
+              "description": "High-quality visualizations can be used for marketing purposes to showcase projects to potential clients, investors, and the public, helping to generate interest and support for the project."
+            }
+          ],
+          "cardImage": "assets/banners/architecture-visualization-01.jpg",
+          "cardImageAlt": "Architecture Visualization website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/architecture-visualization-01.jpg",
+      "imageAlt": "Architecture Visualization website banner by Axis Inventive",
+      "heroImage": "assets/heroes/architecture-visualization.jpg",
+      "cases": [
+        {
+          "title": "Residential & commercial renders",
+          "client": "Developers & architects",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/architecture-visualization/admin-building-02.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/rangers-apartment-night-02.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/zohaib-nagda-1.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/ahsan.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/hbl-gym.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/kiran.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-1-1.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-01.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-2-1.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-3-1.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-03.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-04.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-4.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-05-2.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-6.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-07.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-7.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-10.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/architecture-visualization/render-11.jpg",
+              "alt": "Architectural visualization render by Axis Inventive"
+            }
+          ],
+          "summary": "Developers came to us with drawings and CAD files for projects that did not exist yet. We turned them into photoreal exterior and interior renders that let buyers, investors and approval boards see the finished building before construction started.",
+          "points": [
+            "Exterior day and night views for sales brochures and hoardings",
+            "Interior scenes with real materials, furniture and lighting",
+            "Fast revisions so design changes could be approved quickly"
+          ]
+        },
+        {
+          "title": "Event & exhibition stands",
+          "client": "Brands & exhibitors",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-1.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-2.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-3.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-4.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-5.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-6.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-7.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-8.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-9.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-10.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            },
+            {
+              "image": "assets/portfolio/work/event-exhibition/ev-11.jpg",
+              "alt": "Exhibition stand design visualization by Axis Inventive"
+            }
+          ],
+          "summary": "Exhibitors needed to sign off a stand design before paying for fabrication. We visualized each stand in 3D — layout, branding, lighting and visitor flow — so teams could approve the concept with confidence and fabricators had a clear reference to build from.",
+          "points": [
+            "Concept stands for trade shows and launches",
+            "Branding and screens placed exactly to scale",
+            "Renders reused for marketing before the event"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-realtime",
+      "name": "Realtime Interactive Solutions",
+      "description": "High-performance realtime 3D walkthroughs and interactive architectural simulations powered by Unreal Engine 5.",
+      "features": [
+        "Lumen & Nanite realtime illumination",
+        "Interactive time-of-day & material swap",
+        "Desktop, touch screen & cloud streaming"
+      ],
+      "tag": "Unreal Engine 5",
+      "slug": "realtime-interactive",
+      "headline": "Step inside the possibility.",
+      "art": "spatial",
+      "tags": [
+        "Interactive walkthroughs",
+        "Unreal Engine",
+        "Material exploration"
+      ],
+      "process": [
+        "Define the interactive experience",
+        "Build the environment and controls",
+        "Review performance and usability"
+      ],
+      "projects": [
+        {
+          "id": "realtime-interactive-interior",
+          "title": "Real-time Interactive Solutions",
+          "kind": "original",
+          "description": "A contemporary dining and kitchen interior illustrating spatial layout, materials, and natural light for property visualization.",
+          "art": "spatial",
+          "image": "assets/heroes/realtime-interactive.jpg",
+          "imageAlt": "Person exploring a photoreal interior on a large screen with a game controller",
+          "caption": "Interior visualization / Real-time Interactive Solutions",
+          "overviewHeading": "What is Real-Time Interactive Solutions",
+          "overview": "Real-time interactive solutions have the potential to revolutionize the real estate industry by providing innovative ways to showcase properties, enhance customer experiences, and streamline the buying and selling process. Here’s how these solutions can transform real estate businesses:",
+          "benefitsHeading": "Our Working Features",
+          "benefits": [
+            {
+              "title": "Immersive Property Tours",
+              "description": "Real-time interactive solutions, such as virtual reality (VR) and 3D walkthroughs, allow potential buyers to explore properties from anywhere in the world. By providing immersive virtual tours, real estate agents can offer a realistic sense of the property's layout, features, and ambiance, enabling buyers to make more informed decisions without the need for physical visits."
+            },
+            {
+              "title": "Personalized Property Experiences",
+              "description": "Real-time data analytics integrated into interactive solutions can help real estate agents gather insights into buyer preferences and behaviors. By tailoring property recommendations and virtual tours based on individual preferences, agents can provide personalized experiences that resonate with buyers, leading to higher engagement and increased sales."
+            },
+            {
+              "title": "Interactive Property Visualization",
+              "description": "Real-time interactive solutions enable real estate developers and agents to showcase properties in interactive and engaging ways. Through interactive floor plans, virtual staging, and augmented reality (AR) applications, potential buyers can visualize how their furniture would fit into a space or explore different design options, making the property more appealing and increasing the likelihood of a sale."
+            },
+            {
+              "title": "Data-Driven Insights and Market Analysis",
+              "description": "Real-time data analytics integrated into interactive solutions provide real estate professionals with valuable insights into market trends, property values, and buyer preferences. By leveraging real-time data visualization and predictive analytics, agents can identify investment opportunities, target the right buyers, and make data-driven decisions to maximize returns."
+            },
+            {
+              "title": "Enhanced Marketing and Branding",
+              "description": "Real-time interactive solutions offer innovative marketing tools to showcase properties and differentiate real estate brands. Whether through interactive property websites, virtual reality tours, or immersive property videos, real estate agents can create compelling marketing campaigns that capture the attention of potential buyers and drive sales."
+            }
+          ],
+          "cardImage": "assets/banners/realtime-interactive-01.jpg",
+          "cardImageAlt": "Realtime Interactive Solutions website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/realtime-interactive-01.jpg",
+      "imageAlt": "Realtime Interactive Solutions website banner by Axis Inventive",
+      "heroImage": "assets/heroes/realtime-interactive.jpg",
+      "cases": [
+        {
+          "title": "Realtime interactive experiences",
+          "client": "Property & product brands",
+          "slides": [
+            {
+              "video": "BCsebombSYE"
+            },
+            {
+              "video": "jBIJ_bU2q8M"
+            },
+            {
+              "video": "rk8tACBuW_k"
+            }
+          ],
+          "summary": "Static images could not show buyers everything. We built realtime interactive experiences where users explore spaces freely, switch finishes and change the time of day — perfect for sales galleries and presentations.",
+          "points": [
+            "Free-roam realtime walkthroughs",
+            "Live material and lighting changes",
+            "Built for sales centres and screens"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-configurators",
+      "name": "3D Web Configurators",
+      "description": "Zero-install WebGL & Three.js real-time product customizers enabling buyers to customize materials, colors, and features instantly.",
+      "features": [
+        "Interactive 360° product rotations",
+        "Instant e-commerce cart integration",
+        "Ultra-fast WebGL rendering"
+      ],
+      "tag": "WebGL / Three.js",
+      "slug": "3d-web-configurators",
+      "headline": "Every option. In full view.",
+      "art": "car",
+      "tags": [
+        "Product customization",
+        "WebGL / Three.js",
+        "Browser experiences"
+      ],
+      "process": [
+        "Map the product options",
+        "Build materials and configuration logic",
+        "Connect the experience to your buyer journey"
+      ],
+      "projects": [
+        {
+          "id": "3d-web-configurators-furniture",
+          "title": "3D Web Product Configurators",
+          "kind": "original",
+          "description": "Furniture and interior product visualization exploring color, material, and styling choices.",
+          "art": "configurator",
+          "image": "assets/heroes/3d-web-configurators.jpg",
+          "imageAlt": "Three lounge chairs in sage, sand and charcoal showing configurable finishes",
+          "caption": "Furniture and interiors / 3D Web Product Configurators",
+          "overviewHeading": "What is 3D Web Product Configurators",
+          "overview": "3D Web Product Configurators offer a dynamic and engaging way for customers to interact with products, personalize their purchases, and make informed buying decisions. Here’s how they can be leveraged as powerful sales and marketing tools:",
+          "benefitsHeading": "Our Work Process",
+          "benefits": [
+            {
+              "title": "Enhanced Product Visualization",
+              "description": "3D web configurators provide customers with a realistic and immersive way to visualize products from every angle. By allowing users to rotate, zoom, and interact with customizable features in real-time, configurators offer a more comprehensive understanding of product design, materials, and functionality compared to traditional static images or videos."
+            },
+            {
+              "title": "Personalized Product Customization",
+              "description": "Configurators empower customers to personalize products according to their preferences, such as selecting colors, materials, sizes, and additional features. This level of customization not only enhances the overall shopping experience but also creates a sense of ownership and connection with the product, increasing the likelihood of purchase."
+            },
+            {
+              "title": "Interactive Decision-Making Process",
+              "description": "With 3D configurators, customers can experiment with different product configurations and options before making a purchase. By dynamically visualizing how each customization choice impacts the final product, configurators help customers make informed decisions and feel confident about their purchases, reducing buyer hesitation and increasing conversion rates."
+            },
+            {
+              "title": "Reduced Returns and Exchanges",
+              "description": "By enabling customers to preview customized products in real-time, configurators help mitigate the risk of buyer's remorse and reduce the likelihood of returns or exchanges. When customers have a clear understanding of how their customizations will look and function, they are more likely to be satisfied with their purchases, leading to fewer post-purchase issues."
+            },
+            {
+              "title": "Engaging Marketing Content",
+              "description": "Configurators serve as engaging marketing tools that attract and retain customer interest. By embedding configurators on product pages, social media platforms, or promotional campaigns, businesses can provide interactive and shareable content that captures attention, encourages exploration, and drives traffic to their websites or stores."
+            },
+            {
+              "title": "Data-driven Insights",
+              "description": "Configurators generate valuable data on customer preferences, behavior, and product trends. By analyzing user interactions and customizations, businesses can gain insights into customer preferences, identify popular product configurations, and tailor marketing strategies to target specific customer segments more effectively."
+            }
+          ],
+          "cardImage": "assets/banners/3d-web-configurators-01.jpg",
+          "cardImageAlt": "3D Web Configurators website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/3d-web-configurators-01.jpg",
+      "imageAlt": "3D Web Configurators website banner by Axis Inventive",
+      "heroImage": "assets/heroes/3d-web-configurators.jpg",
+      "cases": [
+        {
+          "title": "Cybertruck wrap configurator",
+          "client": "Cybertruck Wraps (US)",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/3d-web-configurators/cybertruck-wrap-configurator.jpg",
+              "alt": "Cybertruck wrap 3D configurator"
+            }
+          ],
+          "link": "https://cybertruckwraps.us/products/build-your-cybertruck",
+          "linkLabel": "Open configurator",
+          "summary": "Customers struggled to imagine how a wrap would look on their truck. We built a realtime 3D configurator right on the product page, so buyers can choose colours and finishes, spin the truck and order the exact look they designed.",
+          "points": [
+            "Realtime 3D model running in the browser",
+            "Colour and finish options tied to the product",
+            "Fewer pre-sale questions, more confident orders"
+          ]
+        },
+        {
+          "title": "Shirt configurator",
+          "client": "Apparel brand",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/3d-web-configurators/shirt-configurator.jpg",
+              "alt": "Apparel 3D configurator"
+            }
+          ],
+          "link": "https://www.axisinventive.com/web-products/shirt-configurator/",
+          "linkLabel": "Open configurator",
+          "summary": "A custom apparel business wanted shoppers to design their own shirts online. We created a 3D shirt customizer where colours, logos and text update live on the garment, turning a static catalogue into an interactive design tool.",
+          "points": [
+            "Live colour, logo and text placement",
+            "360° view of the finished garment",
+            "Works on desktop and mobile"
+          ]
+        },
+        {
+          "title": "Canopy configurator",
+          "client": "Outdoor shade supplier",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/3d-web-configurators/canopy-configurator.jpg",
+              "alt": "Canopy 3D configurator"
+            }
+          ],
+          "link": "https://www.axisinventive.com/web-products/canopy-configurator/",
+          "linkLabel": "Open configurator",
+          "summary": "Event canopies come in many sizes, colours and print options, which made quoting slow. Our 3D configurator lets customers build their canopy themselves and see it instantly, so the sales team receives clear, ready-to-quote requests.",
+          "points": [
+            "Size, colour and branding options",
+            "Accurate 3D preview of the final product",
+            "Cleaner orders with fewer back-and-forth emails"
+          ]
+        },
+        {
+          "title": "Horse pad configurator",
+          "client": "Equestrian products",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/3d-web-configurators/horse-pad-configurator.jpg",
+              "alt": "Horse saddle pad 3D configurator"
+            }
+          ],
+          "link": "https://www.axisinventive.com/web-products/horse-pad-configurator/",
+          "linkLabel": "Open configurator",
+          "summary": "A saddle pad maker wanted riders to personalise pads online. We built a 3D configurator showing the pad on a horse, with live updates for fabric, trim and embroidery, making custom orders easy to place and easy to produce.",
+          "points": [
+            "Fabric, trim and embroidery choices",
+            "Realistic preview on the horse",
+            "Custom orders captured with every detail"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-3d-animations",
+      "name": "3D Animations",
+      "description": "Cinematic camera choreography, promotional commercial animations, architectural fly-throughs, and exploded mechanical views.",
+      "features": [
+        "Hollywood-grade visual storytelling",
+        "Fluid camera paths & motion design",
+        "Commercial & broadcast ready"
+      ],
+      "tag": "Cinematic Motion",
+      "slug": "3d-animations",
+      "headline": "Give your story motion.",
+      "art": "motion",
+      "tags": [
+        "Architecture films",
+        "Product storytelling",
+        "Motion design"
+      ],
+      "process": [
+        "Shape the story and storyboard",
+        "Develop scenes, lighting and camera paths",
+        "Refine timing and final delivery"
+      ],
+      "projects": [
+        {
+          "id": "3d-animations-healthcare-exterior",
+          "title": "3D Animations",
+          "kind": "original",
+          "description": "Cinematic walkthroughs, product animations and fly-throughs that bring buildings and products to life in motion.",
+          "art": "motion",
+          "image": "assets/heroes/3d-animations.jpg",
+          "imageAlt": "Modern building at night with motion light trails",
+          "caption": "3D Animations / Cinematic motion",
+          "overviewHeading": "What is 3D Animation",
+          "overview": "The journey of 3D animation and architectural visualization has been a fascinating evolution, from its humble beginnings to the breathtaking visual effects seen in today’s blockbuster movies and architectural walkthroughs. Let’s delve into this captivating journey:",
+          "benefitsHeading": "Our Work Process",
+          "benefits": [
+            {
+              "title": "Early Development",
+              "description": "The origins of 3D animation can be traced back to the 1960s and 1970s when computer graphics researchers began experimenting with primitive CGI. At the same time, architects and designers were exploring computer-aided design (CAD) software for creating digital models of buildings and structures."
+            },
+            {
+              "title": "Pioneering Films and Techniques",
+              "description": "In the 1980s, films like \"Tron\" and \"The Last Starfighter\" showcased early attempts at integrating CGI into movies. Simultaneously, architects started experimenting with 3D visualization tools to create digital representations of architectural designs. However, these early efforts were limited by the available technology and often produced rudimentary results."
+            },
+            {
+              "title": "Advancements in Technology",
+              "description": "Throughout the 1990s and early 2000s, rapid advancements in computer hardware and software revolutionized the field of 3D animation and architectural visualization. Powerful new rendering algorithms, animation tools, and real-time visualization software allowed artists and designers to create increasingly realistic and immersive visuals."
+            },
+            {
+              "title": "Integration of Animation and Architecture",
+              "description": "As CGI technology continued to advance, the worlds of animation and architecture began to converge. Architectural firms started collaborating with animation studios to create visually stunning presentations and walkthroughs of their projects. This collaboration allowed architects to communicate their designs more effectively to clients and stakeholders, leading to improved decision-making and project outcomes."
+            },
+            {
+              "title": "Explosion of Visual Effects in Film",
+              "description": "The late 1990s and early 2000s witnessed an explosion of CGI in the film industry, with studios pushing the boundaries of visual effects in movies. Blockbuster franchises like \"The Lord of the Rings,\" \"Harry Potter,\" and \"Avatar\" showcased the breathtaking capabilities of CGI in creating immersive worlds and fantastical creatures."
+            },
+            {
+              "title": "Advancements in Real-time Visualization",
+              "description": "In recent years, real-time visualization technology has transformed the architectural visualization landscape. Tools like virtual reality (VR) and augmented reality (AR) allow architects and designers to create interactive and immersive experiences for clients, enabling them to explore architectural designs in a highly realistic and engaging manner."
+            }
+          ],
+          "cardImage": "assets/banners/3d-animations-01.jpg",
+          "cardImageAlt": "3D Animations website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/3d-animations-01.jpg",
+      "imageAlt": "3D Animations website banner by Axis Inventive",
+      "heroImage": "assets/heroes/3d-animations.jpg",
+      "cases": [
+        {
+          "title": "3D animation showreel",
+          "client": "Developers & product brands",
+          "slides": [
+            {
+              "video": "oAOiPJLG19s"
+            },
+            {
+              "video": "j6WBk2SlaHs"
+            },
+            {
+              "video": "mJdj-YK6N8A"
+            },
+            {
+              "video": "LNvRpRnPw-c"
+            }
+          ],
+          "summary": "Clients needed marketing films that make a project or product impossible to ignore. We produced cinematic 3D animations — architectural walkthroughs and product showcases — used across websites, launches and social media.",
+          "points": [
+            "Architectural fly-throughs and walkthroughs",
+            "CGI product showcases",
+            "Short cuts for social media"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-software",
+      "name": "Web & Software Development",
+      "description": "Bespoke high-performance web platforms, enterprise software, interactive web portals, and custom API integrations.",
+      "features": [
+        "Fullstack modern architecture",
+        "Cloud scalability & sub-second load times",
+        "Custom CMS & client dashboards"
+      ],
+      "tag": "Full-Stack Code",
+      "slug": "web-software-development",
+      "headline": "Built to work beautifully.",
+      "art": "dashboard",
+      "tags": [
+        "Web applications",
+        "Business platforms",
+        "API integrations"
+      ],
+      "process": [
+        "Define users and core workflows",
+        "Build the product and integrations",
+        "Test, refine and prepare for launch"
+      ],
+      "projects": [
+        {
+          "id": "web-software-development-banner-01",
+          "title": "Web & Software Development",
+          "kind": "original",
+          "description": "Custom websites, web platforms and business software built for performance, clean code and easy growth.",
+          "art": "dashboard",
+          "image": "assets/heroes/web-software-development.jpg",
+          "imageAlt": "Software developer writing code across two monitors in a bright studio",
+          "caption": "Web & Software Development / Full-stack builds",
+          "cardImage": "assets/banners/web-software-development-01.jpg",
+          "cardImageAlt": "Web & Software Development website banner by Axis Inventive"
+        }
+      ],
+      "overviewHeading": "What is Web & Software Development",
+      "overview": "Crafting seamless digital solutions, from web applications to software development, requires a strategic and holistic approach that prioritizes efficiency, functionality, and user satisfaction. Here’s how to achieve this:",
+      "processHeading": "Our Work Process",
+      "processDetails": [
+        {
+          "title": "Understand User Needs",
+          "description": "Begin by thoroughly understanding the needs, preferences, and pain points of your target users. Conduct user research, surveys, and interviews to gather insights into user behaviors, goals, and expectations."
+        },
+        {
+          "title": "Define Clear Objectives",
+          "description": "Clearly define the objectives and goals of the digital solution. Identify the problem it aims to solve, the target audience it serves, and the key features and functionalities required to address user needs effectively."
+        },
+        {
+          "title": "User-Centered Design",
+          "description": "Adopt a user-centered design approach to ensure that the digital solution is intuitive, easy to use, and aesthetically pleasing. Create wireframes, prototypes, and mockups to visualize the user interface and gather feedback from stakeholders and end-users."
+        },
+        {
+          "title": "Efficient Development Process",
+          "description": "Implement an agile development process that emphasizes collaboration, flexibility, and continuous improvement. Break down the project into manageable tasks, prioritize features based on user value and feasibility, and iterate on the design and development based on feedback and testing results."
+        },
+        {
+          "title": "Focus on Functionality",
+          "description": "Prioritize functionality and performance to ensure that the digital solution meets user expectations and delivers value. Pay attention to factors such as speed, reliability, scalability, and security to create a robust and dependable product."
+        },
+        {
+          "title": "Responsive Design",
+          "description": "Ensure that the digital solution is responsive and accessible across different devices and screen sizes. Adopt responsive design principles and techniques to create a consistent and optimized user experience across desktops, tablets, and smartphones."
+        }
+      ],
+      "image": "assets/banners/web-software-development-01.jpg",
+      "imageAlt": "Web & Software Development website banner by Axis Inventive",
+      "imageCaption": "WEB & SOFTWARE DEVELOPMENT / ILLUSTRATIVE VISUAL",
+      "heroImage": "assets/heroes/web-software-development.jpg",
+      "cases": [
+        {
+          "title": "MedHuts",
+          "client": "Medical billing services",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/web-software-development/medhuts.jpg",
+              "alt": "MedHuts website"
+            }
+          ],
+          "link": "https://medhuts.com/",
+          "linkLabel": "Visit website",
+          "summary": "MedHuts needed a professional online presence that builds trust with healthcare providers. We designed and developed a clean, fast website that explains their billing services clearly and turns visitors into booked consultations.",
+          "points": [
+            "Service pages written around provider needs",
+            "Appointment request form on every page",
+            "Fast, responsive and SEO-ready build"
+          ]
+        },
+        {
+          "title": "Abdul Aziz Associates",
+          "client": "Real estate developer",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/web-software-development/abdul-aziz-associates.jpg",
+              "alt": "Abdul Aziz Associates website"
+            }
+          ],
+          "link": "https://abdulazizassociates.com/",
+          "linkLabel": "Visit website",
+          "summary": "A property developer wanted to showcase residential projects to buyers. We built a modern website with project galleries and enquiry flows, giving their sales team a credible place to send every lead.",
+          "points": [
+            "Project showcase pages with rich imagery",
+            "Lead capture for every development",
+            "Easy-to-update content for the team"
+          ]
+        },
+        {
+          "title": "Saima Ali",
+          "client": "Personal brand",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/web-software-development/saima-ali.jpg",
+              "alt": "Saima Ali website"
+            }
+          ],
+          "link": "https://saimaali.info/",
+          "linkLabel": "Visit website",
+          "summary": "A coach and speaker needed a personal brand site to present her story, services and events. We delivered a polished website that positions her as an authority and makes booking her simple.",
+          "points": [
+            "Story-led personal brand design",
+            "Services, events and booking in one place",
+            "Mobile-first layout for social traffic"
+          ]
+        },
+        {
+          "title": "1Click IoT",
+          "client": "Fuel & fleet monitoring",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/web-software-development/1click-iot.jpg",
+              "alt": "1Click IoT website"
+            }
+          ],
+          "link": "https://1clickiot.com.pk/",
+          "linkLabel": "Visit website",
+          "summary": "1Click IoT sells smart fuel and fleet monitoring. We built a website that explains a technical product in simple terms, with clear solution pages that help business customers understand the value and get in touch.",
+          "points": [
+            "Technical product explained simply",
+            "Solution pages by industry",
+            "Lead forms for demos and quotes"
+          ]
+        },
+        {
+          "title": "Cinar Foundation",
+          "client": "Charity",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/web-software-development/cinar-foundation.jpg",
+              "alt": "Cinar Foundation website"
+            }
+          ],
+          "link": "https://cinarfoundation.org/",
+          "linkLabel": "Visit website",
+          "summary": "Cinar Foundation needed to share its mission and encourage support. We created a warm, trustworthy website that tells the foundation’s story and guides visitors toward donating and volunteering.",
+          "points": [
+            "Mission-led storytelling",
+            "Clear donate and get-involved paths",
+            "Simple content management for staff"
+          ]
+        },
+        {
+          "title": "VIP Tailor & Fabrics",
+          "client": "Tailoring business",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/web-software-development/vip-tailor-fabrics.jpg",
+              "alt": "VIP Tailor & Fabrics dashboard"
+            }
+          ],
+          "link": "https://viptailorandfabrics.vercel.app/",
+          "linkLabel": "Open app",
+          "summary": "A busy tailoring shop was managing orders, measurements and payments on paper. We built a custom web app that tracks every order, customer and payment in one dashboard, saving time and reducing mistakes.",
+          "points": [
+            "Order, customer and measurement records",
+            "Payment and delivery tracking",
+            "Dashboard overview for the owner"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-tours",
+      "name": "360 Virtual Tours",
+      "description": "Interactive spherical panoramas and seamless navigational hotspots for luxury properties, galleries, and resorts.",
+      "features": [
+        "Interactive floorplans & hotspots",
+        "Multi-device browser compatibility",
+        "High dynamic range spherical captures"
+      ],
+      "tag": "Spatial 360°",
+      "slug": "360-virtual-tours",
+      "headline": "A new point of view.",
+      "art": "tour",
+      "tags": [
+        "Property tours",
+        "Panoramic spaces",
+        "Browser navigation"
+      ],
+      "process": [
+        "Plan viewpoints and navigation",
+        "Prepare panoramas and hotspots",
+        "Connect the tour and test across devices"
+      ],
+      "projects": [
+        {
+          "id": "360-virtual-tours-banner-01",
+          "title": "360 Virtual Tours",
+          "kind": "original",
+          "description": "Spherical panoramas with smooth hotspot navigation that let buyers and visitors explore a space online.",
+          "art": "tour",
+          "image": "assets/heroes/360-virtual-tours.jpg",
+          "imageAlt": "Luxury penthouse interior in a panoramic view with glowing hotspots",
+          "caption": "360 Virtual Tours / Interactive panoramas",
+          "cardImage": "assets/banners/360-virtual-tours-01.jpg",
+          "cardImageAlt": "360 Virtual Tours website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/360-virtual-tours-01.jpg",
+      "imageAlt": "360 Virtual Tours website banner by Axis Inventive",
+      "heroImage": "assets/heroes/360-virtual-tours.jpg",
+      "cases": [
+        {
+          "title": "Apartment virtual tour",
+          "client": "Residential property",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/360-virtual-tours/apartment-tour.jpg",
+              "alt": "Apartment 360 virtual tour"
+            }
+          ],
+          "link": "https://axisinventive.com/apartment-virtual-tour/",
+          "linkLabel": "Open 360° tour",
+          "summary": "Buyers wanted to see an apartment without travelling to it. We produced an interactive 360° tour with hotspots between rooms, letting anyone walk through the space online and arrive at a viewing already interested.",
+          "points": [
+            "Room-to-room 360° navigation",
+            "Works on phone, desktop and VR",
+            "Shareable link for listings and ads"
+          ]
+        },
+        {
+          "title": "Emerald Residences",
+          "client": "Residential development",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/360-virtual-tours/emerald-residency-tour.jpg",
+              "alt": "Emerald Residences 360 virtual tour"
+            }
+          ],
+          "link": "https://axisinventive.com/emerald-residency-360-virtual-tour/",
+          "linkLabel": "Open 360° tour",
+          "summary": "Emerald Residences needed to sell homes before completion. We created a 360° virtual tour from 3D renders, so buyers could explore the finished interiors online and commit earlier.",
+          "points": [
+            "360° tour built from CGI renders",
+            "Pre-sell homes before construction ends",
+            "Embedded on the project website"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-seo",
+      "name": "SEO & Digital Growth",
+      "description": "Data-driven technical SEO, search engine visibility, schema architecture, and conversion rate optimization.",
+      "features": [
+        "Technical Core Web Vitals optimization",
+        "Keyword strategy & competitor research",
+        "Conversion-focused architecture"
+      ],
+      "tag": "Search Growth",
+      "slug": "seo-digital-growth",
+      "headline": "Make the right connections.",
+      "art": "search",
+      "tags": [
+        "Technical SEO",
+        "Search strategy",
+        "Conversion design"
+      ],
+      "process": [
+        "Review the site and search opportunity",
+        "Prioritize technical and content improvements",
+        "Measure, learn and refine"
+      ],
+      "projects": [
+        {
+          "id": "seo-digital-marketing",
+          "title": "SEO",
+          "kind": "original",
+          "description": "Search engine optimization and digital marketing strategies for visibility, engagement, and lead generation.",
+          "art": "search",
+          "image": "assets/heroes/seo-digital-growth.jpg",
+          "imageAlt": "Laptop dashboard with a rising green growth chart",
+          "caption": "SEO / Digital marketing",
+          "overviewHeading": "What is SEO",
+          "overview": "Search Engine Optimization (SEO) is the strategic process of improving a website’s visibility on search engines like Google to attract targeted organic traffic. It focuses on optimizing website structure, keywords, and content to rank higher in search results and reach the right audience. SEO leverages techniques such as keyword research, on-page optimization, technical SEO, link building, and high-quality content creation to enhance rankings and user experience. Here’s a breakdown of key components within SEO:",
+          "benefitsHeading": "Our Work Process",
+          "benefits": [
+            {
+              "title": "Social Media Marketing (SMM)",
+              "description": "Social Media Marketing (SMM) focuses on optimizing brand presence across platforms like Facebook, Instagram, LinkedIn, and Pinterest to increase visibility, engagement, and traffic. It involves strategic content creation, audience targeting, hashtag optimization, and paid campaigns to boost reach and conversions."
+            },
+            {
+              "title": "Search Engine Marketing (SEM)",
+              "description": "Search Engine Marketing (SEM) is a comprehensive strategy that combines SEO and paid advertising to improve visibility on search engines like Google. It includes keyword targeting, ad campaign optimization, and performance tracking. SEO enhances organic rankings, while PPC campaigns drive instant traffic through paid search ads."
+            },
+            {
+              "title": "Email Marketing",
+              "description": "Email Marketing is a powerful SEO-supporting strategy that drives traffic and engagement through targeted email campaigns. It involves personalized newsletters, automation, and audience segmentation to nurture leads, increase website visits, and improve conversion rates."
+            },
+            {
+              "title": "Influencer Marketing",
+              "description": "Influencer Marketing enhances brand visibility by collaborating with content creators and social media influencers. This strategy leverages high-authority profiles to generate quality traffic, improve brand trust, and support SEO through increased engagement and backlink opportunities."
+            },
+            {
+              "title": "Affiliate Marketing",
+              "description": "Affiliate Marketing is a performance-based strategy where partners promote your products or services in exchange for a commission. It helps generate high-quality backlinks, increase referral traffic, and improve domain authority key factors in SEO ranking."
+            },
+            {
+              "title": "Website and Landing Page Optimization",
+              "description": "Website and Landing Page Optimization focuses on improving site structure, speed, mobile responsiveness, and user experience. It includes on-page SEO, keyword placement, technical improvements, and conversion optimization to boost search rankings and maximize leads."
+            }
+          ],
+          "cardImage": "assets/banners/seo-digital-growth-01.jpg",
+          "cardImageAlt": "SEO & Digital Growth website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/seo-digital-growth-01.jpg",
+      "imageAlt": "SEO & Digital Growth website banner by Axis Inventive",
+      "heroImage": "assets/heroes/seo-digital-growth.jpg",
+      "cases": [
+        {
+          "title": "Happy Miami Expats",
+          "client": "Community & relocation",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/seo-digital-growth/digital-marketing-1.jpg",
+              "alt": "Social media content for Happy Miami Expats"
+            }
+          ],
+          "summary": "Happy Miami Expats wanted a consistent social presence to grow its community. We designed branded content and campaigns that keep the feed recognisable and give followers a reason to engage.",
+          "points": [
+            "Branded social media templates",
+            "Campaign planning and content design",
+            "Consistent visual identity"
+          ]
+        },
+        {
+          "title": "Boneshia Fashion",
+          "client": "Fashion brand",
+          "slides": [
+            {
+              "image": "assets/portfolio/work/seo-digital-growth/digital-marketing-2.jpg",
+              "alt": "Social media content for Boneshia Fashion"
+            }
+          ],
+          "summary": "A fashion label needed scroll-stopping content to promote new collections. We created campaign visuals and social posts that present the products beautifully and drive traffic to the store.",
+          "points": [
+            "Product campaign visuals",
+            "Social posts for new collections",
+            "Designs that drive store visits"
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "service-vr",
+      "name": "VR Development",
+      "description": "Immersive virtual reality experiences and applications for training, education, gaming, architecture, and more.",
+      "features": [
+        "visionOS & Spatial Audio integration",
+        "Intuitive hand-tracking interactions",
+        "Immersive training & virtual showrooms"
+      ],
+      "tag": "visionOS / Quest",
+      "slug": "vr-development",
+      "headline": "Beyond the screen.",
+      "art": "spatial",
+      "tags": [
+        "Spatial applications",
+        "Vision Pro / Quest",
+        "Immersive environments"
+      ],
+      "process": [
+        "Define the spatial use case",
+        "Prototype navigation and interactions",
+        "Build and evaluate the immersive experience"
+      ],
+      "projects": [
+        {
+          "id": "vr-development-1",
+          "title": "VR Development",
+          "kind": "original",
+          "description": "Immersive virtual reality experiences and applications for training, education, gaming, architecture, and more.",
+          "art": "spatial",
+          "image": "assets/heroes/vr-development.jpg",
+          "imageAlt": "Person wearing a VR headset interacting with a holographic architectural model",
+          "caption": "VR Development / Immersive environments and applications",
+          "overviewHeading": "What is VR Development",
+          "overview": "“VR Development” encompasses the process of creating virtual reality experiences and applications using computer technology to simulate immersive environments. These virtual environments are typically designed to provide users with a sense of presence and interaction within a computer-generated world. VR development finds applications across various industries, including training, education, gaming, simulation, entertainment, healthcare, architecture, and more. Here’s an overview of key aspects and applications of VR development:",
+          "benefitsHeading": "Our Work Process",
+          "benefits": [
+            {
+              "title": "Creation of Immersive Environments",
+              "description": "VR development involves creating highly immersive and realistic virtual environments that users can explore and interact with using VR headsets or other immersive technologies. This includes designing 3D models, textures, animations, and spatial audio to simulate real-world environments or entirely fictional worlds."
+            },
+            {
+              "title": "User Interaction and Control",
+              "description": "VR developers implement interactive elements and user controls within virtual environments to enable users to navigate, manipulate objects, interact with characters, and perform actions within the virtual space. This may involve implementing hand gestures, motion controllers, gaze-based interaction, or other input methods to enhance user engagement and immersion."
+            },
+            {
+              "title": "Cross-Platform Compatibility",
+              "description": "VR developers often target multiple platforms and devices to ensure broad accessibility and compatibility across different VR hardware and operating systems. This may involve developing applications for standalone VR headsets, PC-based VR systems, mobile VR devices, or web-based VR experiences to reach a diverse audience of users."
+            },
+            {
+              "title": "Application Development and Deployment",
+              "description": "VR developers design and build applications and experiences tailored to specific use cases and industries, such as training simulations, educational experiences, gaming environments, architectural visualizations, virtual tours, marketing activations, and more. These applications may be deployed through various distribution channels, including VR app stores, online platforms, or custom installations."
+            },
+            {
+              "title": "Optimization and Performance",
+              "description": "VR development requires careful optimization of performance and graphics to ensure smooth and responsive experiences, minimize motion sickness, and maintain high levels of immersion. This includes optimizing rendering pipelines, reducing latency, managing frame rates, and balancing graphical fidelity with performance requirements."
+            },
+            {
+              "title": "Integration of Immersive Technologies:",
+              "description": "VR developers may integrate additional immersive technologies, such as augmented reality (AR), mixed reality (MR), haptic feedback, eye tracking, or biometric sensors, to enhance the realism and interactivity of virtual experiences. These technologies can further enhance user immersion, presence, and engagement within virtual environments."
+            }
+          ],
+          "cardImage": "assets/banners/vr-development-01.jpg",
+          "cardImageAlt": "VR Development website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/vr-development-01.jpg",
+      "imageAlt": "VR Development website banner by Axis Inventive",
+      "imageCaption": "VR DEVELOPMENT / IMMERSIVE EXPERIENCES",
+      "overviewHeading": "What is VR Development",
+      "overview": "“VR Development” encompasses the process of creating virtual reality experiences and applications using computer technology to simulate immersive environments. These virtual environments are typically designed to provide users with a sense of presence and interaction within a computer-generated world. VR development finds applications across various industries, including training, education, gaming, simulation, entertainment, healthcare, architecture, and more. Here’s an overview of key aspects and applications of VR development:",
+      "processHeading": "Our Work Process",
+      "processDetails": [
+        {
+          "title": "Creation of Immersive Environments",
+          "description": "VR development involves creating highly immersive and realistic virtual environments that users can explore and interact with using VR headsets or other immersive technologies. This includes designing 3D models, textures, animations, and spatial audio to simulate real-world environments or entirely fictional worlds."
+        },
+        {
+          "title": "User Interaction and Control",
+          "description": "VR developers implement interactive elements and user controls within virtual environments to enable users to navigate, manipulate objects, interact with characters, and perform actions within the virtual space. This may involve implementing hand gestures, motion controllers, gaze-based interaction, or other input methods to enhance user engagement and immersion."
+        },
+        {
+          "title": "Cross-Platform Compatibility",
+          "description": "VR developers often target multiple platforms and devices to ensure broad accessibility and compatibility across different VR hardware and operating systems. This may involve developing applications for standalone VR headsets, PC-based VR systems, mobile VR devices, or web-based VR experiences to reach a diverse audience of users."
+        },
+        {
+          "title": "Application Development and Deployment",
+          "description": "VR developers design and build applications and experiences tailored to specific use cases and industries, such as training simulations, educational experiences, gaming environments, architectural visualizations, virtual tours, marketing activations, and more. These applications may be deployed through various distribution channels, including VR app stores, online platforms, or custom installations."
+        },
+        {
+          "title": "Optimization and Performance",
+          "description": "VR development requires careful optimization of performance and graphics to ensure smooth and responsive experiences, minimize motion sickness, and maintain high levels of immersion. This includes optimizing rendering pipelines, reducing latency, managing frame rates, and balancing graphical fidelity with performance requirements."
+        },
+        {
+          "title": "Integration of Immersive Technologies:",
+          "description": "VR developers may integrate additional immersive technologies, such as augmented reality (AR), mixed reality (MR), haptic feedback, eye tracking, or biometric sensors, to enhance the realism and interactivity of virtual experiences. These technologies can further enhance user immersion, presence, and engagement within virtual environments."
+        }
+      ],
+      "heroImage": "assets/heroes/vr-development.jpg"
+    },
+    {
+      "anchor": "service-uiux",
+      "name": "UI / UX Design",
+      "description": "Intuitive, visually appealing digital experiences designed around user needs, seamless interactions, and accessibility.",
+      "features": [
+        "Apple Human Interface Guidelines precision",
+        "Interactive Figma design systems",
+        "Micro-animations & tactile feedback"
+      ],
+      "tag": "Interface Design",
+      "slug": "ux-ui-design",
+      "headline": "Make every interaction count.",
+      "art": "interface",
+      "tags": [
+        "Digital interfaces",
+        "Design systems",
+        "Interactive prototypes"
+      ],
+      "process": [
+        "Understand the people and task",
+        "Map journeys and prototype screens",
+        "Refine the visual system and handoff"
+      ],
+      "projects": [
+        {
+          "id": "ui-ux-design",
+          "title": "UI / UX Design",
+          "kind": "original",
+          "description": "Intuitive, visually appealing digital experiences designed around user needs, seamless interactions, and accessibility.",
+          "art": "interface",
+          "image": "assets/heroes/ux-ui-design.jpg",
+          "imageAlt": "Hand arranging floating app screens and interface cards",
+          "caption": "UI / UX Design / User-centered digital experiences",
+          "overviewHeading": "What is UI / UX Design",
+          "overview": "Crafting intuitive and visually appealing user experiences through expert UX/UI design is essential for ensuring seamless interactions and user satisfaction across digital platforms. Here’s how to achieve it:",
+          "benefitsHeading": "Our Work Process",
+          "benefits": [
+            {
+              "title": "User-Centered Design Approach",
+              "description": "Start by understanding the needs, goals, and behaviors of your target users. Conduct user research, user interviews, and usability testing to gain insights into user preferences, pain points, and expectations."
+            },
+            {
+              "title": "User Experience (UX) Design",
+              "description": "Focus on creating a positive and meaningful user experience by designing intuitive navigation, clear information architecture, and logical user flows. Streamline the user journey to minimize friction and make it easy for users to accomplish their tasks efficiently."
+            },
+            {
+              "title": "User Interface (UI) Design",
+              "description": "Design visually appealing interfaces that are consistent with your brand identity and provide a delightful user experience. Pay attention to typography, color palettes, iconography, and visual hierarchy to create a cohesive and engaging UI design."
+            },
+            {
+              "title": "Responsive Design",
+              "description": "Ensure that your designs are responsive and optimized for different devices and screen sizes. Adopt responsive design principles to provide a consistent and seamless experience across desktops, tablets, and smartphones."
+            },
+            {
+              "title": "Accessibility",
+              "description": "Make your digital platforms accessible to all users, including those with disabilities or impairments. Follow web accessibility standards and guidelines to ensure that your designs are inclusive and can be easily navigated and understood by everyone."
+            },
+            {
+              "title": "Usability Testing",
+              "description": "Conduct usability testing throughout the design process to validate your designs and identify any usability issues or areas for improvement. Gather feedback from real users and iterate on your designs based on their insights and recommendations."
+            }
+          ],
+          "cardImage": "assets/banners/ux-ui-design-01.jpg",
+          "cardImageAlt": "UI / UX Design website banner by Axis Inventive"
+        }
+      ],
+      "image": "assets/banners/ux-ui-design-01.jpg",
+      "imageAlt": "UI / UX Design website banner by Axis Inventive",
+      "imageCaption": "UI / UX DESIGN / DIGITAL EXPERIENCES",
+      "overviewHeading": "What is UI / UX Design",
+      "overview": "Crafting intuitive and visually appealing user experiences through expert UX/UI design is essential for ensuring seamless interactions and user satisfaction across digital platforms. Here’s how to achieve it:",
+      "processHeading": "Our Work Process",
+      "processDetails": [
+        {
+          "title": "User-Centered Design Approach",
+          "description": "Start by understanding the needs, goals, and behaviors of your target users. Conduct user research, user interviews, and usability testing to gain insights into user preferences, pain points, and expectations."
+        },
+        {
+          "title": "User Experience (UX) Design",
+          "description": "Focus on creating a positive and meaningful user experience by designing intuitive navigation, clear information architecture, and logical user flows. Streamline the user journey to minimize friction and make it easy for users to accomplish their tasks efficiently."
+        },
+        {
+          "title": "User Interface (UI) Design",
+          "description": "Design visually appealing interfaces that are consistent with your brand identity and provide a delightful user experience. Pay attention to typography, color palettes, iconography, and visual hierarchy to create a cohesive and engaging UI design."
+        },
+        {
+          "title": "Responsive Design",
+          "description": "Ensure that your designs are responsive and optimized for different devices and screen sizes. Adopt responsive design principles to provide a consistent and seamless experience across desktops, tablets, and smartphones."
+        },
+        {
+          "title": "Accessibility",
+          "description": "Make your digital platforms accessible to all users, including those with disabilities or impairments. Follow web accessibility standards and guidelines to ensure that your designs are inclusive and can be easily navigated and understood by everyone."
+        },
+        {
+          "title": "Usability Testing",
+          "description": "Conduct usability testing throughout the design process to validate your designs and identify any usability issues or areas for improvement. Gather feedback from real users and iterate on your designs based on their insights and recommendations."
+        }
+      ],
+      "heroImage": "assets/heroes/ux-ui-design.jpg"
+    },
+    {
+      "anchor": "service-virtual-staging",
+      "name": "Virtual Staging",
+      "description": "Photorealistic virtual staging services for real estate professionals, from empty rooms to magazine-worthy interiors.",
+      "features": [
+        "Contemporary interior decor catalogs",
+        "Wall, floor & material replacement",
+        "Fast turnaround for real estate listings"
+      ],
+      "tag": "Spatial Interiors",
+      "slug": "virtual-staging",
+      "headline": "Sell Properties 73% Faster with Premium Virtual Staging That Captivates Buyers from the First Click",
+      "art": "staging",
+      "tags": [
+        "Interior restyling",
+        "Property presentation",
+        "Furniture & materials"
+      ],
+      "process": [
+        "Share the room images and style direction",
+        "Develop furniture and material choices",
+        "Refine the staging and final views"
+      ],
+      "projects": [
+        {
+          "id": "virtual-staging-banner-01",
+          "title": "Virtual Staging",
+          "kind": "original",
+          "description": "Empty rooms furnished and styled digitally, turning bare listings into warm, ready-to-sell interiors.",
+          "art": "staging",
+          "image": "assets/heroes/virtual-staging.jpg",
+          "imageAlt": "The same room shown empty on one side and fully furnished on the other",
+          "caption": "Virtual Staging / Before and after interiors",
+          "cardImage": "assets/banners/virtual-staging-01.jpg",
+          "cardImageAlt": "Virtual Staging website banner by Axis Inventive"
+        }
+      ],
+      "longHeadline": true,
+      "quoteLabel": "Get a Quote",
+      "overviewHeading": "Sell Properties 73% Faster with Premium Virtual Staging That Captivates Buyers from the First Click",
+      "overview": [
+        "**97% of homebuyers start their search online**. In a sea of empty rooms and dull listing photos, will your property capture their attention — or get scrolled past in 3 seconds?",
+        "Axis Inventive delivers **photorealistic virtual staging services** designed exclusively for real estate professionals who list on **Zillow, Redfin, Realtor.com, Coldwell Banker, and MLS platforms**. From empty rooms to magazine-worthy interiors, we transform ordinary property photos into emotionally compelling visual narratives that stop the scroll, drive more showings, and close deals faster.",
+        "Whether you’re marketing a **vacant residential home, a pre-construction condo, or a commercial office space**, our comprehensive suite of virtual staging solutions ensures every listing you represent looks its absolute best — without the $3,000–$8,000 cost of traditional home staging."
+      ],
+      "processHeading": "OUR COMPLETE VIRTUAL STAGING SERVICE SUITE",
+      "processKicker": "01 / VIRTUAL STAGING SERVICES",
+      "processDetails": [
+        {
+          "title": "IMAGE ENHANCEMENT",
+          "description": "Your listing photos are your first impression. Our professional image enhancement service transforms flat, poorly lit, or dull property photos into vibrant, high-dynamic-range masterpieces that command attention."
+        },
+        {
+          "title": "DAY TO DUSK CONVERSION",
+          "description": "Nothing sells a property like the warm, inviting glow of a sunset backdrop. Our Day to Dusk service transforms flat, daytime exterior shots into breathtaking twilight images with dramatic skies, glowing interior lights, and enhanced curb appeal."
+        },
+        {
+          "title": "DECLUTTERING",
+          "description": "Cluttered rooms distract buyers from seeing a property’s true potential. Our virtual decluttering service digitally removes personal items, excess furniture, and visual distractions — creating clean, spaciouslooking interiors that buyers can mentally furnish as their own."
+        },
+        {
+          "title": "ITEM REMOVAL & VIRTUAL CLEANING",
+          "description": "From unwanted objects to unsightly blemishes, our item removal and virtual cleaning service ensures every surface in your listing photo looks immaculate. We don’t just hide problems — we create a flawless visual foundation that presents the property at its absolute best."
+        },
+        {
+          "title": "3D RENDERS",
+          "description": "When the property doesn’t exist yet — or when you need to show what’s possible — our photorealistic 3D rendering service brings architectural visions to life. From interior room visualizations to full exterior property renders, we create imagery so realistic buyers can’t tell it’s digital."
+        },
+        {
+          "title": "360° IMAGE ENHANCEMENT",
+          "description": "360° panoramic images are one of the most engaging formats in real estate marketing — but only when they’re expertly enhanced. Our 360° image enhancement service optimizes every pixel of your panoramic shots for maximum immersion and visual impact."
+        },
+        {
+          "title": "360° VIRTUAL STAGING",
+          "description": "Take your 360° tours to the next level by adding photorealistic virtual furniture and decor that can be viewed from every angle. Our 360° virtual staging transforms empty panoramic spaces into fully furnished immersive experiences."
+        },
+        {
+          "title": "VIRTUAL RENOVATIONS",
+          "description": "Help buyers see beyond dated kitchens, worn bathrooms, and tired finishes. Our virtual renovation service digitally transforms spaces to show their full potential — complete with modern designs, upgraded materials, and fresh aesthetics."
+        },
+        {
+          "title": "AERIAL EDITING",
+          "description": "360° panoramic images are one of the most engaging formats in real estate marketing — but only when they’re expertly enhanced. Our 360° image enhancement service optimizes every pixel of your panoramic shots for maximum immersion and visual impact."
+        }
+      ],
+      "hideCapabilities": true,
+      "imageCaption": "VIRTUAL STAGING / PROPERTY PRESENTATION",
+      "image": "assets/banners/virtual-staging-01.jpg",
+      "imageAlt": "Virtual Staging website banner by Axis Inventive",
+      "heroImage": "assets/heroes/virtual-staging.jpg",
+      "cases": [
+        {
+          "title": "Before & after staging",
+          "client": "Real estate agents & sellers",
+          "slides": [
+            {
+              "before": "assets/portfolio/work/virtual-staging/exterior-before.jpg",
+              "after": "assets/portfolio/work/virtual-staging/exterior-after.jpg",
+              "alt": "Exterior"
+            },
+            {
+              "before": "assets/portfolio/work/virtual-staging/livingroom-before.jpg",
+              "after": "assets/portfolio/work/virtual-staging/livingroom-after.jpg",
+              "alt": "Living room"
+            },
+            {
+              "before": "assets/portfolio/work/virtual-staging/tv-lounge-before.jpg",
+              "after": "assets/portfolio/work/virtual-staging/tv-lounge-after.jpg",
+              "alt": "TV lounge"
+            },
+            {
+              "before": "assets/portfolio/work/virtual-staging/kitchen-before.jpg",
+              "after": "assets/portfolio/work/virtual-staging/kitchen-after.jpg",
+              "alt": "Kitchen"
+            },
+            {
+              "before": "assets/portfolio/work/virtual-staging/master-bedroom-before.jpg",
+              "after": "assets/portfolio/work/virtual-staging/master-bedroom-after.jpg",
+              "alt": "Master bedroom"
+            }
+          ],
+          "summary": "Empty or dated rooms make listings look cold and hard to sell. We virtually staged exteriors, living rooms, kitchens and bedrooms with modern furniture and finishes, helping agents publish listings that attract more clicks and viewings — without the cost of physical staging.",
+          "points": [
+            "Exterior landscaping and facade refresh",
+            "Furnished, styled interiors in days",
+            "A fraction of the cost of real staging"
+          ]
+        }
+      ]
+    }
+  ]
+}

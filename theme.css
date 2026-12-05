@@ -1,0 +1,70 @@
+/* Shared light/dark surfaces. Black is the default. */
+:root { --surface: #000; --surface-alt: #090909; --surface-card: #121212; --surface-text: #fff; --surface-muted: #fff; --surface-line: #333; --nav-glass: #101010ed; --accent: #fff; --paper: #000; --night: #000; --ink: #fff; }
+:root[data-theme="light"] { --surface: #fff; --surface-alt: #f5f5f5; --surface-card: #fff; --surface-text: #000; --surface-muted: #595959; --surface-line: #ddd; --nav-glass: #ffffffed; --accent: #000; --paper: #fff; --night: #fff; --ink: #000; }
+html { scroll-padding-top: 115px; }
+body .hero-video-shade { background: linear-gradient(90deg,#000f,#000d 45%,#0008), linear-gradient(0deg,#000,transparent); }
+[data-theme="light"] .hero-video-shade { background: linear-gradient(90deg,#ffff,#ffffffee 45%,#ffffffbb), linear-gradient(0deg,#fff,transparent); }
+[data-theme="light"] :is(.eyebrow,.eyebrow-index,.hero-foot,.video-motion-toggle) { color: #595959; }
+
+body { background: var(--surface); color: var(--surface-text); }
+body .site-header, body.service-site .site-header { position: fixed; top: 16px; left: 50%; right: auto; transform: translateX(-50%); width: min(860px, calc(100% - 48px)); border: 1px solid var(--surface-line); border-radius: 48px; background: var(--nav-glass); color: var(--surface-text); box-shadow: 0 12px 40px #0003, inset 0 1px 0 #ffffff0a; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); z-index: 40; }
+.site-header .header-inner { width: 100%; min-height: 64px; height: 64px; padding: 0 14px 0 18px; gap: 12px; }
+.site-header .site-nav { gap: 12px; }
+.site-header .site-nav a, .site-header .expertise-menu summary { color: var(--surface-muted); }
+.site-header .site-nav a:hover, .site-header .site-nav a[aria-current="page"], .site-header .expertise-menu[open] summary { color: var(--accent); }
+.site-header .nav-cta { border-radius: 28px; border-color: var(--surface-line); white-space: nowrap; padding: 11px 17px; gap: 12px; margin-left: auto; color: var(--surface-text); }
+.site-header .nav-cta:hover { background: var(--surface-text); color: var(--surface); }
+.theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--surface-line); border-radius: 50%; background: var(--surface-card); color: var(--surface-text); cursor: pointer; transition: transform .2s, background .2s; }
+.theme-toggle:hover { transform: rotate(12deg); background: var(--surface-alt); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .theme-moon, [data-theme="light"] .theme-toggle .theme-sun { display: none; }
+[data-theme="light"] .theme-toggle .theme-moon { display: block; }
+.theme-toggle:focus-visible, .site-header button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header .menu-toggle { color: var(--surface-text); }
+.expertise-panel { border-radius: 20px; background: var(--surface-card); border-color: var(--surface-line); }
+body :is(.hero,.about,.services,.work,.process,.contact,.footer,.service-hero,.directory-hero,.service-capabilities,.service-overview,.service-approach,.service-cta,.service-portfolio,.all-portfolio,.service-directory,.about-story,.about-mission,.about-values,.about-disciplines-section,.contact-faq,.staging-comparison,.clients,.testimonials) { background: var(--surface); color: var(--surface-text); }
+body :is(.service-hero,.directory-hero,.service-cta,.service-portfolio,.all-portfolio,.about-mission,.about-values) { background: var(--surface-alt); }
+body :is(.hero,.service-hero,.directory-hero,.contact,.footer)::before { opacity: .15; }
+body :is(.service-card,.portfolio-card,.directory-card,.project-dialog,.booking-dialog,.assistant-dialog) { background: var(--surface-card); color: var(--surface-text); border-color: var(--surface-line); }
+body .services-grid .service-card, body .services-grid .service-card:hover { background: var(--surface-card); color: var(--surface-text); }
+body :is(.service-description,.hero-content>p,.about-detail>p,.service-card p,.portfolio-card-body>p,.portfolio-intro,.service-overview p,.service-process-detailed p,.project-detail-copy>p,.project-benefits p,.booking-intro,.contact-heading>p,.contact-direct>span,.contact-direct small,.contact-form label,.form-note,.portfolio-hero-bottom p,.portfolio-collection-heading p,.story-columns p,.about-mission p) { color: var(--surface-muted); }
+body :is(.page-kicker,.service-number,.portfolio-card-meta,.detail-label,.portfolio-open,.project-benefits h4,.service-pagination strong,.directory-copy,.contact-page-link) { color: var(--surface-text); }
+body :is(.capability-list>div,.service-process>div,.contact-grid,.project-benefits section,.portfolio-open,.footer-bottom,.service-hero-art,.about-stats) { border-color: var(--surface-line); }
+body :is(.project-comparison,.portfolio-filter-buttons,.all-portfolio .portfolio-filter-buttons,.all-portfolio .portfolio-card) { background: var(--surface-card); border-color: var(--surface-line); }
+body .all-portfolio .portfolio-filter-buttons button { color: var(--surface-text); }
+body .all-portfolio .portfolio-filter-buttons button[aria-pressed="true"] { background: var(--surface-text); color: var(--surface); }
+body :is(.contact,.booking-dialog) { --accent: var(--surface-text); }
+body :is(.contact-form,.booking-dialog) :is(input,select,textarea) { background: var(--surface-card); color: var(--surface-text); border-color: var(--surface-line); }
+body :is(.contact-form,.booking-dialog) :is(input,textarea)::placeholder { color: var(--surface-muted); }
+body .contact .contact-form :is(input,select,textarea):focus { background: var(--surface-alt); color: var(--surface-text); border-color: var(--accent); }
+body .contact-form select option { background: var(--surface-card); color: var(--surface-text); }
+body .contact .contact-form :is(input,select,textarea) { background: var(--surface-card); color: var(--surface-text); border-color: var(--surface-line); }
+body .contact .contact-form :is(input,textarea)::placeholder { color: var(--surface-muted); }
+body .contact :is(.contact-heading>p,.contact-direct>span,.contact-direct small,.contact-form label,.form-note), body .booking-dialog label { color: var(--surface-muted); }
+body .contact .contact-grid { border-color: var(--surface-line); }
+body :is(.footer-services a,.footer-services>span,.footer-studio,.footer-bottom,.footer-social-strip>span,.testimonials-heading p,.testimonial-caption p,.testimonial-placeholder p) { color: var(--surface-muted); }
+body :is(.video-testimonials,.testimonial-card) { background: var(--surface-card); color: var(--surface-text); }
+body .button-primary, body .contact .contact-form .button { background: var(--surface-text); color: var(--surface); }
+body .contact h2 em, body .contact h2>span { color: var(--accent); }
+[data-theme="light"] .studio-logo-link img { filter: brightness(0); }
+[data-theme="light"] .breadcrumbs, [data-theme="light"] .breadcrumbs [aria-current] { color: var(--surface-muted); }
+[data-theme="light"] .service-hero h1, [data-theme="light"] .directory-hero h1 { color: var(--surface-text); }
+[data-theme="light"] .hero h1, [data-theme="light"] .hero h1 * { color: #ffffff !important; }
+[data-theme="light"] .contact { --accent: #000; }
+[data-theme="light"] .contact .contact-form .button { background: #000; color: #fff; }
+@media (min-width:901px) and (max-width:1100px) { .site-header .header-inner { gap: 12px; padding-inline: 18px; }.site-header .studio-logo-link{width:115px;flex-basis:115px}.site-header .site-nav{gap:12px}.site-header .nav-cta{font-size:9px;padding-inline:12px} }
+@media (max-width:900px) {
+  body .site-header, body.service-site .site-header { top: 12px; width: min(540px, calc(100% - 40px)); }
+  .site-header .header-inner { height: 60px; min-height: 60px; padding: 0 12px 0 18px; gap: 10px; }
+  .site-header .site-nav { top: calc(100% + 10px); left: 0; right: 0; border: 1px solid var(--surface-line); border-radius: 24px; padding: 16px 24px; background: var(--nav-glass); max-height: calc(100dvh - 112px); }
+  .site-header .expertise-panel { position: static; max-height: none; width: 100%; margin: 10px 0; }
+  .site-header .nav-cta { padding: 9px 12px; font-size: 10px; }
+  .site-header .menu-toggle { flex-shrink: 0; width: 36px; }
+}
+@media (max-width:540px) { .site-header .header-inner>.studio-logo-link { width:110px;flex-basis:110px; }.site-header .nav-cta { font-size:0;gap:0;width:38px;height:44px;padding:0;justify-content:center; }.site-header .nav-cta span { font-size:20px; }.site-header .header-inner { gap:6px; }.site-header .theme-toggle { width:40px;flex-basis:40px;height:40px; } }
+@media (prefers-reduced-motion:reduce) { .theme-toggle { transition: none; } }
+
+@media (min-width:901px) { .site-header .studio-logo-link { width:150px; flex-basis:150px; }.site-header .nav-cta { font-size:10px; padding:10px 12px; gap:8px; } }
+
+/* Dark mode: all paragraph and secondary text pure white. */
+:root:not([data-theme="light"]) p, :root:not([data-theme="light"]) p *, :root:not([data-theme="light"]) :is(.intro span, .breadcrumbs, .breadcrumbs *, .page-kicker, .portfolio-collection-note, .portfolio-collection-note *, .portfolio-explore, .portfolio-explore *, .capability-list span, .service-process span, .service-pagination span, .work-meta span, .carousel-controls span, .carousel-controls button, li, label, small, address, figcaption, dd) { color: #fff !important; }
