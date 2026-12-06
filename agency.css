@@ -1871,3 +1871,8 @@ html body .services-back { display:none; }
 }
 @keyframes servicesPageIn { from { transform:translateX(28px); opacity:0; } to { transform:none; opacity:1; } }
 @media (prefers-reduced-motion: reduce) { html body:not(#_) .expertise-panel { animation:none !important; } }
+
+/* Phone navbar: a little extra breathing room on the right (not when the menu is open full-screen). */
+@media (max-width: 640px) {
+  html body:not(#_):not(:has(.menu-toggle[aria-expanded="true"])) .site-header .header-inner { padding-right:clamp(12px, 4vw, 18px) !important; }
+}
