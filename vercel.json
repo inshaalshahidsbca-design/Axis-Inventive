@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "functions": {
+    "api/index.mjs": { "includeFiles": "{*.html,*.css,*.js,*.mjs,*.json,*.png,assets/**,supabase/**}" }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+}
