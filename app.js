@@ -192,7 +192,30 @@ const assistantMessages = document.getElementById('assistant-messages');
 const assistantStatus = document.getElementById('assistant-status');
 const chatHistory = [];
 let assistantBusy = false;
-assistantLauncher?.addEventListener('click', () => { assistantDialog.showModal(); assistantInput.focus(); });
+// Phones: a welcome screen (glowing eyes + smile) greets the visitor each time the chat opens.
+const phoneChat = window.matchMedia('(max-width: 640px)');
+let nelonWelcome;
+if (assistantDialog) {
+  nelonWelcome = document.createElement('div');
+  nelonWelcome.className = 'nelon-welcome is-hidden is-gone';
+  nelonWelcome.innerHTML = '<span class="nelon-orb" aria-hidden="true"><svg class="nelon-eyes-svg" width="24" height="24" viewBox="0 0 24 24"><g class="nelon-look"><g class="nelon-blink"><rect x="5" y="6" width="5" height="8" rx="2.5"/><rect x="14" y="6" width="5" height="8" rx="2.5"/></g></g><path class="nelon-smile" d="M7.5 17.2q4.5 3.6 9 0"/></svg></span>'
+    + '<h2>Welcome!</h2><p>I’m Nelon AI, the Axis Inventive project guide. Let’s bring your idea to life.</p>'
+    + '<button type="button">Start chatting</button>';
+  assistantDialog.append(nelonWelcome);
+  nelonWelcome.querySelector('button').addEventListener('click', () => {
+    nelonWelcome.classList.add('is-hidden');
+    setTimeout(() => { nelonWelcome.classList.add('is-gone'); assistantDialog.scrollTop = 0; }, 450);
+    assistantInput.focus({ preventScroll: true });
+  });
+}
+assistantLauncher?.addEventListener('click', () => {
+  assistantDialog.showModal();
+  if (phoneChat.matches && nelonWelcome) {
+    // Show the welcome screen (fresh, so its animation replays), then let the visitor start.
+    nelonWelcome.classList.remove('is-gone'); nelonWelcome.classList.add('is-hidden'); void nelonWelcome.offsetWidth; nelonWelcome.classList.remove('is-hidden'); assistantDialog.scrollTop = 0;
+    nelonWelcome.querySelector('button').focus();
+  } else assistantInput.focus();
+});
 document.getElementById('assistant-close')?.addEventListener('click', () => assistantDialog.close());
 assistantDialog?.addEventListener('close', () => assistantLauncher.focus());
 function chatBubble(text, role) {
