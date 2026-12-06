@@ -5,4 +5,4 @@ data/
 node_modules/
 *.csv
 _backup-before-cleanup/
-.claude/settings.local.json
+.claude/
