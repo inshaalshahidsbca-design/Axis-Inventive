@@ -1749,7 +1749,7 @@ html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistan
   /* Nelon AI fills the whole screen on phones (upright or sideways). */
   html body:not(#_) #assistant-dialog {
     inset:0; left:0; right:0; top:0; bottom:0; margin:0;
-    width:100%; max-width:none; height:100dvh; overflow:hidden; max-height:none;
+    width:100%; max-width:none; height:calc(100dvh / var(--auto-scale, 1)); overflow:hidden; max-height:none;
     border-radius:0; border:0;
     padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
   }
@@ -1808,3 +1808,31 @@ html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistan
   html body:not(#_) .hero-inner { min-height:100svh !important; height:auto !important; padding-top:84px !important; padding-bottom:20px !important; }
   html body:not(#_) .hero-content { padding:0 0 0 64px !important; }
 }
+
+/* Auto-scale keeps screen-height layers exactly one screen tall. */
+html body:not(#_) .nelon-welcome { min-height:0; }
+
+/* Phone & tablet menu: opening it turns the navbar into a full-screen panel. */
+@media (max-width: 1023px) {
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header {
+    position:fixed !important; inset:0 !important; top:0 !important; left:0 !important; right:0 !important;
+    width:100% !important; max-width:none !important; margin:0 !important;
+    height:calc(100dvh / var(--auto-scale, 1)) !important; transform:none !important; border-radius:0 !important;
+    border:0 !important; background:var(--surface, #050505) !important; z-index:60 !important;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) !important; overflow:hidden !important;
+    animation:navFullIn .28s ease-out both;
+  }
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header .header-inner {
+    height:100% !important; max-width:none !important; width:100% !important; flex-wrap:wrap !important;
+    align-content:flex-start !important; padding:11px clamp(14px, 5vw, 32px) 0 !important;
+  }
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header .site-nav {
+    position:static !important; order:10; flex:1 0 100% !important; width:100% !important;
+    max-height:calc(100% - 62px) !important; overflow-y:auto !important; margin:14px 0 0 !important;
+    background:transparent !important; border:0 !important; box-shadow:none !important; backdrop-filter:none !important;
+    padding:8px 0 24px !important; border-radius:0 !important;
+  }
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header .site-nav :is(a, summary) { font-size:clamp(15px, 4.6vw, 20px) !important; }
+}
+@keyframes navFullIn { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { html body:not(#_) .site-header { animation:none !important; } }
