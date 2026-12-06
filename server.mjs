@@ -79,7 +79,7 @@ export async function createApp(options = {}) {
       const url = new URL(req.url, 'http://localhost');
       if (url.pathname.startsWith('/api/admin/')) {
         const origin = req.headers.origin;
-        const expected = publicOrigin || `http://${req.headers.host}`;
+        const expected = publicOrigin || `${String(req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim()}://${req.headers.host}`;
         if (req.method !== 'GET' && ((origin && origin !== expected) || req.headers['sec-fetch-site'] === 'cross-site')) throw fail(403, 'This request must come from the studio website.');
         return await admin.handle(req, res, url);
       }
@@ -87,7 +87,7 @@ export async function createApp(options = {}) {
         if (!['/api/chat', '/api/contact', '/api/book-call', '/api/subscribe'].includes(url.pathname)) throw fail(404, 'Not found.');
         if (req.method !== 'POST') throw fail(405, 'Use POST for this request.');
         const origin = req.headers.origin;
-        const expected = publicOrigin || `http://${req.headers.host}`;
+        const expected = publicOrigin || `${String(req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim()}://${req.headers.host}`;
         if ((origin && origin !== expected) || req.headers['sec-fetch-site'] === 'cross-site') throw fail(403, 'This request must come from the studio website.');
         // Use the socket address. Forwarded headers are deliberately not trusted.
         const ip = req.socket.remoteAddress || 'unknown';
