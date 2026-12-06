@@ -1749,7 +1749,7 @@ html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistan
   /* Nelon AI fills the whole screen on phones (upright or sideways). */
   html body:not(#_) #assistant-dialog {
     inset:0; left:0; right:0; top:0; bottom:0; margin:0;
-    width:100%; max-width:none; height:calc(100dvh / var(--auto-scale, 1)); overflow:hidden; max-height:none;
+    width:100%; max-width:none; height:var(--chat-h, calc(100dvh / var(--auto-scale, 1))); top:var(--chat-top, 0) !important; overflow:hidden; max-height:none;
     border-radius:0; border:0;
     padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom);
   }

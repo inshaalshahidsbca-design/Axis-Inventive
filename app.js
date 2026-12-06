@@ -231,6 +231,20 @@ assistantLauncher?.addEventListener('click', () => {
   } else assistantInput.focus();
 });
 document.getElementById('assistant-close')?.addEventListener('click', () => assistantDialog.close());
+// Phones: when the keyboard opens, shrink the full-screen chat to the space above it,
+// so the message box sits right on top of the keyboard and stays visible.
+const keyboardView = window.visualViewport;
+function fitChatAboveKeyboard() {
+  if (!assistantDialog?.open || !keyboardView || !phoneChat.matches) return;
+  const zoom = parseFloat(document.documentElement.style.zoom) || 1;
+  assistantDialog.style.setProperty('--chat-h', (keyboardView.height / zoom) + 'px');
+  assistantDialog.style.setProperty('--chat-top', (keyboardView.offsetTop / zoom) + 'px');
+  assistantMessages.scrollTop = assistantMessages.scrollHeight;
+}
+keyboardView?.addEventListener('resize', fitChatAboveKeyboard);
+keyboardView?.addEventListener('scroll', fitChatAboveKeyboard);
+assistantInput?.addEventListener('focus', () => setTimeout(fitChatAboveKeyboard, 250));
+assistantDialog?.addEventListener('close', () => { assistantDialog.style.removeProperty('--chat-h'); assistantDialog.style.removeProperty('--chat-top'); });
 assistantDialog?.addEventListener('close', () => assistantLauncher.focus());
 function chatBubble(text, role) {
   const message = document.createElement('p');
