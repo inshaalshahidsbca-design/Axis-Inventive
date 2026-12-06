@@ -1836,3 +1836,14 @@ html body:not(#_) .nelon-welcome { min-height:0; }
 }
 @keyframes navFullIn { from { opacity:0; } to { opacity:1; } }
 @media (prefers-reduced-motion: reduce) { html body:not(#_) .site-header { animation:none !important; } }
+
+/* Phone navbar balance: bigger logo, slimmer "Book a call" pill. Sizes follow the screen width. */
+@media (max-width: 640px) {
+  html body:not(#_) .site-header .studio-logo-link { width:clamp(104px, 36vw, 150px) !important; flex:0 1 auto !important; overflow:visible !important; }
+  html body:not(#_) .site-header .studio-logo-link img { width:100% !important; height:auto !important; }
+  html body:not(#_) .site-header .nav-cta {
+    height:32px !important; min-height:0 !important; line-height:1 !important;
+    padding:0 clamp(9px, 2.6vw, 12px) !important; font-size:clamp(9px, 2.6vw, 10.5px) !important;
+    letter-spacing:.04em !important; margin-left:auto !important;
+  }
+}
