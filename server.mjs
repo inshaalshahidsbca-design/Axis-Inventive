@@ -218,7 +218,7 @@ export async function createApp(options = {}) {
   await admin.syncFromStore().catch(error => console.error('Supabase sync skipped:', error.message));
   return server;
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.env.VERCEL || (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))) {
   try { process.loadEnvFile(resolve(ROOT, '.env')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const server = await createApp();
   const port = Number(process.env.PORT || 3000);
