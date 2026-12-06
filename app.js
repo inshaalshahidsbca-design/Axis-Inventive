@@ -193,7 +193,7 @@ const assistantStatus = document.getElementById('assistant-status');
 const chatHistory = [];
 let assistantBusy = false;
 // Phones: a welcome screen (glowing eyes + smile) greets the visitor each time the chat opens.
-const phoneChat = window.matchMedia('(max-width: 640px)');
+const phoneChat = window.matchMedia('(max-width: 640px), (max-height: 500px)');
 let nelonWelcome;
 if (assistantDialog) {
   nelonWelcome = document.createElement('div');

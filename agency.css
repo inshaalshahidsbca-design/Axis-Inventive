@@ -1745,8 +1745,8 @@ html body:not(#_) .work-viewer-close { color: #fff !important; text-shadow: 0 1p
 /* While the mobile menu is open, hide the floating AI and WhatsApp buttons so they don't cover menu links. */
 html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistant-launcher) { opacity:0; pointer-events:none; visibility:hidden; }
 
-@media (max-width: 640px) {
-  /* Nelon AI fills the whole screen on phones. */
+@media (max-width: 640px), (max-height: 500px) {
+  /* Nelon AI fills the whole screen on phones (upright or sideways). */
   html body:not(#_) #assistant-dialog {
     inset:0; left:0; right:0; top:0; bottom:0; margin:0;
     width:100%; max-width:none; height:100dvh; overflow:hidden; max-height:none;
@@ -1772,10 +1772,39 @@ html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistan
   #assistant-dialog .nelon-welcome p { margin:0; max-width:280px; color:var(--surface-muted, #aaa); font-size:15px; line-height:1.5; animation:nelonWelcomeIn .6s .3s both; }
   #assistant-dialog .nelon-welcome button { margin-top:6px; padding:13px 26px; border-radius:999px; border:0; background:#fff; color:#000; font-weight:700; font-size:15px; animation:nelonWelcomeIn .6s .4s both; }
 }
-@media (min-width: 641px) { #assistant-dialog .nelon-welcome { display:none; } }
+@media (min-width: 641px) and (min-height: 501px) { #assistant-dialog .nelon-welcome { display:none; } }
 @keyframes nelonSmile { to { stroke-dashoffset:0; } }
 @keyframes nelonWelcomeIn { from { opacity:0; transform:translateY(14px) scale(.92); } to { opacity:1; transform:none; } }
 @media (prefers-reduced-motion: reduce) {
   #assistant-dialog .nelon-welcome * { animation:none !important; }
   #assistant-dialog .nelon-welcome .nelon-smile { stroke-dashoffset:0; }
+}
+
+/* Phones: navbar items scale smoothly with the screen width, so they always fit inside the pill at any size. */
+@media (max-width: 640px) {
+  html body:not(#_) .site-header .header-inner { padding:0 clamp(6px, 2.5vw, 12px) !important; gap:clamp(3px, 1.2vw, 5px) !important; }
+  html body:not(#_) .site-header .studio-logo-link { width:clamp(70px, 24vw, 112px) !important; min-width:0 !important; flex:0 1 auto !important; }
+  html body:not(#_) .site-header .studio-logo-link img { width:100% !important; max-width:100% !important; height:auto !important; }
+  html body:not(#_) .site-header .nav-cta { padding:0 clamp(8px, 2.6vw, 12px) !important; font-size:clamp(9.5px, 2.9vw, 11.5px) !important; min-width:0 !important; width:auto !important; white-space:nowrap; }
+  html body:not(#_) .site-header :is(.menu-toggle, .theme-toggle) { width:clamp(34px, 10vw, 40px) !important; min-width:0 !important; }
+}
+
+/* Phones held sideways / short screens: the hero and page titles scale with the screen height so text isn't covered. */
+@media (max-height: 500px) and (orientation: landscape) {
+  html body:not(#_) .hero { min-height:100svh !important; }
+  html body:not(#_) main h1 { font-size:clamp(28px, 11vh, 46px) !important; line-height:1.05 !important; }
+  html body:not(#_) .hero p { font-size:clamp(13px, 3.8vh, 16px) !important; }
+  html body:not(#_) #assistant-dialog .nelon-welcome { gap:10px; padding:16px; }
+  html body:not(#_) #assistant-dialog .nelon-welcome h2 { font-size:24px; }
+  html body:not(#_) #assistant-dialog .nelon-welcome .nelon-orb { width:84px; height:84px; flex:none; }
+  html body:not(#_) #assistant-dialog .nelon-welcome .nelon-orb svg { width:48px; height:48px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Floating buttons become compact round icons so they don't cover the page text. */
+  html body:not(#_) .whatsapp-float > span, html body:not(#_) #assistant-launcher .nelon-label { display:none !important; }
+  html body:not(#_) .whatsapp-float, html body:not(#_) #assistant-launcher { width:52px !important; height:52px !important; min-width:0 !important; padding:0 !important; justify-content:center !important; border-radius:50% !important; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  html body:not(#_) .hero-inner { min-height:100svh !important; height:auto !important; padding-top:84px !important; padding-bottom:20px !important; }
+  html body:not(#_) .hero-content { padding:0 0 0 64px !important; }
 }
