@@ -287,15 +287,49 @@ if (projectDialog) {
 document.querySelectorAll('[data-case]').forEach(card => {
   const slides = [...card.querySelectorAll('[data-case-slide]')];
   const thumbs = [...card.querySelectorAll('[data-case-thumb]')];
-  thumbs.forEach(thumb => thumb.addEventListener('click', () => {
-    const index = Number(thumb.dataset.caseThumb);
+  let current = 0;
+  function show(index) {
+    current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
-      if (i !== index) slide.querySelector('iframe')?.remove();
-      if (i !== index && slide.dataset.played) { slide.querySelector('.case-video').hidden = false; delete slide.dataset.played; }
-      slide.hidden = i !== index;
+      if (i !== current) slide.querySelector('iframe')?.remove();
+      if (i !== current && slide.dataset.played) { slide.querySelector('.case-video').hidden = false; delete slide.dataset.played; }
+      slide.hidden = i !== current;
     });
-    thumbs.forEach(other => other.setAttribute('aria-pressed', String(other === thumb)));
-  }));
+    thumbs.forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === current)));
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+  }
+  thumbs.forEach(thumb => thumb.addEventListener('click', () => show(Number(thumb.dataset.caseThumb))));
+
+  // Round ‹ › buttons on the sides of the image (instead of the thumbnail strip), plus swipe on touch screens.
+  let counter = null;
+  const stage = card.querySelector('.case-stage');
+  if (stage && slides.length > 1) {
+    card.classList.add('has-case-arrows');
+    const arrow = (direction, label, symbol) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `case-arrow case-arrow-${direction < 0 ? 'prev' : 'next'}`;
+      button.setAttribute('aria-label', label);
+      button.innerHTML = `<span aria-hidden="true">${symbol}</span>`;
+      button.addEventListener('click', () => show(current + direction));
+      stage.append(button);
+    };
+    arrow(-1, 'Previous image', '‹');
+    arrow(1, 'Next image', '›');
+    counter = document.createElement('span');
+    counter.className = 'case-position';
+    counter.setAttribute('aria-live', 'polite');
+    stage.append(counter);
+    show(0);
+    let startX = null;
+    stage.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      if (startX === null) return;
+      const moved = event.changedTouches[0].clientX - startX;
+      if (Math.abs(moved) > 40) show(current + (moved < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
 });
 document.addEventListener('click', event => {
   const poster = event.target.closest('[data-youtube]');

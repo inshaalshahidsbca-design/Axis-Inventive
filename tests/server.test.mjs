@@ -28,7 +28,7 @@ test('AI remains clearly unavailable until a key is configured', async t => {
 test('AI request uses private studio instructions, bounded output, and response text parsing', async t => {
   let request;
   const app = await start(t, { apiKey: 'test-key', fetchImpl: async (url, init) => {
-    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent');
+    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent');
     assert.equal(init.headers['x-goog-api-key'], 'test-key');
     request = JSON.parse(init.body);
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ thought: true, text: 'private thinking' }, { text: 'Architectural visualization fits your project.' }] } }] }), { status: 200 });

@@ -259,3 +259,24 @@
 .studio-collage .studio-location > span {
   color: #fff;
 }
+
+/* Case galleries: side arrows on the image replace the thumbnail strip. */
+html body .has-case-arrows .case-thumbs { display:none !important; }
+html body .has-case-arrows .case-stage { position:relative; }
+html body .has-case-arrows .case-count { display:none !important; }
+html body .case-arrow {
+  position:absolute; top:50%; z-index:3; transform:translateY(-50%);
+  width:clamp(40px, 4.2vw, 52px); height:clamp(40px, 4.2vw, 52px); border-radius:50%;
+  display:grid; place-items:center; padding:0; cursor:pointer;
+  border:1px solid #ffffff40; background:#000000a6; color:#fff; backdrop-filter:blur(10px);
+  font-size:clamp(24px, 2.4vw, 30px); line-height:1; transition:background .2s, transform .2s, border-color .2s;
+}
+html body .case-arrow span { margin-top:-3px; }
+html body .case-arrow-prev { left:14px; }
+html body .case-arrow-next { right:14px; }
+@media (hover:hover) { html body .case-arrow:hover { background:#175cd3; border-color:#175cd3; transform:translateY(-50%) scale(1.06); } }
+html body .case-arrow:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+html body .case-position {
+  position:absolute; right:14px; bottom:14px; z-index:3; padding:6px 12px; border-radius:999px;
+  background:#000000a6; color:#fff; font-size:12.5px; font-weight:600; letter-spacing:.04em; backdrop-filter:blur(10px);
+}

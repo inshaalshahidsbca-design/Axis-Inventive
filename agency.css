@@ -1786,7 +1786,7 @@ html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistan
 @media (max-width: 640px) {
   html body:not(#_) .site-header .header-inner { padding:0 clamp(6px, 2.5vw, 12px) !important; gap:clamp(3px, 1.2vw, 5px) !important; }
   html body:not(#_) .site-header .studio-logo-link { width:clamp(70px, 24vw, 112px) !important; min-width:0 !important; flex:0 1 auto !important; }
-  html body:not(#_) .site-header .studio-logo-link img { width:100% !important; max-width:100% !important; height:auto !important; }
+  html body:not(#_) .site-header .studio-logo-link img { width:127.45% !important; max-width:none !important; height:auto !important; left:-13.32% !important; }
   html body:not(#_) .site-header .nav-cta { padding:0 clamp(8px, 2.6vw, 12px) !important; font-size:clamp(9.5px, 2.9vw, 11.5px) !important; min-width:0 !important; width:auto !important; white-space:nowrap; }
   html body:not(#_) .site-header :is(.menu-toggle, .theme-toggle) { width:clamp(34px, 10vw, 40px) !important; min-width:0 !important; }
 }
@@ -1841,8 +1841,8 @@ html body:not(#_) .nelon-welcome { min-height:0; }
 
 /* Phone navbar balance: bigger logo, slimmer "Book a call" pill. Sizes follow the screen width. */
 @media (max-width: 640px) {
-  html body:not(#_) .site-header .studio-logo-link { width:clamp(104px, 36vw, 150px) !important; flex:0 1 auto !important; overflow:visible !important; }
-  html body:not(#_) .site-header .studio-logo-link img { width:100% !important; height:auto !important; }
+  html body:not(#_) .site-header .studio-logo-link { width:clamp(104px, 36vw, 150px) !important; flex:0 1 auto !important; overflow:hidden !important; }
+  html body:not(#_) .site-header .studio-logo-link img { width:127.45% !important; max-width:none !important; height:auto !important; left:-13.32% !important; }
   html body:not(#_) .site-header .nav-cta {
     height:32px !important; min-height:0 !important; line-height:1 !important;
     padding:0 clamp(9px, 2.6vw, 12px) !important; font-size:clamp(9px, 2.6vw, 10.5px) !important;
@@ -1872,7 +1872,7 @@ html body .services-back { display:none; }
 @keyframes servicesPageIn { from { transform:translateX(28px); opacity:0; } to { transform:none; opacity:1; } }
 @media (prefers-reduced-motion: reduce) { html body:not(#_) .expertise-panel { animation:none !important; } }
 
-/* Phone navbar: a little extra breathing room on the right (not when the menu is open full-screen). */
+/* Phone navbar: breathing room on both sides so the logo and buttons don't touch the edges (not when the menu is open full-screen). */
 @media (max-width: 640px) {
-  html body:not(#_):not(:has(.menu-toggle[aria-expanded="true"])) .site-header .header-inner { padding-right:clamp(12px, 4vw, 18px) !important; }
+  html body:not(#_):not(:has(.menu-toggle[aria-expanded="true"])) .site-header .header-inner { padding-left:clamp(14px, 4.5vw, 20px) !important; padding-right:clamp(12px, 4vw, 18px) !important; }
 }

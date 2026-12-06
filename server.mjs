@@ -36,10 +36,10 @@ export async function readJson(req, maxBytes = 20000) {
 export async function createApp(options = {}) {
   const dataDir = resolve(options.dataDir || process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/axis-data' : resolve(ROOT, 'data')));
   const apiKey = options.apiKey ?? process.env.GEMINI_API_KEY ?? '';
-  const model = options.model || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const model = options.model || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) throw new Error('Invalid GEMINI_MODEL');
   // Backup models, tried in order when the main one is busy or unavailable (comma-separated in .env).
-  const fallbackModels = String(options.fallbackModels ?? process.env.GEMINI_FALLBACK_MODELS ?? 'gemini-3.5-flash-lite,gemini-3.5-flash')
+  const fallbackModels = String(options.fallbackModels ?? process.env.GEMINI_FALLBACK_MODELS ?? 'gemini-3.5-flash,gemini-3.8-flash')
     .split(',').map(name => name.trim()).filter(name => name && name !== model && /^[a-zA-Z0-9._-]+$/.test(name));
   const publicOrigin = options.publicOrigin || process.env.PUBLIC_ORIGIN || '';
   const upstreamFetch = options.fetchImpl || fetch;
@@ -155,7 +155,7 @@ export async function createApp(options = {}) {
             if (remaining < 3000) break;
             upstream = await upstreamFetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(name)}:generateContent`, {
               method: 'POST', headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
-              body: payload, signal: AbortSignal.timeout(Math.min(35000, remaining))
+              body: payload, signal: AbortSignal.timeout(Math.min(20000, remaining))
             });
             // Busy, overloaded or retired model: try the next one. Other errors (bad key, bad request) stop here.
             if (upstream.ok || ![404, 429, 500, 503, 504].includes(upstream.status)) break;
