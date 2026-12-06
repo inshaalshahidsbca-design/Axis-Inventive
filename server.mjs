@@ -34,7 +34,7 @@ export async function readJson(req, maxBytes = 20000) {
 
 // One Node process with a persistent data directory. No third-party packages required.
 export async function createApp(options = {}) {
-  const dataDir = resolve(options.dataDir || process.env.DATA_DIR || resolve(ROOT, 'data'));
+  const dataDir = resolve(options.dataDir || process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/axis-data' : resolve(ROOT, 'data')));
   const apiKey = options.apiKey ?? process.env.GEMINI_API_KEY ?? '';
   const model = options.model || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) throw new Error('Invalid GEMINI_MODEL');
@@ -223,4 +223,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const server = await createApp();
   const port = Number(process.env.PORT || 3000);
   server.listen(port, process.env.HOST || '0.0.0.0', () => console.log(`Axis Inventive is running on port ${port}.`));
+}
+
+// Vercel runs this file as a serverless function: hand each request to one shared app instance.
+// (The project folder is read-only there, so file data goes to /tmp; use Supabase for lasting data.)
+let vercelApp;
+export default async function handler(req, res) {
+  vercelApp ||= createApp();
+  (await vercelApp).emit('request', req, res);
 }
