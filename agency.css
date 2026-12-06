@@ -1849,3 +1849,25 @@ html body:not(#_) .nelon-welcome { min-height:0; }
     letter-spacing:.04em !important; margin-left:auto !important;
   }
 }
+
+/* Full-screen menu → "Our services" becomes its own full-screen page with a Back button. */
+html body .services-back { display:none; }
+@media (max-width: 1023px) {
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header .expertise-menu[open] > .expertise-panel {
+    position:fixed !important; inset:0 !important; z-index:5 !important; margin:0 !important;
+    width:100% !important; max-width:none !important; height:100% !important; max-height:none !important;
+    overflow-y:auto !important; display:flex !important; flex-direction:column !important; gap:6px !important;
+    padding:calc(18px + env(safe-area-inset-top)) clamp(14px, 5vw, 32px) calc(28px + env(safe-area-inset-bottom)) !important;
+    background:var(--surface, #000) !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    transform:none !important; opacity:1 !important; visibility:visible !important;
+    animation:servicesPageIn .3s cubic-bezier(.2,.8,.2,1) both;
+  }
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header .expertise-menu[open] .services-back {
+    display:inline-flex; align-items:center; gap:10px; align-self:flex-start; margin:0 0 14px;
+    min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--surface-line, #ffffff2e);
+    background:transparent; color:var(--surface-text, #fff); font:inherit; font-size:15px; font-weight:600; cursor:pointer;
+  }
+  html body:not(#_):has(.menu-toggle[aria-expanded="true"]) .site-header .expertise-menu[open] .mega-services-grid { display:flex !important; flex-direction:column !important; gap:4px !important; }
+}
+@keyframes servicesPageIn { from { transform:translateX(28px); opacity:0; } to { transform:none; opacity:1; } }
+@media (prefers-reduced-motion: reduce) { html body:not(#_) .expertise-panel { animation:none !important; } }

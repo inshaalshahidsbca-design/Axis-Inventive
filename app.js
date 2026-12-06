@@ -151,6 +151,20 @@ if (heroVideo) {
 
 // ---- "Our services" dropdown ----
 const expertiseMenu = document.querySelector('.expertise-menu');
+// Phone/tablet full-screen menu: "Our services" opens as its own full-screen page with a Back button.
+if (expertiseMenu) {
+  const servicesBack = document.createElement('button');
+  servicesBack.type = 'button';
+  servicesBack.className = 'services-back';
+  servicesBack.innerHTML = '<span aria-hidden="true">←</span> Back';
+  servicesBack.setAttribute('aria-label', 'Back to menu');
+  servicesBack.addEventListener('click', event => {
+    event.stopPropagation();
+    expertiseMenu.open = false;
+    expertiseMenu.querySelector('summary').focus();
+  });
+  expertiseMenu.querySelector('.expertise-panel')?.prepend(servicesBack);
+}
 expertiseMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { expertiseMenu.open = false; }));
 document.addEventListener('click', event => {
   if (expertiseMenu?.open && !expertiseMenu.contains(event.target)) expertiseMenu.open = false;
