@@ -1924,3 +1924,4 @@ html body:not(#_) .work-slider.no-overflow .work-arrow{display:none}
   html body:not(#_) .work-marquee-view{background:none !important}
   html body:not(#_) .work-marquee-view .work-marquee-view-label{display:none !important}
 }
+html body:not(#_) .has-case-link .case-slide{cursor:pointer}

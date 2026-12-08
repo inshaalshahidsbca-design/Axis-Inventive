@@ -441,3 +441,18 @@ document.querySelectorAll('.work-marquee').forEach(marquee => {
   window.addEventListener('resize', update);
   update();
 });
+
+// Project cards with a website link: clicking the image or video opens that link.
+document.querySelectorAll('[data-case]').forEach(card => {
+  const link = card.querySelector('.case-actions a[href^="http"]');
+  const stage = card.querySelector('.case-stage');
+  if (!link || !stage) return;
+  card.classList.add('has-case-link');
+  stage.addEventListener('click', event => {
+    if (event.target.closest('.case-arrow')) return;
+    if (!event.target.closest('.case-slide')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    window.open(link.href, '_blank', 'noopener');
+  }, true);
+});
