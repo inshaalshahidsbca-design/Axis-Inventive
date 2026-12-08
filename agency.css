@@ -1949,7 +1949,7 @@ html[data-theme="light"] body:not(#_) .footer-newsletter-field button:hover{back
 html[data-theme="light"] body:not(#_) .footer-newsletter-field button:hover *{color:#fff !important;-webkit-text-fill-color:#fff !important}
 
 html body:not(#_) #assistant-dialog #assistant-close{color:#fff !important;-webkit-text-fill-color:#fff !important}
-html:not([data-theme="light"]) body:not(#_) .footer-newsletter-field button{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html:not([data-theme="light"]) body:not(#_) .footer-newsletter-field button, html:not([data-theme="light"]) body:not(#_) .footer-newsletter-field button *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
 
 /* Book a call: in the header on desktop, inside the menu on phones/tablets */
 html body:not(#_) .nav-cta-menu{display:none}
