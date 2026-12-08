@@ -575,7 +575,32 @@
           "imageAlt": "Software developer writing code across two monitors in a bright studio",
           "caption": "Web & Software Development / Full-stack builds",
           "cardImage": "assets/banners/web-software-development-01.jpg",
-          "cardImageAlt": "Web & Software Development website banner by Axis Inventive"
+          "cardImageAlt": "Web & Software Development website banner by Axis Inventive",
+          "overviewHeading": "What is Web & Software Development",
+          "overview": "Web and software development is the work of planning, designing, building and maintaining the websites, web applications and business tools that a company runs on. At Axis Inventive we build fast, secure and maintainable products, from marketing websites and e-commerce stores to client portals, dashboards, custom CMS platforms and API integrations, so your digital presence keeps up with your business as it grows.",
+          "benefitsHeading": "How we build it",
+          "benefits": [
+            {
+              "title": "Discovery and planning",
+              "description": "We start by understanding your users, goals and daily workflows, then turn them into a clear scope, sitemap and technical plan so everyone knows what is being built and why."
+            },
+            {
+              "title": "Design-led development",
+              "description": "Interfaces are built from approved designs with clean, reusable components, so the final product looks right on every screen size and stays easy to extend."
+            },
+            {
+              "title": "Performance and security",
+              "description": "We optimise images, code and hosting for fast load times, and follow security best practices for forms, accounts, data and third-party integrations."
+            },
+            {
+              "title": "Integrations and automation",
+              "description": "Payment gateways, CRMs, analytics, booking tools and custom APIs are connected so your website or software works with the systems you already use."
+            },
+            {
+              "title": "Testing, launch and support",
+              "description": "Every build is tested across browsers and devices before launch, and we stay available for updates, fixes and new features after go-live."
+            }
+          ]
         }
       ],
       "overviewHeading": "What is Web & Software Development",
@@ -756,7 +781,32 @@
           "imageAlt": "Luxury penthouse interior in a panoramic view with glowing hotspots",
           "caption": "360 Virtual Tours / Interactive panoramas",
           "cardImage": "assets/banners/360-virtual-tours-01.jpg",
-          "cardImageAlt": "360 Virtual Tours website banner by Axis Inventive"
+          "cardImageAlt": "360 Virtual Tours website banner by Axis Inventive",
+          "overviewHeading": "What is a 360 Virtual Tour",
+          "overview": "A 360 virtual tour is an interactive set of spherical panoramas that lets people walk through a space from their phone, computer or VR headset. Visitors can look in every direction, move between rooms with hotspots and open extra information along the way. For real estate, hospitality, showrooms, galleries and campuses, a virtual tour lets buyers and guests experience the space before they ever visit in person.",
+          "benefitsHeading": "How we create it",
+          "benefits": [
+            {
+              "title": "Viewpoint planning",
+              "description": "We map the space and choose the viewpoints that tell its story best, so the tour feels natural to navigate and shows every important area."
+            },
+            {
+              "title": "Panorama capture or rendering",
+              "description": "Tours can be built from on-site 360 photography or from photorealistic 3D renders, which means even unbuilt projects can be explored."
+            },
+            {
+              "title": "Hotspots and floorplans",
+              "description": "Navigation hotspots, information points, images, video and interactive floorplans help visitors find their way and learn more as they explore."
+            },
+            {
+              "title": "Works on every device",
+              "description": "Tours run in the browser on desktop, tablet and mobile, with optional VR headset support, so there is nothing for visitors to install."
+            },
+            {
+              "title": "Easy to share and embed",
+              "description": "The finished tour can be embedded in your website or listing and shared by link on social media, email and messaging apps."
+            }
+          ]
         }
       ],
       "image": "assets/banners/360-virtual-tours-01.jpg",
@@ -1139,7 +1189,32 @@
           "imageAlt": "The same room shown empty on one side and fully furnished on the other",
           "caption": "Virtual Staging / Before and after interiors",
           "cardImage": "assets/banners/virtual-staging-01.jpg",
-          "cardImageAlt": "Virtual Staging website banner by Axis Inventive"
+          "cardImageAlt": "Virtual Staging website banner by Axis Inventive",
+          "overviewHeading": "What is Virtual Staging",
+          "overview": "Virtual staging is the digital furnishing and styling of empty or outdated rooms. Using photographs of the real space, we add furniture, decor, lighting and finishes to create warm, photorealistic interiors that help buyers and tenants picture themselves living there. It costs a fraction of physical staging, needs no furniture moving, and lets you show the same room in more than one style.",
+          "benefitsHeading": "How we stage a room",
+          "benefits": [
+            {
+              "title": "Share your photos and brief",
+              "description": "You send photos of the empty rooms along with the target buyer, preferred style and any must-have pieces or finishes."
+            },
+            {
+              "title": "Style and furniture selection",
+              "description": "We choose furniture, decor and materials that suit the property and the market, from modern minimal to classic luxury."
+            },
+            {
+              "title": "Photorealistic staging",
+              "description": "Furniture, lighting, shadows and reflections are matched to the original photo so the staged room looks natural and believable."
+            },
+            {
+              "title": "Finishes and renovation previews",
+              "description": "Walls, flooring and materials can be changed digitally to show what a refresh or renovation could look like."
+            },
+            {
+              "title": "Review and delivery",
+              "description": "You review the staged images, we refine any details, and deliver high-resolution files ready for listings, brochures and social media."
+            }
+          ]
         }
       ],
       "longHeadline": true,
