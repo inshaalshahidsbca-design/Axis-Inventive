@@ -2131,3 +2131,9 @@ html body:not(#a):not(#b):not(#c):not(#d) .whatsapp-float{box-sizing:border-box 
 /* Footer wordmark "INVENTIVE": solid white in dark mode, solid black in light mode */
 html body:not(#a):not(#b):not(#c):not(#d) .footer-wordmark span:last-child{color:#fff !important;-webkit-text-fill-color:#fff !important;-webkit-text-stroke:0 !important}
 html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d) .footer-wordmark span:last-child{color:#000 !important;-webkit-text-fill-color:#000 !important}
+
+/* Footer wordmark: no colour change on hover */
+html body:not(#a):not(#b):not(#c):not(#d):not(#e) .footer-wordmark:hover,
+html body:not(#a):not(#b):not(#c):not(#d):not(#e) .footer-wordmark:hover *{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d):not(#e) .footer-wordmark:hover,
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d):not(#e) .footer-wordmark:hover *{color:#000 !important;-webkit-text-fill-color:#000 !important}
