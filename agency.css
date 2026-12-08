@@ -2122,3 +2122,7 @@ html body:not(#a):not(#b):not(#c) .whatsapp-float span{display:none !important}
   html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover{outline:2px solid #00c853;outline-offset:-2px}
   html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover .flipper-card-heading{color:#00c853 !important;-webkit-text-fill-color:#00c853 !important}
 }
+
+/* WhatsApp button: same size as the Nelon AI launcher (54px) */
+html body:not(#a):not(#b):not(#c):not(#d) .whatsapp-float{width:54px !important;height:54px !important;min-width:0 !important}
+html body:not(#a):not(#b):not(#c):not(#d) .whatsapp-float svg{width:28px !important;height:28px !important}
