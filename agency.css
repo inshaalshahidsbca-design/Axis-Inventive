@@ -1886,3 +1886,14 @@ html body:not(#_) #assistant-dialog .assistant-prompts button,html body:not(#_) 
 html body:not(#_) #assistant-dialog #assistant-suggestions button,
 html body:not(#_) #assistant-dialog .assistant-suggestions > *{color:rgba(255,255,255,.88) !important;-webkit-text-fill-color:rgba(255,255,255,.88) !important;border-color:rgba(255,255,255,.28) !important}
 html body:not(#_) #assistant-dialog #assistant-suggestions button:hover{color:#fff !important;-webkit-text-fill-color:#fff !important;background:rgba(255,255,255,.1) !important}
+
+/* White text on dark surfaces (overrides the light-theme "everything black" rule) */
+html body:not(#_) :is(
+  .footer-newsletter-field button,
+  .has-hero-media .unique-tags li,
+  .work-marquee-item figcaption,
+  .studio-location, .studio-location *,
+  .case-stage .case-arrow, .case-stage .case-arrow *,
+  .case-position, .case-pair figure > span,
+  #assistant-dialog #assistant-close
+){color:#fff !important;-webkit-text-fill-color:#fff !important}
