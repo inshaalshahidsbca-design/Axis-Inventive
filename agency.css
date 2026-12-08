@@ -1876,3 +1876,8 @@ html body .services-back { display:none; }
 @media (max-width: 640px) {
   html body:not(#_):not(:has(.menu-toggle[aria-expanded="true"])) .site-header .header-inner { padding-left:clamp(14px, 4.5vw, 20px) !important; padding-right:clamp(12px, 4vw, 18px) !important; }
 }
+
+/* Chat input: light text on the dark glass background */
+html body:not(#_) #assistant-dialog #assistant-input{color:#fff !important;caret-color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body:not(#_) #assistant-dialog #assistant-input::placeholder{color:rgba(255,255,255,.55) !important;-webkit-text-fill-color:rgba(255,255,255,.55) !important;opacity:1}
+html body:not(#_) #assistant-dialog .assistant-prompts button,html body:not(#_) #assistant-dialog [class*="chip"]{color:rgba(255,255,255,.85) !important}
