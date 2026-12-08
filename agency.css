@@ -2102,3 +2102,4 @@ html[data-theme="light"] body:not(#_) :is(.studio-discipline-links a,.studio-abo
   html body:not(#a):not(#b):not(#c) :is(.work-marquee-view,.case-video,.case-slide,.studio-logo-link):hover,
   html body:not(#a):not(#b):not(#c) :is(.work-marquee-view,.case-video,.studio-logo-link):hover *{color:inherit !important;-webkit-text-fill-color:inherit !important}
 }
+html body:not(#_) a.flipper-action-btn{text-decoration:none;display:grid;place-items:center}

@@ -320,10 +320,9 @@ if (flipperCards.length) {
 
     const actionBtn = card.querySelector('.flipper-action-btn');
     if (actionBtn) {
-      actionBtn.addEventListener('click', (event) => {
-        event.stopPropagation();
-        toggleFlipper(card);
-      });
+      // The arrow is a link to the step's own page: let it navigate, don't toggle the card.
+      actionBtn.addEventListener('click', (event) => event.stopPropagation());
+      actionBtn.addEventListener('keydown', (event) => event.stopPropagation());
     }
   });
 }
