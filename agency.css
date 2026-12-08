@@ -1931,3 +1931,9 @@ html body:not(#_) .work-marquee-item figcaption{display:none !important}
 /* Project viewer popup: white text on its dark panel */
 html body:not(#_) .work-viewer :is(.work-viewer-title,.work-viewer-client,h2,h3,p,span,button){color:#fff !important;-webkit-text-fill-color:#fff !important}
 html body:not(#_) .work-viewer .work-viewer-client{border-color:rgba(255,255,255,.35) !important;color:rgba(255,255,255,.8) !important;-webkit-text-fill-color:rgba(255,255,255,.8) !important}
+
+/* Project viewer follows the theme: light mode = white panel, black text */
+html[data-theme="light"] body:not(#_) .work-viewer{background:#fff !important;color:#0b0b0e !important;border-color:rgba(0,0,0,.12) !important}
+html[data-theme="light"] body:not(#_) .work-viewer :is(.work-viewer-title,.work-viewer-caption strong,h2,h3,p){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+html[data-theme="light"] body:not(#_) .work-viewer .work-viewer-client{color:#52525b !important;-webkit-text-fill-color:#52525b !important;border-color:rgba(0,0,0,.18) !important}
+html[data-theme="light"] body:not(#_) .work-viewer .work-viewer-stage figure span{color:#fff !important;-webkit-text-fill-color:#fff !important}
