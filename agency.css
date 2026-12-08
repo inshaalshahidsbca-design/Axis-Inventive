@@ -1918,3 +1918,9 @@ html body:not(#_) .work-arrow-prev{left:clamp(8px,2vw,24px)}
 html body:not(#_) .work-arrow-next{right:clamp(8px,2vw,24px)}
 html body:not(#_) .work-slider.no-overflow .work-arrow{display:none}
 @media (max-width:640px){html body:not(#_) .work-arrow{width:40px;height:40px;margin-top:-20px;font-size:24px}}
+
+/* Phones/touch: show the image only; tapping it opens the project */
+@media (hover:none), (max-width:640px){
+  html body:not(#_) .work-marquee-view{background:none !important}
+  html body:not(#_) .work-marquee-view .work-marquee-view-label{display:none !important}
+}
