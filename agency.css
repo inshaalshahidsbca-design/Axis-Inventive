@@ -2061,3 +2061,8 @@ html body:not(#_) .process-hero .process-steps a[aria-current="page"],html body:
 html body:not(#_) .process-hero .process-steps a[aria-current="page"] span{background:none}
 @media (max-width:640px){html body:not(#_) .process-hero{min-height:100svh}}
 html body:not(#_) .process-hero{padding-top:clamp(120px,14vw,170px) !important}
+
+/* About collage: no black or white gradient over the two photos (both themes) */
+html body:not(#_) .studio-location{background-image:url("assets/about/karachi-location.svg") !important}
+html body:not(#_) .studio-collage-main figcaption{background:none !important}
+html body:not(#_) :is(.studio-collage-main figcaption,.studio-location,.studio-location *){color:#fff !important;-webkit-text-fill-color:#fff !important;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 14px rgba(0,0,0,.45)}
