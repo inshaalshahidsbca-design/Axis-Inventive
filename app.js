@@ -372,3 +372,13 @@ document.querySelectorAll('.showcase-gallery').forEach((gallery, cardIndex) => {
   });
   nav.append(copy);
 })();
+
+// How It Works: the whole card opens its step page (the arrow buttons were removed).
+document.querySelectorAll('.flipper-card[data-href]').forEach((card) => {
+  card.style.cursor = 'pointer';
+  card.setAttribute('role', 'link');
+  card.tabIndex = 0;
+  const go = () => { window.location.href = card.dataset.href; };
+  card.addEventListener('click', (e) => { e.stopImmediatePropagation(); go(); }, true);
+  card.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } }, true);
+});

@@ -2116,3 +2116,9 @@ html body:not(#_) a.flipper-action-btn{text-decoration:none;display:grid;place-i
 html body:not(#a):not(#b):not(#c) .whatsapp-float{width:58px !important;height:58px !important;padding:0 !important;border-radius:50% !important;display:grid !important;place-items:center !important;background:#25d366 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 html body:not(#a):not(#b):not(#c) .whatsapp-float span{display:none !important}
 @media (hover:hover){html body:not(#a):not(#b):not(#c) .whatsapp-float:hover{background:#1ebe5b !important;color:#fff !important}}
+
+/* How It Works cards: green hover */
+@media (hover:hover){
+  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover{outline:2px solid #00c853;outline-offset:-2px}
+  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover .flipper-card-heading{color:#00c853 !important;-webkit-text-fill-color:#00c853 !important}
+}
