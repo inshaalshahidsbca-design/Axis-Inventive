@@ -1904,3 +1904,17 @@ html body:not(#_) #assistant-dialog .nelon-welcome :is(h2,svg){color:#fff !impor
 html body:not(#_) #assistant-dialog .nelon-welcome .nelon-smile{stroke:#fff !important}
 html body:not(#_) #assistant-dialog .nelon-welcome p{color:rgba(255,255,255,.75) !important;-webkit-text-fill-color:rgba(255,255,255,.75) !important}
 html body:not(#_) #assistant-dialog .nelon-welcome button{color:#000 !important;-webkit-text-fill-color:#000 !important;background:#fff !important}
+
+/* Service work slider: manual, with arrows */
+html body:not(#_) .work-slider{position:relative}
+html body:not(#_) .work-marquee.is-manual{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask-image:none;mask-image:none;padding-inline:clamp(16px,4vw,48px);scroll-padding-inline:clamp(16px,4vw,48px)}
+html body:not(#_) .work-marquee.is-manual::-webkit-scrollbar{display:none}
+html body:not(#_) .work-marquee.is-manual .work-marquee-track{animation:none !important;transform:none !important}
+html body:not(#_) .work-marquee.is-manual .work-marquee-item{scroll-snap-align:start}
+html body:not(#_) .work-arrow{position:absolute;top:50%;z-index:5;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:opacity .2s,background .2s}
+html body:not(#_) .work-arrow:hover{background:rgba(0,0,0,.85)}
+html body:not(#_) .work-arrow:disabled{opacity:.25;cursor:default}
+html body:not(#_) .work-arrow-prev{left:clamp(8px,2vw,24px)}
+html body:not(#_) .work-arrow-next{right:clamp(8px,2vw,24px)}
+html body:not(#_) .work-slider.no-overflow .work-arrow{display:none}
+@media (max-width:640px){html body:not(#_) .work-arrow{width:40px;height:40px;margin-top:-20px;font-size:24px}}

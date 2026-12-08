@@ -403,3 +403,41 @@ document.querySelectorAll('.work-marquee').forEach(marquee => {
   }, { rootMargin: '600px 0px' });
   observer.observe(marquee);
 });
+
+// Work slider: no auto-scroll. Swipe or use the arrow buttons instead.
+document.querySelectorAll('.work-marquee').forEach(marquee => {
+  const track = marquee.querySelector('.work-marquee-track');
+  if (!track || marquee.dataset.arrows) return;
+  marquee.dataset.arrows = '1';
+  marquee.classList.add('is-manual');
+  track.querySelectorAll('.work-marquee-item[aria-hidden="true"]').forEach(copy => copy.remove());
+  const step = () => {
+    const item = track.querySelector('.work-marquee-item');
+    return item ? item.getBoundingClientRect().width + 16 : 320;
+  };
+  const make = (dir, label, symbol) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `work-arrow work-arrow-${dir}`;
+    button.setAttribute('aria-label', label);
+    button.textContent = symbol;
+    button.addEventListener('click', () => marquee.scrollBy({ left: dir === 'next' ? step() : -step(), behavior: 'smooth' }));
+    return button;
+  };
+  const wrap = document.createElement('div');
+  wrap.className = 'work-slider';
+  marquee.parentNode.insertBefore(wrap, marquee);
+  wrap.append(marquee);
+  const prev = make('prev', 'Previous project', '‹');
+  const next = make('next', 'Next project', '›');
+  wrap.append(prev, next);
+  const update = () => {
+    const max = marquee.scrollWidth - marquee.clientWidth - 2;
+    prev.disabled = marquee.scrollLeft <= 2;
+    next.disabled = marquee.scrollLeft >= max;
+    wrap.classList.toggle('no-overflow', max <= 0);
+  };
+  marquee.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
