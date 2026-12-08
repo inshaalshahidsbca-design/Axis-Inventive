@@ -1925,3 +1925,9 @@ html body:not(#_) .work-slider.no-overflow .work-arrow{display:none}
   html body:not(#_) .work-marquee-view .work-marquee-view-label{display:none !important}
 }
 html body:not(#_) .has-case-link .case-slide{cursor:pointer}
+
+/* Work slider: image only, no caption text */
+html body:not(#_) .work-marquee-item figcaption{display:none !important}
+/* Project viewer popup: white text on its dark panel */
+html body:not(#_) .work-viewer :is(.work-viewer-title,.work-viewer-client,h2,h3,p,span,button){color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body:not(#_) .work-viewer .work-viewer-client{border-color:rgba(255,255,255,.35) !important;color:rgba(255,255,255,.8) !important;-webkit-text-fill-color:rgba(255,255,255,.8) !important}
