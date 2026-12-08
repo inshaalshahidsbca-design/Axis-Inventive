@@ -1961,3 +1961,9 @@ html body:not(#_) .nav-cta-menu{display:none}
   html body:not(#_) .header-inner > .menu-toggle{margin-left:auto !important}
   html body:not(#_) .header-inner > .theme-toggle{margin-left:6px !important}
 }
+/* Phone header: day/night icon, then the menu icon at the far right edge */
+@media (max-width:1023px){
+  html body:not(#_) .header-inner > .theme-toggle{margin-left:auto !important;order:2}
+  html body:not(#_) .header-inner > .menu-toggle{margin-left:6px !important;order:3}
+  html body:not(#_) .header-inner > .site-nav{order:4}
+}
