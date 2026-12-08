@@ -356,3 +356,20 @@ document.querySelectorAll('.showcase-gallery').forEach((gallery, cardIndex) => {
     if (onScreen && !held && !showcaseMotion.matches && !document.hidden) show(current + 1);
   }, 4800), cardIndex * 1400);
 });
+
+// Phones/tablets: "Book a call" lives inside the menu with the other links.
+(() => {
+  const cta = document.querySelector('.header-inner > .nav-cta');
+  const nav = document.getElementById('site-nav');
+  if (!cta || !nav || nav.querySelector('.nav-cta-menu')) return;
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'nav-cta-menu';
+  copy.textContent = cta.textContent.trim() || 'Book a call';
+  copy.addEventListener('click', () => {
+    const toggle = document.getElementById('menu-toggle');
+    if (toggle && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+    cta.click();
+  });
+  nav.append(copy);
+})();
