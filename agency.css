@@ -2126,3 +2126,4 @@ html body:not(#a):not(#b):not(#c) .whatsapp-float span{display:none !important}
 /* WhatsApp button: same size as the Nelon AI launcher (54px) */
 html body:not(#a):not(#b):not(#c):not(#d) .whatsapp-float{width:54px !important;height:54px !important;min-width:0 !important}
 html body:not(#a):not(#b):not(#c):not(#d) .whatsapp-float svg{width:28px !important;height:28px !important}
+html body:not(#a):not(#b):not(#c):not(#d) .whatsapp-float{box-sizing:border-box !important;padding:0 !important;line-height:0 !important;min-height:0 !important;max-height:54px !important;border:0 !important}
