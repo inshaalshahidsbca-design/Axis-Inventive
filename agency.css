@@ -1937,3 +1937,8 @@ html[data-theme="light"] body:not(#_) .work-viewer{background:#fff !important;co
 html[data-theme="light"] body:not(#_) .work-viewer :is(.work-viewer-title,.work-viewer-caption strong,h2,h3,p){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
 html[data-theme="light"] body:not(#_) .work-viewer .work-viewer-client{color:#52525b !important;-webkit-text-fill-color:#52525b !important;border-color:rgba(0,0,0,.18) !important}
 html[data-theme="light"] body:not(#_) .work-viewer .work-viewer-stage figure span{color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+/* Contact route cards follow the theme: light mode = white card, black text */
+html[data-theme="light"] body:not(#_) .connect-routes > :is(a,button){background:rgba(255,255,255,.92) !important;border-color:rgba(0,0,0,.1) !important;color:#0b0b0e !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="light"] body:not(#_) .connect-routes > :is(a,button) *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important;border-color:rgba(0,0,0,.15) !important}
+html[data-theme="light"] body:not(#_) .connect-routes > :is(a,button) svg{stroke:currentColor}
