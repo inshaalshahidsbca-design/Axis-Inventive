@@ -2111,3 +2111,8 @@ html body:not(#_) a.flipper-action-btn{text-decoration:none;display:grid;place-i
   html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-action-btn,.button,button,[class*="arrow"]):hover *{color:#fff !important;-webkit-text-fill-color:#fff !important;stroke:currentColor}
   html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-card,.showcase-card):hover{border-color:#00c853 !important}
 }
+
+/* WhatsApp: official logo only, round button */
+html body:not(#a):not(#b):not(#c) .whatsapp-float{width:58px !important;height:58px !important;padding:0 !important;border-radius:50% !important;display:grid !important;place-items:center !important;background:#25d366 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body:not(#a):not(#b):not(#c) .whatsapp-float span{display:none !important}
+@media (hover:hover){html body:not(#a):not(#b):not(#c) .whatsapp-float:hover{background:#1ebe5b !important;color:#fff !important}}
