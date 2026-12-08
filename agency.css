@@ -1897,3 +1897,10 @@ html body:not(#_) :is(
   .case-position, .case-pair figure > span,
   #assistant-dialog #assistant-close
 ){color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+/* Phone welcome screen: solid black backdrop, pure white smile, eyes and text */
+html body:not(#_) #assistant-dialog .nelon-welcome{background:#000 !important}
+html body:not(#_) #assistant-dialog .nelon-welcome :is(h2,svg){color:#fff !important;-webkit-text-fill-color:#fff !important}
+html body:not(#_) #assistant-dialog .nelon-welcome .nelon-smile{stroke:#fff !important}
+html body:not(#_) #assistant-dialog .nelon-welcome p{color:rgba(255,255,255,.75) !important;-webkit-text-fill-color:rgba(255,255,255,.75) !important}
+html body:not(#_) #assistant-dialog .nelon-welcome button{color:#000 !important;-webkit-text-fill-color:#000 !important;background:#fff !important}
