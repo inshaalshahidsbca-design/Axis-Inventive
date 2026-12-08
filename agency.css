@@ -2070,3 +2070,35 @@ html body:not(#_) :is(.studio-collage-main figcaption,.studio-location,.studio-l
 /* Light mode: link hover turns blue (same as dark mode) */
 html[data-theme="light"] body:not(#_) :is(.studio-discipline-links a,.studio-about-heading a):is(:hover,:focus-visible),
 html[data-theme="light"] body:not(#_) :is(.studio-discipline-links a,.studio-about-heading a):is(:hover,:focus-visible) *{color:var(--hover-blue) !important;-webkit-text-fill-color:var(--hover-blue) !important}
+
+/* =====================================================================
+   HOVER = BLUE ONLY, whole website, light and dark mode.
+   Text links turn blue; filled/outlined buttons fill blue with white text;
+   cards get a blue border. (Placed last + high specificity on purpose.)
+   ===================================================================== */
+:root{--hb:#2f7bff}
+:root[data-theme="light"]{--hb:#175cd3}
+@media (hover:hover){
+  /* 1. Plain text links and text buttons */
+  html body:not(#a):not(#b):not(#c) :is(a,button,summary,[role="button"]):hover,
+  html body:not(#a):not(#b):not(#c) :is(a,button,summary,[role="button"]):hover :is(span,strong,b,em,small,svg){color:var(--hb) !important;-webkit-text-fill-color:var(--hb) !important}
+
+  /* 2. Filled / outlined buttons: blue fill, white text */
+  html body:not(#a):not(#b):not(#c) :is(.button,.nav-cta,.nav-cta-menu,.flipper-more,.footer-newsletter-field button,.assistant-form button,.nelon-welcome button,.whatsapp-float,.studio-contact-circle,.work-arrow,.case-arrow,.flipper-action-btn,.work-viewer-close,.project-dialog-close,#assistant-close,.assistant-suggestions button,.process-steps a,.portfolio-viewer-navigation button,.project-back,.studio-footer .footer-studio a,.filter-rail button,.portfolio-filters button,.carousel-controls button,.video-motion-toggle,#skip-intro,.portfolio-explore > span,.footer-meta a[class]):hover{background:var(--hb) !important;border-color:var(--hb) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:0 8px 22px color-mix(in srgb,var(--hb) 35%,transparent) !important}
+  html body:not(#a):not(#b):not(#c) :is(.button,.nav-cta,.nav-cta-menu,.flipper-more,.footer-newsletter-field button,.assistant-form button,.nelon-welcome button,.whatsapp-float,.studio-contact-circle,.work-arrow,.case-arrow,.flipper-action-btn,.work-viewer-close,.project-dialog-close,#assistant-close,.assistant-suggestions button,.process-steps a,.portfolio-viewer-navigation button,.project-back,.studio-footer .footer-studio a,.filter-rail button,.portfolio-filters button,.carousel-controls button,.video-motion-toggle,#skip-intro,.portfolio-explore > span,.footer-meta a[class]):hover *{color:#fff !important;-webkit-text-fill-color:#fff !important;fill:currentColor}
+  html body:not(#a):not(#b):not(#c) .portfolio-explore:hover > span{background:var(--hb) !important;border-color:var(--hb) !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+  /* 3. Icon buttons: blue icon + blue border */
+  html body:not(#a):not(#b):not(#c) :is(.social-icon-btn,.theme-toggle,.menu-toggle):hover{border-color:var(--hb) !important;color:var(--hb) !important;-webkit-text-fill-color:var(--hb) !important;background:transparent !important}
+  html body:not(#a):not(#b):not(#c) :is(.social-icon-btn,.theme-toggle,.menu-toggle):hover *{color:var(--hb) !important;-webkit-text-fill-color:var(--hb) !important}
+  html body:not(#a):not(#b):not(#c) .menu-toggle:hover span{background:var(--hb) !important}
+  html body:not(#a):not(#b):not(#c) #assistant-launcher:hover{box-shadow:0 0 0 2px var(--hb),0 10px 28px color-mix(in srgb,var(--hb) 40%,transparent) !important}
+
+  /* 4. Cards: blue border on hover */
+  html body:not(#a):not(#b):not(#c) :is(.showcase-card,.service-card,.portfolio-card,.discipline-row,.case-card,.connect-routes > *,.project-benefits section,.work-marquee-item):hover{border-color:var(--hb) !important}
+  html body:not(#a):not(#b):not(#c) .showcase-card:hover .showcase-arrow{background:var(--hb) !important;border-color:var(--hb) !important}
+
+  /* Keep whole-card links readable: only their arrow/title turns blue, not image captions */
+  html body:not(#a):not(#b):not(#c) :is(.work-marquee-view,.case-video,.case-slide,.studio-logo-link):hover,
+  html body:not(#a):not(#b):not(#c) :is(.work-marquee-view,.case-video,.studio-logo-link):hover *{color:inherit !important;-webkit-text-fill-color:inherit !important}
+}
