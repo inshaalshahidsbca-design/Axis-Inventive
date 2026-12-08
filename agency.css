@@ -2103,3 +2103,11 @@ html[data-theme="light"] body:not(#_) :is(.studio-discipline-links a,.studio-abo
   html body:not(#a):not(#b):not(#c) :is(.work-marquee-view,.case-video,.studio-logo-link):hover *{color:inherit !important;-webkit-text-fill-color:inherit !important}
 }
 html body:not(#_) a.flipper-action-btn{text-decoration:none;display:grid;place-items:center}
+
+/* HOVER = GREEN only in "How It Works" and "Your vision" sections (overrides site-wide blue) */
+@media (hover:hover){
+  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) a:hover{color:#00c853 !important;-webkit-text-fill-color:#00c853 !important}
+  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-action-btn,.button,button,.showcase-arrow,[class*="arrow"]):hover{background:#00c853 !important;border-color:#00c853 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-action-btn,.button,button,[class*="arrow"]):hover *{color:#fff !important;-webkit-text-fill-color:#fff !important;stroke:currentColor}
+  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-card,.showcase-card):hover{border-color:#00c853 !important}
+}
