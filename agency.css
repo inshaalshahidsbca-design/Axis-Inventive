@@ -1881,3 +1881,8 @@ html body .services-back { display:none; }
 html body:not(#_) #assistant-dialog #assistant-input{color:#fff !important;caret-color:#fff !important;-webkit-text-fill-color:#fff !important}
 html body:not(#_) #assistant-dialog #assistant-input::placeholder{color:rgba(255,255,255,.55) !important;-webkit-text-fill-color:rgba(255,255,255,.55) !important;opacity:1}
 html body:not(#_) #assistant-dialog .assistant-prompts button,html body:not(#_) #assistant-dialog [class*="chip"]{color:rgba(255,255,255,.85) !important}
+
+/* Chat suggestion chips: readable light text everywhere */
+html body:not(#_) #assistant-dialog #assistant-suggestions button,
+html body:not(#_) #assistant-dialog .assistant-suggestions > *{color:rgba(255,255,255,.88) !important;-webkit-text-fill-color:rgba(255,255,255,.88) !important;border-color:rgba(255,255,255,.28) !important}
+html body:not(#_) #assistant-dialog #assistant-suggestions button:hover{color:#fff !important;-webkit-text-fill-color:#fff !important;background:rgba(255,255,255,.1) !important}
