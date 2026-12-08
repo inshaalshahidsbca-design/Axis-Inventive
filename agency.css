@@ -1970,3 +1970,6 @@ html body:not(#_) .nav-cta-menu{display:none}
 
 /* Light mode: project detail label = same outline pill as dark mode, in black */
 html[data-theme="light"] body:not(#_) .detail-label{background:transparent !important;border:1px solid rgba(0,0,0,.28) !important;color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+
+/* Light mode: "How It Works" heading on the light background in black */
+html[data-theme="light"] body:not(#_) .flipper-header :is(.flipper-title,.flipper-eyebrow){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
