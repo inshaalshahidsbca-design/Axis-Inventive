@@ -1993,3 +1993,10 @@ html body:not(#_) .process-steps a[aria-current="page"] *{color:#04140a !importa
 .process-deliverables li::before{content:"✓";position:absolute;left:18px;top:14px;color:#25d366;font-weight:800}
 @media (max-width:640px){.process-cover{aspect-ratio:4/3;border-radius:16px}.process-hero{padding-top:120px !important}}
 html body:not(#_) .legal-content h2 > span{white-space:nowrap;flex-shrink:0}
+
+/* Light mode: Nelon launcher icon = white orb with black eyes */
+html[data-theme="light"] body:not(#_) #assistant-launcher .nelon-orb{background:#fff !important;color:#0b0b0e !important;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.15) !important}
+html[data-theme="light"] body:not(#_) #assistant-launcher .nelon-orb svg{fill:#0b0b0e !important;color:#0b0b0e !important;filter:none !important}
+html[data-theme="light"] body:not(#_) #assistant-launcher .nelon-orb svg rect{fill:#0b0b0e !important}
+html[data-theme="light"] body:not(#_) #assistant-launcher .nelon-orb::before{border-top-color:rgba(0,0,0,.7) !important;border-right-color:rgba(0,0,0,.25) !important}
+html[data-theme="light"] body:not(#_) #assistant-launcher .nelon-orb::after{background:none !important;box-shadow:none !important}
