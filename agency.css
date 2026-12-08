@@ -1889,13 +1889,12 @@ html body:not(#_) #assistant-dialog #assistant-suggestions button:hover{color:#f
 
 /* White text on dark surfaces (overrides the light-theme "everything black" rule) */
 html body:not(#_) :is(
-  .footer-newsletter-field button,
   .has-hero-media .unique-tags li,
   .work-marquee-item figcaption,
   .studio-location, .studio-location *,
   .case-stage .case-arrow, .case-stage .case-arrow *,
   .case-position, .case-pair figure > span,
-  #assistant-dialog #assistant-close
+  .work-viewer-close
 ){color:#fff !important;-webkit-text-fill-color:#fff !important}
 
 /* Phone welcome screen: solid black backdrop, pure white smile, eyes and text */
@@ -1942,3 +1941,12 @@ html[data-theme="light"] body:not(#_) .work-viewer .work-viewer-stage figure spa
 html[data-theme="light"] body:not(#_) .connect-routes > :is(a,button){background:rgba(255,255,255,.92) !important;border-color:rgba(0,0,0,.1) !important;color:#0b0b0e !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme="light"] body:not(#_) .connect-routes > :is(a,button) *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important;border-color:rgba(0,0,0,.15) !important}
 html[data-theme="light"] body:not(#_) .connect-routes > :is(a,button) svg{stroke:currentColor}
+
+/* Light mode: dark cards/buttons become white with black text (photo overlays stay dark for contrast) */
+html[data-theme="light"] body:not(#_) :is(.footer-newsletter-field button, .flipper-badge-step, .portfolio-explore > span){background:#fff !important;color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important;border:1px solid rgba(0,0,0,.18) !important;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+html[data-theme="light"] body:not(#_) :is(.footer-newsletter-field button, .flipper-badge-step, .portfolio-explore > span) *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+html[data-theme="light"] body:not(#_) .footer-newsletter-field button:hover{background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-theme="light"] body:not(#_) .footer-newsletter-field button:hover *{color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+html body:not(#_) #assistant-dialog #assistant-close{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html:not([data-theme="light"]) body:not(#_) .footer-newsletter-field button{color:#fff !important;-webkit-text-fill-color:#fff !important}
