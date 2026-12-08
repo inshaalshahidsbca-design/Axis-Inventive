@@ -158,7 +158,55 @@ await writeFile(new URL('terms.html', root), page('Terms of Service', 'The terms
   ['Changes to these terms', 'We may update these terms from time to time. The “Last updated” date above shows when they last changed.'],
   ['Contact', `Questions about these terms? Email ${legalEmail}.`]
 ])));
-const published = ['index.html', 'about.html', 'contact.html', 'services.html', 'portfolio.html', 'privacy.html', 'terms.html'];
+
+// ---- "How It Works" step pages (linked from the home page process cards) ----
+// Each step: [slug, number, name, image, headline, intro, sections, deliverables]
+const PROCESS = [
+  ['discover', '01', 'Discover', 'assets/process/01-discover-site-plan.jpg', 'We start by understanding you.',
+    'Every project begins with listening. Before we design or build anything, we learn about your business, your audience and what success looks like for you, so the work that follows is aimed at the right goal.', [
+    ['Getting to know your business', 'We talk through who you are, what you offer and where the project fits in your plans. A short call or meeting is usually enough to start, and we follow up with questions in writing.'],
+    ['Your goals and audience', 'We agree what the project should achieve, for example selling property off-plan, explaining a product, or attracting new clients online, and who it needs to speak to.'],
+    ['Reviewing what you already have', 'Drawings, plans, CAD or 3D files, brand guidelines, photos, an existing website, or examples you like. These help us understand the starting point and avoid repeating work.'],
+    ['Scope, timeline and budget', 'Together we decide what is included, what is not, and in what order. You receive a written proposal with the scope, timeline and cost before any work begins.']
+  ], ['Clear project goals', 'Agreed scope and priorities', 'A written proposal with timeline and cost', 'A list of the files and information we need from you']],
+  ['design', '02', 'Design', 'assets/process/02-design-architectural-model.jpg', 'Ideas turned into a clear direction.',
+    'With the goals agreed, we turn ideas into something you can see and react to. We explore the look, the structure and the experience early, while changes are quick and easy.', [
+    ['Concepts and references', 'We gather visual references, moods and examples, and share first concepts so we agree on a direction before the detailed work starts.'],
+    ['Models, layouts and wireframes', 'Depending on the project, this means 3D models and camera views, website page layouts, user flows, or a storyboard for an animation.'],
+    ['Look and feel', 'Materials, lighting, colour, type and interface style are refined to match your brand and the audience you want to reach.'],
+    ['Review and refine', 'You review each stage and tell us what to change. We refine the design in agreed rounds until you approve the direction.']
+  ], ['Approved concept and style direction', 'Models, layouts, wireframes or storyboards', 'Feedback rounds recorded and resolved', 'A design you have signed off before production']],
+  ['develop', '03', 'Develop', 'assets/process/03-develop-coding.jpg', 'The approved design, brought to life.',
+    'This is where the design becomes the finished thing: renders, animations, virtual tours, real-time experiences, configurators or websites, built carefully and checked as we go.', [
+    ['Production', 'Our team builds the final work using the tools that suit the project, from 3D rendering and real-time engines to web development.'],
+    ['Progress you can see', 'We share work in progress at agreed points, so there are no surprises and you can give feedback while it is still easy to act on.'],
+    ['Quality checks', 'We check the details: accuracy against your drawings or brief, image and motion quality, and for digital products, performance on different devices and screen sizes.'],
+    ['Final adjustments', 'We apply your final round of feedback and prepare the work for delivery or launch.']
+  ], ['Finished renders, films, tours, apps or websites', 'Work-in-progress previews during production', 'Quality and device testing', 'Files prepared in the formats you need']],
+  ['launch-and-grow', '04', 'Launch & Grow', 'assets/process/04-launch-and-grow.jpg', 'Ready for the world, and ready to grow.',
+    'Delivery is not the end. We help you launch the work, use it well, and improve it over time so it keeps supporting your sales, marketing and clients.', [
+    ['Launch', 'We hand over the final files or publish the experience, for example taking a website live or setting up a virtual tour or configurator on your site.'],
+    ['Testing in the real world', 'We check that everything works as expected once it is live, and fix anything that needs attention.'],
+    ['Handover and guidance', 'You receive the files and access you need, with guidance on how to use, share and update the work.'],
+    ['Ongoing support and growth', 'If you would like, we can stay involved with updates, new content, SEO and digital growth, and new visuals as your project develops.']
+  ], ['Final delivery or live launch', 'Post-launch checks and fixes', 'Files, access and handover notes', 'Options for ongoing support and growth']]
+];
+function processPage([slug, num, name, image, headline, intro, sections, deliverables], index) {
+  const prev = PROCESS[(index + PROCESS.length - 1) % PROCESS.length];
+  const next = PROCESS[(index + 1) % PROCESS.length];
+  const toc = sections.map(([heading], i) => `<a href="#step-${i + 1}">${esc(heading)}</a>`).join('') + `<a href="#step-deliverables">What you receive</a>`;
+  const body = sections.map(([heading, text], i) => `<section id="step-${i + 1}"><h2><span>${String(i + 1).padStart(2, '0')}</span>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('')
+    + `<section id="step-deliverables"><h2><span>✓</span>What you receive</h2><ul class="process-deliverables">${deliverables.map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>`;
+  const steps = PROCESS.map(([s, n, label]) => `<a href="process-${s}.html"${s === slug ? ' aria-current="page"' : ''}><span>${n}</span>${esc(label)}</a>`).join('');
+  return `<section class="legal-hero process-hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#how-it-works">How It Works</a><span>/</span><span aria-current="page">${esc(name)}</span></nav><p class="process-step-label">Step ${num} of 04</p><h1>${esc(name)}</h1><p class="legal-intro"><strong>${esc(headline)}</strong> ${esc(intro)}</p><nav class="process-steps" aria-label="Process steps">${steps}</nav><figure class="process-cover"><img src="${esc(image)}" alt="${esc(name)} stage of the Axis Inventive process" fetchpriority="high"></figure></div></section>`
+    + `<section class="legal-body"><div class="wrap legal-layout"><nav class="legal-toc" aria-label="On this page">${toc}</nav><div class="legal-content">${body}</div></div></section>`
+    + `<section class="service-cta"><div class="wrap"><span class="page-kicker">Start with step 01</span><h2>Have a project in mind?</h2><a class="button button-primary" href="contact.html#inquiry">Send an inquiry <span aria-hidden="true">↗</span></a></div></section>`
+    + `<nav class="service-pagination wrap" aria-label="More steps"><a href="process-${prev[0]}.html"><span>Previous step</span><strong>${prev[1]} — ${esc(prev[2])}</strong></a><a href="process-${next[0]}.html"><span>Next step</span><strong>${next[1]} — ${esc(next[2])}</strong></a></nav>`;
+}
+for (const [i, step] of PROCESS.entries()) {
+  await writeFile(new URL(`process-${step[0]}.html`, root), page(`${step[2]} — How It Works`, `${step[2]}: step ${step[1]} of the Axis Inventive project process. ${step[4]}`, processPage(step, i)));
+}
+const published = ['index.html', 'about.html', 'contact.html', 'services.html', 'portfolio.html', 'privacy.html', 'terms.html', ...PROCESS.map(step => `process-${step[0]}.html`)];
 for (let index = 0; index < services.length; index++) {
   const service = services[index];
   const projects = allProjects.filter(project => project.service.slug === service.slug);

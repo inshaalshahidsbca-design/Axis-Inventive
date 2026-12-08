@@ -1973,3 +1973,23 @@ html[data-theme="light"] body:not(#_) .detail-label{background:transparent !impo
 
 /* Light mode: "How It Works" heading on the light background in black */
 html[data-theme="light"] body:not(#_) .flipper-header :is(.flipper-title,.flipper-eyebrow){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+
+/* "How It Works" step pages */
+html body:not(#_) .flipper-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 18px;border-radius:999px;background:#fff;color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important;font-size:13px;font-weight:700;text-decoration:none;position:relative;z-index:3}
+html body:not(#_) .flipper-more *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+html body:not(#_) .flipper-more:hover{background:#25d366}
+.process-step-label{margin:26px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--surface-muted)}
+.process-hero h1{margin-top:10px !important}
+.process-hero .legal-intro strong{display:block;margin-bottom:8px;font-size:1.15em;color:var(--surface-text)}
+.process-steps{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.process-steps a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--surface-line);border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:inherit}
+.process-steps a span{font-size:11px;opacity:.6}
+html body:not(#_) .process-steps a[aria-current="page"]{background:#25d366;border-color:#25d366;color:#04140a !important;-webkit-text-fill-color:#04140a !important}
+html body:not(#_) .process-steps a[aria-current="page"] *{color:#04140a !important;-webkit-text-fill-color:#04140a !important}
+.process-cover{margin:8px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:16/7}
+.process-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.process-deliverables{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.process-deliverables li{padding:14px 18px 14px 44px;border:1px solid var(--surface-line);border-radius:14px;position:relative}
+.process-deliverables li::before{content:"✓";position:absolute;left:18px;top:14px;color:#25d366;font-weight:800}
+@media (max-width:640px){.process-cover{aspect-ratio:4/3;border-radius:16px}.process-hero{padding-top:120px !important}}
+html body:not(#_) .legal-content h2 > span{white-space:nowrap;flex-shrink:0}
