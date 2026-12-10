@@ -219,275 +219,6 @@ body .assistant-dialog {
   }
 }
 
-/* ==========================================================================
-   Feature Flipper — How It Works (Framer-inspired interactive workflow)
-   ========================================================================== */
-.how-it-works {
-  position: relative;
-  background: var(--surface);
-  color: var(--surface-text);
-  overflow: hidden;
-  padding: 100px 0;
-  scroll-margin-top: 90px;
-  transition: background .3s ease, color .3s ease;
-}
-
-.flipper-header {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.flipper-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--surface-muted);
-  display: block;
-  margin-bottom: 12px;
-}
-
-.flipper-title {
-  font-family: var(--font-heading);
-  font-size: clamp(44px, 5.5vw, 68px);
-  font-weight: 600;
-  letter-spacing: -.03em;
-  line-height: 1.05;
-  color: var(--surface-text);
-  margin: 0;
-}
-
-.flipper-grid {
-  display: flex;
-  gap: 18px;
-  width: 100%;
-  min-height: 520px;
-  align-items: stretch;
-  position: relative;
-  z-index: 1;
-}
-
-.flipper-card {
-  flex: 1 1 20%;
-  border-radius: 26px;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  cursor: pointer;
-  min-height: 520px;
-  display: flex;
-  flex-direction: column;
-  transition: flex 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.25);
-  user-select: none;
-  outline: none;
-}
-
-.flipper-card:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 4px;
-}
-
-.flipper-card:hover {
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
-}
-
-.flipper-card.is-active {
-  flex: 2.3 1 40%;
-}
-
-.flipper-grid:has(.flipper-card.is-active) .flipper-card:not(.is-active) {
-  flex: 0.85 1 20%;
-}
-
-@media (hover: hover) and (min-width: 901px) {
-  .flipper-grid:hover .flipper-card {
-    flex: 0.85 1 20%;
-  }
-
-  .flipper-grid:hover .flipper-card:hover {
-    flex: 2.3 1 40%;
-  }
-}
-
-.flipper-card-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
-  z-index: -2;
-}
-
-.flipper-card:hover .flipper-card-bg,
-.flipper-card.is-active .flipper-card-bg {
-  transform: scale(1.05);
-}
-
-.flipper-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(8, 14, 22, 0.25) 0%, rgba(8, 14, 22, 0.55) 45%, rgba(6, 10, 16, 0.94) 100%);
-  z-index: -1;
-  transition: background 0.4s ease;
-}
-
-.flipper-card-inner {
-  padding: 30px 28px 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  color: #ffffff;
-  position: relative;
-  z-index: 2;
-  box-sizing: border-box;
-}
-
-.flipper-top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  gap: 10px;
-}
-
-.flipper-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 12px;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-}
-
-.flipper-badge-step {
-  font-family: var(--font-mono, monospace);
-  font-weight: 700;
-  font-size: 11px;
-  color: #38bdf8;
-  background: rgba(0, 0, 0, 0.4);
-  padding: 2px 7px;
-  border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-}
-
-.flipper-action-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1), background .25s ease, color .25s ease;
-}
-
-.flipper-card.is-active .flipper-action-btn,
-.flipper-card:hover .flipper-action-btn {
-  background: #ffffff;
-  color: #0b111a;
-  transform: rotate(45deg);
-}
-
-.flipper-main-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-top: 24px;
-  width: 100%;
-}
-
-.flipper-copy-block {
-  width: 100%;
-}
-
-.flipper-card-heading {
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.03em;
-  color: #ffffff;
-  margin: 0;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
-}
-
-.flipper-card-desc {
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
-  margin-top: 10px;
-  margin-bottom: 0;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-@media (max-width: 900px) {
-  .flipper-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    min-height: 0;
-    gap: 16px;
-  }
-
-  .flipper-card {
-    flex: none !important;
-    width: 100% !important;
-    min-height: 380px;
-  }
-
-  .flipper-card.is-active {
-    min-height: 380px;
-  }
-}
-
-@media (max-width: 580px) {
-  .flipper-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .flipper-card {
-    min-height: 340px;
-  }
-
-  .flipper-card-inner {
-    padding: 24px 20px 26px;
-  }
-
-  .flipper-card-heading {
-    font-size: 24px;
-  }
-
-  .flipper-card-desc {
-    font-size: 14px;
-  }
-}
-
-[data-theme="light"] .flipper-card-overlay {
-  background: linear-gradient(180deg, rgba(8, 14, 22, 0.3) 0%, rgba(8, 14, 22, 0.65) 50%, rgba(6, 10, 16, 0.95) 100%);
-}
-
-[data-theme="light"] .flipper-header .flipper-title {
-  color: #000000;
-}
-
 /* Three editorial service cards with independently selectable imagery. */
  /* "Your vision. Every dimension." - three image-led cards. Each card is a tall photo that
    crossfades between three images (app.js), with the copy laid over a dark gradient.
@@ -550,8 +281,8 @@ body .service-showcase::after { content:none; }
 @media(prefers-reduced-motion:reduce) { body main>section:not(.hero)::before, body .studio-footer::before { animation:none; } }
 /* Full-width smoke image behind the complete lower footer. */
 .footer-smoke-area { position:relative; isolation:isolate; }
-.footer-smoke-area::before { content:''; position:absolute; top:0; bottom:-34px; left:50%; width:100vw; transform:translateX(-50%); z-index:-1; pointer-events:none; background:linear-gradient(to bottom,var(--surface),transparent 18%),url('assets/backgrounds/footer-smoke.webp') center / cover no-repeat; opacity:.85; }
-[data-theme="light"] .footer-smoke-area::before { background:linear-gradient(to bottom,#000,transparent 18%),url('assets/backgrounds/footer-smoke.webp') center / cover no-repeat; filter:invert(1); opacity:.55; }
+.footer-smoke-area::before { content:''; position:absolute; top:0; bottom:-34px; left:50%; width:100vw; transform:translateX(-50%); z-index:-1; pointer-events:none; background:linear-gradient(to bottom,var(--surface),transparent 18%),none center / cover no-repeat; opacity:.85; }
+[data-theme="light"] .footer-smoke-area::before { background:linear-gradient(to bottom,#000,transparent 18%),none center / cover no-repeat; filter:invert(1); opacity:.55; }
 /* About: an editorial studio portrait, distinct from service pages. */
 .studio-about-hero { padding:150px 0 85px; }
 .studio-about-heading { display:grid; grid-template-columns:1.4fr 1fr; gap:8%; align-items:end; margin:45px 0 55px; }
@@ -559,7 +290,7 @@ body .service-showcase::after { content:none; }
 .studio-about-heading h1>span { color:var(--surface-muted); }
 .studio-about-heading p,.studio-narrative>p,.studio-mission-note p { color:var(--surface-muted); font-size:16px; line-height:1.85; }
 .studio-about-heading .inline-arrow { display:inline-flex; gap:36px; margin-top:14px; }
-.studio-collage { display:grid; grid-template-columns:1.65fr 1fr; gap:22px; }
+.studio-collage { display:grid; grid-template-columns:1fr; gap:22px; }
 .studio-collage figure { margin:0; min-width:0; overflow:hidden; border-radius:16px; }
 .studio-collage img { display:block; width:100%; height:100%; object-fit:cover; }
 .studio-collage-main { position:relative; min-height:530px; }
@@ -1974,24 +1705,6 @@ html[data-theme="light"] body:not(#_) .detail-label{background:transparent !impo
 /* Light mode: "How It Works" heading on the light background in black */
 html[data-theme="light"] body:not(#_) .flipper-header :is(.flipper-title,.flipper-eyebrow){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
 
-/* "How It Works" step pages */
-html body:not(#_) .flipper-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 18px;border-radius:999px;background:#fff;color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important;font-size:13px;font-weight:700;text-decoration:none;position:relative;z-index:3}
-html body:not(#_) .flipper-more *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
-html body:not(#_) .flipper-more:hover{background:#25d366}
-.process-step-label{margin:26px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--surface-muted)}
-.process-hero h1{margin-top:10px !important}
-.process-hero .legal-intro strong{display:block;margin-bottom:8px;font-size:1.15em;color:var(--surface-text)}
-.process-steps{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
-.process-steps a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--surface-line);border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:inherit}
-.process-steps a span{font-size:11px;opacity:.6}
-html body:not(#_) .process-steps a[aria-current="page"]{background:#25d366;border-color:#25d366;color:#04140a !important;-webkit-text-fill-color:#04140a !important}
-html body:not(#_) .process-steps a[aria-current="page"] *{color:#04140a !important;-webkit-text-fill-color:#04140a !important}
-.process-cover{margin:8px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:16/7}
-.process-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.process-deliverables{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.process-deliverables li{padding:14px 18px 14px 44px;border:1px solid var(--surface-line);border-radius:14px;position:relative}
-.process-deliverables li::before{content:"✓";position:absolute;left:18px;top:14px;color:#25d366;font-weight:800}
-@media (max-width:640px){.process-cover{aspect-ratio:4/3;border-radius:16px}.process-hero{padding-top:120px !important}}
 html body:not(#_) .legal-content h2 > span{white-space:nowrap;flex-shrink:0}
 
 /* Light mode: Nelon launcher icon = white orb with black eyes */
@@ -2161,3 +1874,65 @@ html:not([data-theme="light"]) body:not(#a):not(#b):not(#c):not(#d) #assistant-l
 /* Benefit step numbers (01, 02…): readable in both modes */
 html body:not(#a):not(#b):not(#c):not(#d) .project-benefits section::before{background:#fff !important;color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important;letter-spacing:.05em !important}
 html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d) .project-benefits section::before{background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+
+/* About introduction: building photograph behind the copy. */
+html body:not(#_) .studio-about-hero {
+  position:relative; isolation:isolate;
+  background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.48)),url("assets/portfolio/admin-building-exterior.jpg") center 45% / cover no-repeat;
+  min-height: min(780px, 90svh);
+  padding:clamp(130px,14vw,190px) 0 clamp(40px,6vw,80px);
+  display:flex; align-items:center;
+}
+html body:not(#_) .studio-about-hero > .wrap { position:relative; z-index:1; }
+html body:not(#_) .studio-about-hero :is(h1,h1 span,p,a,a span,.breadcrumbs span) {
+  color:#fff !important; -webkit-text-fill-color:#fff !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.3);
+}
+html body:not(#_) .studio-about-hero .inline-arrow { border-color:rgba(255,255,255,.7); }
+html body:not(#_) .studio-hero-caption { margin:24px 0 0; font-size:13px; }
+@media(max-width:600px) {
+  html body:not(#_) .studio-about-hero {
+    min-height:auto; background-position:60% center;
+    padding:125px 0 40px;
+  }
+}
+
+/* Keep the complete footer smoke artwork visible at every width. */
+html body:not(#_) .footer-smoke-area {
+  padding-bottom:clamp(24px,4vw,56px);
+}
+html body:not(#_) .footer-smoke-area::before {
+  inset:0; width:100%; transform:none;
+  background-size:100% 100%,cover;
+  background-position:center,center;
+  background-repeat:no-repeat;
+}
+html body:not(#_) .studio-footer .footer-wordmark {
+  width:100%; overflow:visible; padding-bottom:20px;
+}
+
+/* Plain backgrounds: no decorative smoke or atmospheric particles. */
+:root { --plain-page:#000; }
+:root[data-theme="light"] { --plain-page:#fff; }
+html body:not(#plain) { background:var(--plain-page) !important; }
+html body:not(#plain) main > section:not(.hero):not(.has-hero-media):not(.studio-about-hero),
+html body:not(#plain) .studio-footer,
+html body:not(#plain) .footer-smoke-area,
+html body:not(#plain) #assistant-dialog,
+html body:not(#plain) #assistant-dialog .nelon-welcome,
+html body:not(#plain) .project-dialog {
+ background:var(--plain-page) !important;
+}
+html body:not(#plain) main > section:not(.hero)::before,
+html body:not(#plain) .studio-footer::before,
+html body:not(#plain) .studio-footer::after,
+html body:not(#plain) .footer-smoke-area::before,
+html body:not(#plain) #assistant-dialog::before,
+html body:not(#plain) #assistant-dialog::after,
+html body:not(#plain) .project-dialog::before,
+html body:not(#plain) .project-dialog::after,
+html body:not(#plain) #assistant-launcher .nelon-orb::after,
+html body:not(#plain) #assistant-dialog .nelon-orb::after {
+ content:none !important; display:none !important; background:none !important; animation:none !important;
+}
+html body:not(#plain) .project-atmosphere { display:none !important; }

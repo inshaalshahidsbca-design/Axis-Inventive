@@ -95,11 +95,9 @@ if (bookingDialog && bookingForm) {
   });
 }
 
-// ---- Cursor trail ----
-// A glowing blue comet tail that follows the mouse; the normal cursor stays visible.
-// One canvas, drawn only while the trail is fading. Desktop mice only; off for touch,
-// reduced motion and while a dialog is open. The tip glows larger over links and buttons.
-const pointerAllowed = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference)');
+// ---- Mouse halo: a precise dot, softly following ring and a click ripple. ----
+// Native cursor stays visible; no smoke, touch effects or background animation loop.
+const pointerAllowed = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 let pointerCleanup;
 function setupPointer() {
   pointerCleanup?.(); pointerCleanup = undefined;
@@ -107,64 +105,81 @@ function setupPointer() {
   const canvas = document.createElement('canvas');
   canvas.className = 'pointer-canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  document.body.append(canvas);
+  canvas.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;';
   const ctx = canvas.getContext('2d');
-  const points = []; // newest last: { x, y, life }
-  let frame = 0, dpr = 1, hover = false, glow = 0;
-  const resize = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; };
-  resize();
-
-  function render() {
-    const rgb = document.documentElement.dataset.theme === 'light' ? '23,92,211' : '87,155,255';
+  if (!ctx) return;
+  document.body.append(canvas);
+  let frame = 0, dpr = 1, x = 0, y = 0, ringX = 0, ringY = 0;
+  let radius = 15, hover = false, active = false, lastMove = 0, previous = 0, ripple = null;
+  const clear = () => {
+    cancelAnimationFrame(frame); frame = 0; active = false; ripple = null;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  const resize = () => {
+    clear();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    canvas.style.width = `${innerWidth / zoom}px`;
+    canvas.style.height = `${innerHeight / zoom}px`;
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  };
+  function render(now) {
+    frame = 0;
+    if (document.hidden || document.querySelector('dialog[open]')) { clear(); return; }
+    const dt = Math.min(50, now - previous || 16); previous = now;
+    const ease = 1 - Math.exp(-dt / 65);
+    ringX += (x - ringX) * ease; ringY += (y - ringY) * ease;
+    radius += ((hover ? 24 : 15) - radius) * ease;
+    const opacity = Math.max(0, 1 - Math.max(0, now - lastMove - 700) / 350);
+    const color = hover ? '37,211,102' : document.documentElement.dataset.theme === 'light' ? '20,20,20' : '245,245,245';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    points.forEach(point => { point.life -= .05; });
-    while (points.length && points[0].life <= 0) points.shift();
-    glow += ((hover ? 1 : 0) - glow) * .18;
-    const count = points.length;
-    // Tail: tapered, fading segments, thickest and brightest at the tip.
-    ctx.lineCap = 'round';
-    ctx.shadowColor = `rgb(${rgb})`;
-    ctx.shadowBlur = 12;
-    for (let i = 1; i < count; i++) {
-      const from = points[i - 1], to = points[i], strength = (i / count) * to.life;
-      ctx.strokeStyle = `rgba(${rgb},${strength * .8})`;
-      ctx.lineWidth = .8 + strength * 5;
-      ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = `rgba(${color},${opacity * .65})`;
+    ctx.beginPath(); ctx.arc(ringX, ringY, radius, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = `rgba(${color},${opacity * .85})`;
+    ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI * 2); ctx.fill();
+    if (ripple) {
+      const age = (now - ripple.time) / 420;
+      if (age >= 1) ripple = null;
+      else {
+        ctx.strokeStyle = `rgba(${color},${(1 - age) * .55})`;
+        ctx.beginPath(); ctx.arc(ripple.x, ripple.y, 10 + age * 28, 0, Math.PI * 2); ctx.stroke();
+      }
     }
-    ctx.shadowBlur = 0;
-    // Tip: a soft glow, larger over clickable things.
-    const tip = points[count - 1];
-    if (tip) {
-      const radius = 10 + glow * 14;
-      const light = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, radius);
-      light.addColorStop(0, `rgba(${rgb},${(.45 + glow * .2) * tip.life})`);
-      light.addColorStop(1, `rgba(${rgb},0)`);
-      ctx.fillStyle = light;
-      ctx.beginPath(); ctx.arc(tip.x, tip.y, radius, 0, Math.PI * 2); ctx.fill();
-    }
-    frame = count ? requestAnimationFrame(render) : 0;
+    if (opacity > 0 || ripple) frame = requestAnimationFrame(render);
+    else active = false;
   }
-  const clear = () => { points.length = 0; };
   function move(event) {
-    if (event.pointerType !== 'mouse' || document.querySelector('dialog[open]')) { clear(); return; }
-    points.push({ x: event.clientX, y: event.clientY, life: 1 });
-    if (points.length > 26) points.shift();
-    hover = Boolean(event.target.closest?.('a,button,summary,input,select,textarea,[data-gallery-card],.service-card,.showcase-card'));
+    if (event.pointerType !== 'mouse' || document.querySelector('dialog[open]') || event.target.closest?.('input,textarea,select,[contenteditable="true"]')) { clear(); return; }
+    x = event.clientX; y = event.clientY;
+    if (!active) { ringX = x; ringY = y; previous = performance.now(); }
+    active = true; lastMove = performance.now();
+    hover = Boolean(event.target.closest?.('a,button,summary,[role="button"],[role="link"]'));
     if (!frame) frame = requestAnimationFrame(render);
   }
-  document.addEventListener('pointermove', move, { passive: true });
+  function press(event) {
+    move(event);
+    if (active && event.button === 0) {
+      radius = 10; ripple = { x, y, time: performance.now() };
+    }
+  }
+  resize();
+  document.addEventListener('pointermove', move, { passive:true });
+  document.addEventListener('pointerdown', press, { passive:true });
   document.addEventListener('pointerleave', clear);
+  document.addEventListener('visibilitychange', clear);
   window.addEventListener('blur', clear);
   window.addEventListener('resize', resize);
   pointerCleanup = () => {
-    cancelAnimationFrame(frame);
+    clear(); canvas.remove();
     document.removeEventListener('pointermove', move);
+    document.removeEventListener('pointerdown', press);
     document.removeEventListener('pointerleave', clear);
+    document.removeEventListener('visibilitychange', clear);
     window.removeEventListener('blur', clear);
     window.removeEventListener('resize', resize);
-    canvas.remove();
   };
 }
-pointerAllowed.addEventListener('change',setupPointer);setupPointer();
-
+pointerAllowed.addEventListener('change', setupPointer);
+setupPointer();

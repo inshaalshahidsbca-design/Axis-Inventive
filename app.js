@@ -1,5 +1,5 @@
 // Main site script (all pages): welcome intro, menus, contact form, hero video,
-// "Our services" dropdown, the Nelon AI chat, How It Works cards and service galleries.
+// "Our services" dropdown, the Nelon AI chat, service galleries.
 
 // ---- Welcome intro ----
 const intro = document.getElementById('intro');
@@ -291,41 +291,6 @@ assistantInput?.addEventListener('keydown', event => {
 });
 document.querySelectorAll('[data-prompt]').forEach(button => button.addEventListener('click', () => sendAssistantMessage(button.dataset.prompt)));
 
-/* Feature Flipper / How It Works interactive expansion */
-const flipperCards = document.querySelectorAll('.flipper-card');
-if (flipperCards.length) {
-  function toggleFlipper(cardToToggle) {
-    const isCurrentlyActive = cardToToggle.classList.contains('is-active');
-    flipperCards.forEach(c => {
-      c.classList.remove('is-active');
-      c.setAttribute('aria-expanded', 'false');
-    });
-    if (!isCurrentlyActive) {
-      cardToToggle.classList.add('is-active');
-      cardToToggle.setAttribute('aria-expanded', 'true');
-    }
-  }
-
-  flipperCards.forEach(card => {
-    card.addEventListener('click', (event) => {
-      toggleFlipper(card);
-    });
-
-    card.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleFlipper(card);
-      }
-    });
-
-    const actionBtn = card.querySelector('.flipper-action-btn');
-    if (actionBtn) {
-      // The arrow is a link to the step's own page: let it navigate, don't toggle the card.
-      actionBtn.addEventListener('click', (event) => event.stopPropagation());
-      actionBtn.addEventListener('keydown', (event) => event.stopPropagation());
-    }
-  });
-}
 // ---- "Your vision" showcase cards ----
 // Each card crossfades through its images every few seconds (staggered per card).
 // Autoplay pauses while the card is hovered or focused, stops when off screen,
@@ -372,13 +337,3 @@ document.querySelectorAll('.showcase-gallery').forEach((gallery, cardIndex) => {
   });
   nav.append(copy);
 })();
-
-// How It Works: the whole card opens its step page (the arrow buttons were removed).
-document.querySelectorAll('.flipper-card[data-href]').forEach((card) => {
-  card.style.cursor = 'pointer';
-  card.setAttribute('role', 'link');
-  card.tabIndex = 0;
-  const go = () => { window.location.href = card.dataset.href; };
-  card.addEventListener('click', (e) => { e.stopImmediatePropagation(); go(); }, true);
-  card.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } }, true);
-});
