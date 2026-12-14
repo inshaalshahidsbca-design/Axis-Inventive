@@ -79,7 +79,16 @@ body :is(h1,h2) {
 .home-page .services-grid .service-card h3 { font-size: clamp(23px,2.2vw,30px); line-height: 1.2; letter-spacing: -.03em; }
 .home-page .services-grid .service-card p { line-height: 1.8; }
 
-.home-page .service-page-link { padding-top: 22px; border-top: 1px solid var(--surface-line); margin-top: auto; }
+.home-page .service-page-link.button.button-primary,
+.home-page .service-card:hover .service-page-link.button.button-primary,
+.home-page .service-page-link.button.button-primary:hover { margin-top: auto; padding: 12px 20px; border: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #0d121c !important; color: #ffffff !important; transition: none !important; text-decoration: none !important; }
+.button, .button:hover, .button-primary, .button-primary:hover { text-decoration: none !important; }
+html[data-theme="dark"] .home-page .service-page-link.button.button-primary,
+html[data-theme="dark"] .home-page .service-card:hover .service-page-link.button.button-primary,
+html[data-theme="dark"] .home-page .service-page-link.button.button-primary:hover,
+html.dark .home-page .service-page-link.button.button-primary,
+html.dark .home-page .service-card:hover .service-page-link.button.button-primary,
+html.dark .home-page .service-page-link.button.button-primary:hover { background: #ffffff !important; color: #0d121c !important; }
 
 .home-page .contact h2 { font-size: clamp(46px,6.5vw,88px); line-height: 1.08; letter-spacing: -.05em; margin-top: 38px; }
 .home-page .contact-grid { margin-top: 54px; padding-top: 42px; }
@@ -659,7 +668,7 @@ html[data-theme="light"] body .hero-content > p { color: #fff !important; text-s
 /* Home service cards: the whole card opens its service page.
    The card's single link is stretched over the card, so keyboards and screen readers still see one link. */
 .services-grid .service-card { cursor: pointer; }
-.services-grid .service-card .service-page-link::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.services-grid .service-card .service-page-link::after { content: none; }
 .services-grid .service-card:has(.service-page-link:focus-visible) { outline: 2px solid #175cd3; outline-offset: 4px; }
 .services-grid .service-card .service-page-link:focus-visible { outline: none; }
 
@@ -1441,6 +1450,10 @@ html body:not(#_) .work-viewer-close:hover { background: #fff !important; color:
 @media (max-width: 640px) { html body .work-viewer-stage.is-pair { grid-template-columns: 1fr; } html body .work-viewer { border-radius: 16px; } }
 /* "View our portfolio" button beside the service-page heading */
 html:not(.c1):not(.c2) body .service-portfolio .portfolio-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+@media (max-width: 760px) {
+  html:not(.c1):not(.c2) body .service-portfolio .portfolio-section-heading { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; text-align: left !important; }
+  html:not(.c1):not(.c2) body .service-portfolio .portfolio-section-heading > * { margin-left: 0 !important; margin-right: auto !important; }
+}
 html:not(.c1):not(.c2) body .view-portfolio-button { flex: none; white-space: nowrap; }
 
 /* ===== Mobile polish: readable small text + comfortable tap targets ===== */
@@ -2101,3 +2114,124 @@ html:not(.c1):not(.c2) body .service-case-track { display:flex; flex-wrap:nowrap
 html:not(.c1):not(.c2) body .service-case-track::-webkit-scrollbar { display:none; }
 html:not(.c1):not(.c2) body .service-case-track > .case-card { flex:0 0 100%; width:100%; min-width:0; scroll-snap-align:start; box-sizing:border-box; }
 @media (prefers-reduced-motion:reduce) { html:not(.c1):not(.c2) body .service-case-track { scroll-behavior:auto; } }
+
+/* ==========================================================================
+   Global Desktop & Mobile Alignment + iOS Contact Form Fixes
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Consistent container alignment across desktop and mobile */
+body .wrap {
+  width: min(calc(100% - 96px), var(--max, 1280px));
+  margin-inline: auto;
+}
+body .footer-editorial .footer-studio.wrap {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+}
+
+@media (max-width: 900px) {
+  body .wrap {
+    width: calc(100% - 40px);
+  }
+}
+
+/* Mobile left-side text and button alignment */
+@media (max-width: 760px) {
+  body .wrap {
+    width: calc(100% - 32px);
+  }
+  body .hero-inner {
+    justify-content: flex-start;
+    align-items: center;
+  }
+  body .hero-content {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+  body .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+  body .hero-actions .button {
+    align-self: flex-start;
+  }
+  body .about-layout,
+  body .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .section-top-content {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* iOS Safari contact form & booking form stability */
+body .contact-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+body .contact-grid > *,
+body .contact-form,
+body .contact-form label,
+body .form-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+body .contact-form .form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+body .contact-form :is(input:not([type="checkbox"]), select, textarea),
+body .booking-dialog :is(input:not([type="checkbox"]), select, textarea) {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+  line-height: 1.4;
+  border-radius: 8px;
+}
+body .contact-form select,
+body .booking-dialog select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238a98a9' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+body .contact-form input[type="checkbox"],
+body .booking-dialog input[type="checkbox"] {
+  -webkit-appearance: checkbox;
+  appearance: checkbox;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+}
+body .contact-form .button,
+body .booking-dialog .button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@media (max-width: 760px) {
+  body .contact-form .form-row,
+  body .booking-dialog .booking-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  body .contact-form .button {
+    align-self: flex-start;
+  }
+}
