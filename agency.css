@@ -82,7 +82,7 @@ body :is(h1,h2) {
 .home-page .service-card > p { border-bottom: 1px solid var(--surface-line); padding-bottom: 16px; margin-bottom: 16px; }
 .home-page .service-page-link.button.button-primary,
 .home-page .service-card:hover .service-page-link.button.button-primary,
-.home-page .service-page-link.button.button-primary:hover { margin-top: auto; padding: 12px 20px; border: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; background: #0d121c !important; color: #ffffff !important; transition: none !important; text-decoration: none !important; }
+.home-page .service-page-link.button.button-primary:hover { margin-top: auto; padding: 8px 14px; font-size: 13px; border: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: #0d121c !important; color: #ffffff !important; transition: none !important; text-decoration: none !important; }
 .button, .button:hover, .button-primary, .button-primary:hover { text-decoration: none !important; }
 html[data-theme="dark"] .home-page .service-card > p { border-bottom: 1px solid var(--surface-line); padding-bottom: 16px; margin-bottom: 16px; }
 .home-page .service-page-link.button.button-primary,
