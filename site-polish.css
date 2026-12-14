@@ -3,7 +3,7 @@ html { scroll-padding-top: 24px; }
 img { max-width: 100%; }
 main, section, .wrap, .contact-grid > *, .form-row > *, .service-hero-layout > * { min-width: 0; }
 button, a, input, select, textarea { touch-action: manipulation; }
-:focus-visible { outline: 3px solid #6bb442; outline-offset: 4px; }
+:focus-visible { outline: 3px solid #175cd3; outline-offset: 4px; }
 body:has(dialog[open]) { overflow: hidden; }
 .header-inner { min-height: 82px; height: 82px; gap: 25px; }
 
@@ -17,7 +17,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .carousel-controls { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .carousel-controls > span { margin-right: auto; font-size: 10px; letter-spacing: .14em; color: #5b7662; }
 .carousel-controls button { width: 45px; height: 45px; border: 1px solid #7e9c85; color: #244d31; background: transparent; font-size: 20px; border-radius: 50%; }
-.carousel-controls button:hover { background: #244d31; color: #e3f4dc; }
+.carousel-controls button:hover { background: #175cd3; color: #fff; }
 
 /* About Us */
 

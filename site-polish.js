@@ -18,7 +18,7 @@ document.querySelectorAll('[data-carousel]').forEach(carousel => {
   const status = carousel.querySelector('[data-carousel-status]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const update = () => {
-    const first = Math.max(0, items.findIndex(item => item.offsetLeft + item.offsetWidth > track.offsetLeft + track.scrollLeft + 10));
+    const first = Math.max(0, items.findIndex(item => item.offsetLeft + item.offsetWidth / 2 > track.offsetLeft + track.scrollLeft));
     if (status) status.textContent = `${String(first + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
   };
   function move(direction) {
@@ -131,7 +131,8 @@ function setupPointer() {
     ringX += (x - ringX) * ease; ringY += (y - ringY) * ease;
     radius += ((hover ? 24 : 15) - radius) * ease;
     const opacity = Math.max(0, 1 - Math.max(0, now - lastMove - 700) / 350);
-    const color = hover ? '37,211,102' : document.documentElement.dataset.theme === 'light' ? '20,20,20' : '245,245,245';
+    const isLight = document.documentElement.dataset.theme === 'light';
+    const color = hover ? (isLight ? '23,92,211' : '47,123,255') : isLight ? '20,20,20' : '245,245,245';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     ctx.lineWidth = 1.2;

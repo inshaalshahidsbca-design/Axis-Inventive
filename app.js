@@ -209,25 +209,159 @@ let assistantBusy = false;
 // Phones: a welcome screen (glowing eyes + smile) greets the visitor each time the chat opens.
 const phoneChat = window.matchMedia('(max-width: 640px), (max-height: 500px)');
 let nelonWelcome;
+let nelonQuestionPage;
+let nelonIntakeEmail;
+let nelonIntakeDone = false;
+const NELON_SERVICES = [
+  'Architecture Visualization',
+  'Realtime Interactive Solutions',
+  '3D Web Configurators',
+  '3D Animations',
+  'Web & Software Development',
+  '360 Virtual Tours',
+  'SEO & Digital Growth',
+  'VR Development',
+  'Virtual Staging'
+];
 if (assistantDialog) {
+  nelonQuestionPage = document.createElement('form');
+  nelonQuestionPage.className = 'nelon-question-page';
+  nelonQuestionPage.noValidate = true;
+
+  const qTop = document.createElement('div');
+  qTop.className = 'nelon-question-top';
+
+  const qOrb = document.createElement('span');
+  qOrb.className = 'nelon-orb';
+  qOrb.setAttribute('aria-hidden', 'true');
+  qOrb.innerHTML = '<svg class="nelon-eyes-svg" width="24" height="24" viewBox="0 0 24 24"><g class="nelon-look"><g class="nelon-blink"><rect x="5" y="8" width="5" height="8" rx="2.5"/><rect x="14" y="8" width="5" height="8" rx="2.5"/></g></g></svg>';
+
+  const qHeadingWrap = document.createElement('div');
+  qHeadingWrap.className = 'nelon-question-heading';
+  const qBadge = document.createElement('span');
+  qBadge.className = 'assistant-badge';
+  qBadge.textContent = 'NELON AI · PROJECT DETAILS';
+  const qTitle = document.createElement('h2');
+  qTitle.textContent = 'Start your brief.';
+  qHeadingWrap.append(qBadge, qTitle);
+
+  const qClose = document.createElement('button');
+  qClose.type = 'button';
+  qClose.className = 'nelon-question-close';
+  qClose.setAttribute('aria-label', 'Close');
+  qClose.textContent = '×';
+  qClose.addEventListener('click', () => assistantDialog.close());
+
+  qTop.append(qOrb, qHeadingWrap, qClose);
+
+  const qIntro = document.createElement('p');
+  qIntro.className = 'nelon-question-intro';
+  qIntro.textContent = 'Share your email, phone number, and the services you need, then Nelon AI will open with your details.';
+
+  const emailLabel = document.createElement('label');
+  emailLabel.textContent = 'Email address';
+  nelonIntakeEmail = document.createElement('input');
+  nelonIntakeEmail.type = 'email';
+  nelonIntakeEmail.name = 'email';
+  nelonIntakeEmail.required = true;
+  nelonIntakeEmail.autocomplete = 'email';
+  nelonIntakeEmail.placeholder = 'you@company.com';
+  emailLabel.append(nelonIntakeEmail);
+
+  const phoneLabel = document.createElement('label');
+  phoneLabel.textContent = 'Phone number';
+  const phoneInput = document.createElement('input');
+  phoneInput.type = 'tel';
+  phoneInput.name = 'phone';
+  phoneInput.required = true;
+  phoneInput.autocomplete = 'tel';
+  phoneInput.placeholder = '+92 300 0000000';
+  phoneLabel.append(phoneInput);
+
+  const servicesWrap = document.createElement('div');
+  servicesWrap.className = 'chat-intake-services-group';
+  const servicesLabel = document.createElement('span');
+  servicesLabel.className = 'chat-intake-label';
+  servicesLabel.textContent = 'Services needed';
+  const servicesGrid = document.createElement('div');
+  servicesGrid.className = 'chat-intake-services';
+  servicesGrid.setAttribute('role', 'group');
+  servicesGrid.setAttribute('aria-label', 'Services needed');
+  const selectedServices = new Set();
+  for (const serviceName of NELON_SERVICES) {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'chat-service-pill';
+    pill.setAttribute('aria-pressed', 'false');
+    pill.textContent = serviceName;
+    pill.addEventListener('click', () => {
+      const next = pill.getAttribute('aria-pressed') !== 'true';
+      pill.setAttribute('aria-pressed', String(next));
+      if (next) selectedServices.add(serviceName);
+      else selectedServices.delete(serviceName);
+    });
+    servicesGrid.append(pill);
+  }
+  servicesWrap.append(servicesLabel, servicesGrid);
+
+  const intakeError = document.createElement('p');
+  intakeError.className = 'chat-intake-error';
+  intakeError.setAttribute('role', 'status');
+
+  const submitBtn = document.createElement('button');
+  submitBtn.type = 'submit';
+  submitBtn.className = 'chat-intake-submit';
+  submitBtn.textContent = 'Open Nelon AI ↗';
+
+  nelonQuestionPage.append(qTop, qIntro, emailLabel, phoneLabel, servicesWrap, intakeError, submitBtn);
+  nelonQuestionPage.addEventListener('submit', event => {
+    event.preventDefault();
+    const email = nelonIntakeEmail.value.trim();
+    const phone = phoneInput.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      intakeError.textContent = 'Please enter a valid email address.';
+      nelonIntakeEmail.focus();
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 7) {
+      intakeError.textContent = 'Please enter a valid phone number.';
+      phoneInput.focus();
+      return;
+    }
+    if (!selectedServices.size) {
+      intakeError.textContent = 'Please choose at least one service.';
+      return;
+    }
+    intakeError.textContent = '';
+    nelonIntakeDone = true;
+    nelonQuestionPage.classList.add('is-hidden');
+    setTimeout(() => { nelonQuestionPage.classList.add('is-gone'); assistantDialog.scrollTop = 0; }, 320);
+    const servicesList = [...selectedServices].join(', ');
+    sendAssistantMessage(`Email: ${email}\nPhone: ${phone}\nServices needed: ${servicesList}`);
+  });
+  assistantDialog.append(nelonQuestionPage);
+
   nelonWelcome = document.createElement('div');
   nelonWelcome.className = 'nelon-welcome is-hidden is-gone';
-  nelonWelcome.innerHTML = '<span class="nelon-orb" aria-hidden="true"><svg class="nelon-eyes-svg" width="24" height="24" viewBox="0 0 24 24"><g class="nelon-look"><g class="nelon-blink"><rect x="5" y="6" width="5" height="8" rx="2.5"/><rect x="14" y="6" width="5" height="8" rx="2.5"/></g></g><path class="nelon-smile" d="M7.5 17.2q4.5 3.6 9 0"/></svg></span>'
+  nelonWelcome.innerHTML = '<button type="button" class="nelon-welcome-close" aria-label="Close">×</button>'
+    + '<span class="nelon-orb" aria-hidden="true"><svg class="nelon-eyes-svg" width="24" height="24" viewBox="0 0 24 24"><g class="nelon-look"><g class="nelon-blink"><rect x="5" y="6" width="5" height="8" rx="2.5"/><rect x="14" y="6" width="5" height="8" rx="2.5"/></g></g><path class="nelon-smile" d="M7.5 17.2q4.5 3.6 9 0"/></svg></span>'
     + '<h2>Welcome!</h2><p>I’m Nelon AI, the Axis Inventive project guide. Let’s bring your idea to life.</p>'
-    + '<button type="button">Start chatting</button>';
+    + '<button type="button" class="nelon-welcome-start">Start chatting</button>';
   assistantDialog.append(nelonWelcome);
-  nelonWelcome.querySelector('button').addEventListener('click', () => {
+  nelonWelcome.querySelector('.nelon-welcome-close').addEventListener('click', () => assistantDialog.close());
+  nelonWelcome.querySelector('.nelon-welcome-start').addEventListener('click', () => {
     nelonWelcome.classList.add('is-hidden');
     setTimeout(() => { nelonWelcome.classList.add('is-gone'); assistantDialog.scrollTop = 0; }, 450);
-    assistantInput.focus({ preventScroll: true });
+    ((!nelonIntakeDone && nelonIntakeEmail) || assistantInput).focus({ preventScroll: true });
   });
 }
 assistantLauncher?.addEventListener('click', () => {
   assistantDialog.showModal();
-  if (phoneChat.matches && nelonWelcome) {
-    // Show the welcome screen (fresh, so its animation replays), then let the visitor start.
+  if (!nelonIntakeDone && nelonWelcome) {
+    // Show the welcome animation first, then clicking Start opens the Question Page, then AI opens with details.
+    nelonQuestionPage?.classList.remove('is-hidden', 'is-gone');
     nelonWelcome.classList.remove('is-gone'); nelonWelcome.classList.add('is-hidden'); void nelonWelcome.offsetWidth; nelonWelcome.classList.remove('is-hidden'); assistantDialog.scrollTop = 0;
-    nelonWelcome.querySelector('button').focus();
+    nelonWelcome.querySelector('.nelon-welcome-start').focus();
   } else assistantInput.focus();
 });
 document.getElementById('assistant-close')?.addEventListener('click', () => assistantDialog.close());
@@ -246,10 +380,102 @@ keyboardView?.addEventListener('scroll', fitChatAboveKeyboard);
 assistantInput?.addEventListener('focus', () => setTimeout(fitChatAboveKeyboard, 250));
 assistantDialog?.addEventListener('close', () => { assistantDialog.style.removeProperty('--chat-h'); assistantDialog.style.removeProperty('--chat-top'); });
 assistantDialog?.addEventListener('close', () => assistantLauncher.focus());
+function appendFormattedInline(parent, text) {
+  const pattern = /(\*\*[^*]+\*\*|https:\/\/[^\s<>()]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  let lastIndex = 0;
+  for (const match of text.matchAll(pattern)) {
+    if (match.index > lastIndex) parent.append(document.createTextNode(text.slice(lastIndex, match.index)));
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = token.slice(2, -2);
+      parent.append(strong);
+    } else if (token.startsWith('https://')) {
+      const cleaned = token.replace(/[.,!?;:]+$/, '');
+      const trailing = token.slice(cleaned.length);
+      const link = document.createElement('a');
+      link.href = cleaned;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = cleaned;
+      parent.append(link);
+      if (trailing) parent.append(document.createTextNode(trailing));
+    } else if (token.includes('@')) {
+      const link = document.createElement('a');
+      link.href = `mailto:${token}`;
+      link.textContent = token;
+      parent.append(link);
+    } else {
+      parent.append(document.createTextNode(token));
+    }
+    lastIndex = match.index + token.length;
+  }
+  if (lastIndex < text.length) parent.append(document.createTextNode(text.slice(lastIndex)));
+}
+function renderAssistantMessage(container, text) {
+  const lines = String(text).replace(/\r\n/g, '\n').split('\n');
+  let paragraphLines = [];
+  let listEl = null;
+  let listType = '';
+  const flushParagraph = () => {
+    if (!paragraphLines.length) return;
+    const p = document.createElement('p');
+    appendFormattedInline(p, paragraphLines.join(' '));
+    container.append(p);
+    paragraphLines = [];
+  };
+  const flushList = () => {
+    if (!listEl) return;
+    container.append(listEl);
+    listEl = null;
+    listType = '';
+  };
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+    const headingMatch = /^#{1,4}\s+(.+)$/.exec(line);
+    if (headingMatch) {
+      flushParagraph();
+      flushList();
+      const heading = document.createElement('h4');
+      heading.className = 'chat-heading';
+      appendFormattedInline(heading, headingMatch[1]);
+      container.append(heading);
+      continue;
+    }
+    const bulletMatch = /^[-*•]\s+(.+)$/.exec(line);
+    if (bulletMatch) {
+      flushParagraph();
+      if (listType !== 'ul') { flushList(); listEl = document.createElement('ul'); listEl.className = 'chat-list'; listType = 'ul'; }
+      const li = document.createElement('li');
+      appendFormattedInline(li, bulletMatch[1]);
+      listEl.append(li);
+      continue;
+    }
+    const orderedMatch = /^\d+[.)]\s+(.+)$/.exec(line);
+    if (orderedMatch) {
+      flushParagraph();
+      if (listType !== 'ol') { flushList(); listEl = document.createElement('ol'); listEl.className = 'chat-list'; listType = 'ol'; }
+      const li = document.createElement('li');
+      appendFormattedInline(li, orderedMatch[1]);
+      listEl.append(li);
+      continue;
+    }
+    flushList();
+    paragraphLines.push(line);
+  }
+  flushParagraph();
+  flushList();
+}
 function chatBubble(text, role) {
-  const message = document.createElement('p');
+  const message = document.createElement(role === 'assistant' ? 'div' : 'p');
   message.className = `chat-message chat-${role}`;
-  message.textContent = text; // Untrusted model output is always plain text.
+  if (role === 'assistant') renderAssistantMessage(message, text); // Untrusted model output is rendered safely via DOM text nodes only.
+  else message.textContent = text;
   assistantMessages.append(message);
   assistantMessages.scrollTop = assistantMessages.scrollHeight;
 }

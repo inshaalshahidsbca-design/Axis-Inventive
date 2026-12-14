@@ -50,6 +50,16 @@ function filterPortfolio(animate = false) {
     card.hidden = galleryCategory !== 'all' && card.dataset.category !== galleryCategory;
     if (!card.hidden) count++;
   });
+  document.querySelectorAll('[data-service-group]').forEach(group => {
+    group.hidden = galleryCategory !== 'all' && group.dataset.serviceGroup !== galleryCategory;
+    if (!group.hidden) {
+      const track = group.querySelector('[data-carousel-track]');
+      if (track) {
+        track.scrollLeft = 0;
+        track.dispatchEvent(new Event('carousel:update'));
+      }
+    }
+  });
   galleryButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryFilter === galleryCategory)));
   const empty = document.getElementById('portfolio-empty');
   if (empty) empty.hidden = count > 0;

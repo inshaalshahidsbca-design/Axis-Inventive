@@ -54,7 +54,7 @@ body :is(h1,h2) {
 .home-page .hero-content>p { max-width: 630px; font-size: clamp(16px,1.4vw,18px); line-height: 1.8; margin-bottom: 34px; }
 .home-page .eyebrow { font-size: 10px; letter-spacing: .16em; flex-wrap: wrap; white-space: normal; }
 .home-page .hero-actions { gap: 28px; }
-.home-page .button { border-radius: 10px; font-size: 11px; letter-spacing: .045em; min-height: 54px; padding-inline: 24px; }
+.home-page .button { border-radius: 999px; font-size: 11px; letter-spacing: .045em; min-height: 54px; padding-inline: 24px; }
 .home-page .text-link { font-size: 11px; letter-spacing: .04em; }
 
 .home-page :is(.about h2,.section-top h2,.work h2,.testimonials-heading h2) { font-size: clamp(36px,4.5vw,64px); line-height: 1.12; letter-spacing: -.045em; }
@@ -86,7 +86,7 @@ body :is(h1,h2) {
 .home-page .contact .contact-form :is(input,select,textarea) { border-radius: 8px; }
 .home-page .contact-form label { letter-spacing: .07em; font-size: 10px; }
 
-@media (hover:hover) { .home-page .services-grid .service-card:hover { border-color: var(--accent); transform: translateY(-3px); } }
+@media (hover:hover) { .home-page .services-grid .service-card:hover { border-color: var(--hover-blue); transform: translateY(-3px); } }
 @media (max-width:900px) { .home-page .about-layout { gap: 6%; }.home-page .hero-content{padding-top:65px}.home-page .hero h1{font-size:clamp(48px,8vw,76px)} }
 @media (max-width:760px) {
   .home-page .section-pad { padding: 72px 0; }
@@ -136,8 +136,8 @@ body .hero .button-primary { background:#fff; color:#000; }
 body :is(.section-kicker,.page-kicker,.eyebrow,.signal,.asterisk) { display:none; }
 /* Social links follow the theme while retaining recognizable brand colors. */
 body .social-links { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
-body .social-links .social-icon-btn { width:44px; height:44px; border-radius:12px; background:var(--surface-card); border:1px solid var(--surface-line); color:var(--social-brand); box-shadow:none; }
-body .social-links .social-icon-btn svg { width:20px; height:20px; }
+body .social-links .social-icon-btn { width:44px; height:44px; border-radius:50%; background:var(--surface-card); border:1px solid var(--surface-line); color:var(--social-brand); box-shadow:none; }
+body .social-links .social-icon-btn svg { width:22px; height:22px; display:block; }
 body .social-links .social-icon-btn[aria-label="LinkedIn"] { --social-brand:#2689e8; }
 [data-theme="light"] body .social-links .social-icon-btn[aria-label="LinkedIn"] { --social-brand:#0a66c2; }
 body .social-links .social-icon-btn:hover { color:var(--social-brand); background:var(--surface-alt); border-color:var(--hover-blue); transform:translateY(-3px); box-shadow:0 5px 18px #175cd326; }
@@ -290,6 +290,7 @@ body .service-showcase::after { content:none; }
 .studio-about-heading h1>span { color:var(--surface-muted); }
 .studio-about-heading p,.studio-narrative>p,.studio-mission-note p { color:var(--surface-muted); font-size:16px; line-height:1.85; }
 .studio-about-heading .inline-arrow { display:inline-flex; gap:36px; margin-top:14px; }
+@media(min-width:901px) { .studio-about-heading { align-items:start; } .studio-about-heading>div { padding-top:clamp(56px,6.5vw,108px); } }
 .studio-collage { display:grid; grid-template-columns:1fr; gap:22px; }
 .studio-collage figure { margin:0; min-width:0; overflow:hidden; border-radius:16px; }
 .studio-collage img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -536,7 +537,7 @@ body .service-showcase::after { content:none; }
 body .contact-workspace .contact-form :is(input,select,textarea) { border-radius:8px; padding:14px; background:var(--surface); }
 body .contact-workspace .contact-form input[type="checkbox"] { padding:0; }
 .contact-workspace .contact-form label { font-size:11px; letter-spacing:.02em; text-transform:none; }
-.contact-workspace .contact-form .button { width:100%; border-radius:8px; }
+.contact-workspace .contact-form .button { width:100%; border-radius:999px; }
 .contact-workspace .contact-form .form-note { font-size:10px; line-height:1.7; letter-spacing:0; text-transform:none; }
 .connect-faq { padding:80px 0 100px; border-top:1px solid var(--surface-line); }
 .connect-faq>.wrap { display:grid; grid-template-columns:.8fr 1.3fr; gap:7%; }
@@ -724,8 +725,8 @@ body .testimonial-card:not(.testimonial-empty) :is(video,iframe) { aspect-ratio:
 /* Reel previews: clickable; a play badge shows they can be played with sound. */
 body .testimonial-card { position:relative; }
 body .testimonial-card video.is-preview { cursor:pointer; }
-body .testimonial-card:has(video.is-preview)::after { content:"\25B6"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:58px; height:58px; padding-left:4px; border-radius:50%; background:#0009; border:1px solid #fff6; color:#fff; font-size:18px; pointer-events:none; backdrop-filter:blur(6px); transition:transform .25s ease, background-color .25s ease; }
-body .testimonial-card:has(video.is-preview):hover::after { transform:translate(-50%,-50%) scale(1.08); background:var(--hover-blue); }
+body .testimonial-card:has(video.is-preview:not(.is-playing))::after { content:"\25B6"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:58px; height:58px; padding-left:4px; border-radius:50%; background:#0009; border:1px solid #fff6; color:#fff; font-size:18px; pointer-events:none; backdrop-filter:blur(6px); transition:transform .25s ease, background-color .25s ease; }
+body .testimonial-card:has(video.is-preview:not(.is-playing)):hover::after { transform:translate(-50%,-50%) scale(1.08); background:var(--hover-blue); }
 body .testimonial-card video.is-preview:focus-visible { outline:2px solid var(--hover-blue); outline-offset:-2px; }
 
 /* Hero: a little shadow on the text for readability over the video. */
@@ -950,7 +951,7 @@ html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy > p { m
 /* Process steps: compact cards, three across on desktop. */
 html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:0; }
 html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits section { padding:22px 22px 24px; border-radius:14px; border:1px solid var(--surface-line); background:var(--surface-card); transition:border-color .2s ease, transform .2s ease; }
-html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits section:hover { border-color:rgba(182,255,116,.45); transform:translateY(-2px); }
+html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits section:hover { border-color:var(--hover-blue); transform:translateY(-2px); }
 html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits section::before { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; margin:0 0 16px; font-size:11px; font-weight:700; letter-spacing:.04em; opacity:1; color:#0b0f0c; background:var(--accent,#b6ff74); }
 html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits h4 { font-size:17px !important; line-height:1.35 !important; font-weight:600; letter-spacing:-.01em; margin:0 0 8px; }
 html:not(.c1):not(.c2) body #project-detail-content .project-detail-copy .project-benefits p { font-size:14.5px !important; line-height:1.65 !important; margin:0; color:var(--surface-muted,#b9c0c8); }
@@ -1070,8 +1071,7 @@ html:not(.c1):not(.c2) body .studio-contact-circle > span:last-child { font-size
 /* Keyboard "Skip to content" link: always readable in both themes. */
 html body .skip-link, html body .skip-link:hover, html body .skip-link:focus { background:#fff !important; color:#000 !important; border:1px solid #000; }
 
-/* "Book a call" (green): dark text for readability; hover stays green (a shade brighter) instead of switching to blue. */
-@media (hover:hover) { html body:not(#_) .site-header .nav-cta:hover { background:#3ee07c !important; border-color:#3ee07c !important; color:#04140a !important; box-shadow:0 6px 22px #25d36640 !important; } }
+/* "Book a call" uses the site-wide blue hover defined below. */
 
 /* ---- Nelon AI chat window: own type sizes and colours (site-wide paragraph styles no longer leak in) ---- */
 html body #assistant-dialog { width:400px; max-width:calc(100vw - 32px); max-height:min(680px, calc(100dvh - 48px)); border-radius:22px; border:1px solid var(--surface-line); background:var(--surface-card); color:var(--surface-text); box-shadow:0 30px 80px #00000073; overflow:hidden; }
@@ -1079,9 +1079,51 @@ html body #assistant-dialog .assistant-header { padding:20px 20px 18px; backgrou
 html body #assistant-dialog .assistant-badge { font-size:10px; letter-spacing:.18em; color:var(--surface-muted); }
 html body #assistant-dialog .assistant-header h2 { font-size:22px !important; line-height:1.2; letter-spacing:-.03em; margin:6px 0 0; color:var(--surface-text); }
 html body #assistant-dialog #assistant-close { width:36px; height:36px; font-size:20px; display:grid; place-items:center; padding:0; border-radius:50%; border:1px solid var(--surface-line); background:transparent; color:var(--surface-text); }
-html body #assistant-dialog .assistant-messages { display:flex; flex-direction:column; gap:10px; padding:18px 18px 8px; min-height:160px; max-height:none; flex:1 1 auto; scrollbar-width:thin; }
-html body #assistant-dialog .chat-message { margin:0; max-width:86%; padding:11px 14px; font-size:14.5px !important; line-height:1.55 !important; font-weight:400; letter-spacing:0; white-space:pre-wrap; overflow-wrap:anywhere; }
-html body #assistant-dialog .chat-assistant { align-self:flex-start; background:var(--surface-alt, #1c1c1f) !important; color:var(--surface-text) !important; border:1px solid var(--surface-line); border-radius:16px 16px 16px 4px; }
+html body #assistant-dialog .assistant-messages { display:flex; flex-direction:column; gap:10px; padding:18px 18px 8px; min-height:0; max-height:none; flex:1 1 auto; overflow-y:auto; scrollbar-width:thin; }
+html body #assistant-dialog .chat-message { margin:0; max-width:90%; padding:12px 15px; font-size:14.5px !important; line-height:1.6 !important; font-weight:400; letter-spacing:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+html body #assistant-dialog .chat-assistant { align-self:flex-start; background:var(--surface-alt, #1c1c1f) !important; color:var(--surface-text) !important; border:1px solid var(--surface-line); border-radius:16px 16px 16px 4px; white-space:normal; display:flex; flex-direction:column; gap:10px; }
+html body #assistant-dialog .chat-assistant :is(p,h4,ul,ol) { margin:0; font-size:14.5px !important; line-height:1.6 !important; }
+html body #assistant-dialog .chat-assistant .chat-heading { font-weight:700; font-size:14.5px !important; letter-spacing:-.01em; }
+html body #assistant-dialog .chat-assistant .chat-list { padding-left:18px; display:flex; flex-direction:column; gap:6px; }
+html body #assistant-dialog .chat-assistant ul.chat-list { list-style:disc; }
+html body #assistant-dialog .chat-assistant ol.chat-list { list-style:decimal; }
+html body #assistant-dialog .chat-assistant li { padding-left:2px; }
+html body #assistant-dialog .chat-assistant strong { font-weight:700; color:var(--surface-text); }
+html body #assistant-dialog .chat-assistant a { color:var(--hover-blue, #579bff) !important; text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+html body #assistant-dialog:has(.nelon-question-page:not(.is-gone)) { min-height:min(580px, calc(100dvh - 48px)); }
+html body #assistant-dialog .nelon-question-page { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; gap:12px; padding:20px; overflow-y:auto; overscroll-behavior:contain; background:var(--surface-card, #111114); color:var(--surface-text, #fff); transition:opacity .3s ease, visibility .3s; }
+html body #assistant-dialog .nelon-question-page.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+html body #assistant-dialog .nelon-question-page.is-gone { display:none; }
+html body #assistant-dialog .nelon-question-top { display:flex; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--surface-line); }
+html body #assistant-dialog .nelon-question-heading { flex:1; min-width:0; }
+html body #assistant-dialog .nelon-question-heading h2 { font-size:21px !important; line-height:1.2; letter-spacing:-.03em; margin:4px 0 0; color:var(--surface-text, #fff); }
+html body #assistant-dialog .nelon-question-close { flex:none; width:36px; height:36px; padding:0 !important; border:0 !important; border-radius:50% !important; background:transparent !important; box-shadow:none !important; color:var(--surface-text, #fff) !important; font-size:28px !important; line-height:1; font-weight:300; display:grid; place-items:center; cursor:pointer; opacity:.75; transition:opacity .2s, transform .25s; }
+html body #assistant-dialog .nelon-question-close:hover { opacity:1; transform:rotate(90deg); }
+html body #assistant-dialog .nelon-question-intro { margin:0; font-size:13.5px !important; line-height:1.5 !important; color:var(--surface-muted) !important; }
+html body #assistant-dialog .nelon-question-page label { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:600; color:var(--surface-muted); margin:0; }
+html body #assistant-dialog .nelon-question-page input { width:100%; min-height:40px; padding:9px 12px; border-radius:10px; border:1px solid var(--surface-line); background:var(--surface, #0a0a0c); color:var(--surface-text, #fff) !important; -webkit-text-fill-color:var(--surface-text, #fff) !important; font:inherit; font-size:14px; }
+html body #assistant-dialog .nelon-question-page input:focus { outline:none; border-color:var(--hover-blue, #579bff); }
+html body #assistant-dialog .chat-intake-services-group { display:flex; flex-direction:column; gap:7px; }
+html body #assistant-dialog .chat-intake-label { font-size:12px; font-weight:600; color:var(--surface-muted); }
+html body #assistant-dialog .chat-intake-services { display:flex; flex-wrap:wrap; gap:6px; }
+html body #assistant-dialog .chat-service-pill { padding:7px 11px; border-radius:999px; border:1px solid var(--surface-line); background:transparent; color:var(--surface-text, #fff); font:inherit; font-size:12px; font-weight:500; line-height:1.25; cursor:pointer; transition:background .2s, border-color .2s, color .2s; }
+html body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-service-pill[aria-pressed="true"],
+html body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-service-pill[aria-pressed="true"]:hover { background:#175cd3 !important; border-color:#175cd3 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-service-pill[aria-pressed="false"]:hover { border-color:var(--hb, #2f7bff) !important; color:var(--hb, #2f7bff) !important; -webkit-text-fill-color:var(--hb, #2f7bff) !important; background:transparent !important; }
+html body #assistant-dialog .chat-intake-error { margin:0; font-size:12px !important; line-height:1.4 !important; color:#f87171 !important; -webkit-text-fill-color:#f87171 !important; }
+html body #assistant-dialog .chat-intake-error:empty { display:none; }
+html body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-intake-submit,
+html body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-intake-submit:hover { margin-top:auto; min-height:44px; padding:10px 18px; border-radius:999px; border:0; background:#175cd3 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; }
+html body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-intake-submit:hover { background:#1d6bf2 !important; }
+html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-question-page { background:#fff !important; color:#0b0b0e !important; }
+html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-question-page input { background:#fff !important; border-color:rgba(0,0,0,.2) !important; color:#0b0b0e !important; -webkit-text-fill-color:#0b0b0e !important; }
+html[data-theme="light"] body:not(#_) #assistant-dialog .chat-service-pill { border-color:rgba(0,0,0,.18) !important; color:#0b0b0e !important; -webkit-text-fill-color:#0b0b0e !important; background:#fff !important; }
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-service-pill[aria-pressed="true"],
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-service-pill[aria-pressed="true"]:hover,
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-intake-submit,
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d) #assistant-dialog .chat-intake-submit:hover { background:#175cd3 !important; border-color:#175cd3 !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
+html[data-theme="light"] body:not(#_) #assistant-dialog .chat-intake-error { color:#dc2626 !important; -webkit-text-fill-color:#dc2626 !important; }
+@media (max-width:640px) { html body #assistant-dialog .nelon-question-page input { font-size:16px; } }
 html body #assistant-dialog .chat-user { align-self:flex-end; margin-left:auto; background:var(--surface-text) !important; color:var(--surface) !important; border:0; border-radius:16px 16px 4px 16px; }
 html body #assistant-dialog .chat-typing { align-self:flex-start; display:inline-flex; gap:5px; padding:14px 16px; border-radius:16px 16px 16px 4px; background:var(--surface-alt, #1c1c1f); border:1px solid var(--surface-line); }
 html body #assistant-dialog .chat-typing span { width:7px; height:7px; border-radius:50%; background:var(--surface-muted); animation:chatDot 1.2s infinite ease-in-out; }
@@ -1488,22 +1530,23 @@ html body:has(.menu-toggle[aria-expanded="true"]) :is(.whatsapp-float, .assistan
   html body:not(#_) #assistant-dialog .assistant-messages { flex:1 1 auto; min-height:0; overflow-y:auto; }
   html body:not(#_) #assistant-dialog .assistant-form textarea { font-size:16px; } /* stops iOS zooming in on focus */
 
-  /* Welcome screen: big glowing eyes with a smile. */
-  #assistant-dialog .nelon-welcome {
-    position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
-    padding:32px; text-align:center; background:radial-gradient(circle at 50% 42%, #1d2433 0%, var(--surface-card, #0d0d0f) 62%);
-    color:var(--surface-text, #fff); transition:opacity .45s ease, visibility .45s;
-  }
-  #assistant-dialog .nelon-welcome.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
-  #assistant-dialog .nelon-welcome.is-gone { display:none; }
-  html body #assistant-dialog .nelon-welcome .nelon-orb { width:132px; height:132px; animation:nelonPulse 2.4s ease-in-out infinite, nelonWelcomeIn .6s cubic-bezier(.2,.9,.3,1.3) both; }
-  html body #assistant-dialog .nelon-welcome .nelon-orb svg { width:72px; height:72px; filter:drop-shadow(0 0 10px #fffc) drop-shadow(0 0 22px #9cc4ff99); animation:none; }
-  #assistant-dialog .nelon-welcome .nelon-smile { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-dasharray:16; stroke-dashoffset:16; transform-box:fill-box; transform-origin:50% 0; animation:nelonSmile .7s .45s ease-out forwards, nelonSmileLive 2.6s 1.2s ease-in-out infinite; }
-  #assistant-dialog .nelon-welcome h2 { margin:0; font-size:30px; letter-spacing:-.03em; animation:nelonWelcomeIn .6s .2s both; }
-  #assistant-dialog .nelon-welcome p { margin:0; max-width:280px; color:var(--surface-muted, #aaa); font-size:15px; line-height:1.5; animation:nelonWelcomeIn .6s .3s both; }
-  #assistant-dialog .nelon-welcome button { margin-top:6px; padding:13px 26px; border-radius:999px; border:0; background:#fff; color:#000; font-weight:700; font-size:15px; animation:nelonWelcomeIn .6s .4s both; }
+  /* Welcome screen: big glowing eyes with a smile (desktop + mobile, before Question Page). */
 }
-@media (min-width: 641px) and (min-height: 501px) { #assistant-dialog .nelon-welcome { display:none; } }
+#assistant-dialog .nelon-welcome {
+  position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+  padding:32px; text-align:center; background:radial-gradient(circle at 50% 42%, #1d2433 0%, var(--surface-card, #0d0d0f) 62%);
+  color:var(--surface-text, #fff); transition:opacity .45s ease, visibility .45s;
+}
+#assistant-dialog .nelon-welcome.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+#assistant-dialog .nelon-welcome.is-gone { display:none; }
+#assistant-dialog .nelon-welcome .nelon-welcome-close { position:absolute; top:16px; right:16px; width:36px; height:36px; padding:0 !important; margin:0; border:0 !important; border-radius:50% !important; background:transparent !important; box-shadow:none !important; color:#fff !important; -webkit-text-fill-color:#fff !important; font-size:28px !important; line-height:1; font-weight:300; display:grid; place-items:center; cursor:pointer; opacity:.75; transition:opacity .2s, transform .25s; animation:none !important; }
+#assistant-dialog .nelon-welcome .nelon-welcome-close:hover { opacity:1; transform:rotate(90deg); }
+html body #assistant-dialog .nelon-welcome .nelon-orb { width:120px; height:120px; animation:nelonPulse 2.4s ease-in-out infinite, nelonWelcomeIn .6s cubic-bezier(.2,.9,.3,1.3) both; }
+html body #assistant-dialog .nelon-welcome .nelon-orb svg { width:66px; height:66px; filter:drop-shadow(0 0 10px #fffc) drop-shadow(0 0 22px #9cc4ff99); animation:none; }
+#assistant-dialog .nelon-welcome .nelon-smile { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-dasharray:16; stroke-dashoffset:16; transform-box:fill-box; transform-origin:50% 0; animation:nelonSmile .7s .45s ease-out forwards, nelonSmileLive 2.6s 1.2s ease-in-out infinite; }
+#assistant-dialog .nelon-welcome h2 { margin:0; font-size:30px; letter-spacing:-.03em; animation:nelonWelcomeIn .6s .2s both; }
+#assistant-dialog .nelon-welcome p { margin:0; max-width:280px; color:var(--surface-muted, #aaa); font-size:15px; line-height:1.5; animation:nelonWelcomeIn .6s .3s both; }
+#assistant-dialog .nelon-welcome button:not(.nelon-welcome-close) { margin-top:6px; padding:13px 26px; border-radius:999px; border:0; background:#fff; color:#000; font-weight:700; font-size:15px; animation:nelonWelcomeIn .6s .4s both; cursor:pointer; }
 @keyframes nelonSmile { to { stroke-dashoffset:0; } }
 /* After drawing in, the smile keeps widening into a big grin and relaxing. */
 @keyframes nelonSmileLive { 0%, 100% { transform:scale(1, 1); } 30% { transform:scale(1.18, 1.55); } 45% { transform:scale(1.12, 1.4); } 60% { transform:scale(1, 1); } }
@@ -1633,7 +1676,7 @@ html body:not(#_) #assistant-dialog .nelon-welcome{background:#000 !important}
 html body:not(#_) #assistant-dialog .nelon-welcome :is(h2,svg){color:#fff !important;-webkit-text-fill-color:#fff !important}
 html body:not(#_) #assistant-dialog .nelon-welcome .nelon-smile{stroke:#fff !important}
 html body:not(#_) #assistant-dialog .nelon-welcome p{color:rgba(255,255,255,.75) !important;-webkit-text-fill-color:rgba(255,255,255,.75) !important}
-html body:not(#_) #assistant-dialog .nelon-welcome button{color:#000 !important;-webkit-text-fill-color:#000 !important;background:#fff !important}
+html body:not(#_) #assistant-dialog .nelon-welcome button:not(.nelon-welcome-close){color:#000 !important;-webkit-text-fill-color:#000 !important;background:#fff !important}
 
 /* Service work slider: manual, with arrows */
 html body:not(#_) .work-slider{position:relative}
@@ -1679,7 +1722,7 @@ html[data-theme="light"] body:not(#_) :is(.footer-newsletter-field button, .flip
 html[data-theme="light"] body:not(#_) .footer-newsletter-field button:hover{background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 html[data-theme="light"] body:not(#_) .footer-newsletter-field button:hover *{color:#fff !important;-webkit-text-fill-color:#fff !important}
 
-html body:not(#_) #assistant-dialog #assistant-close{color:#fff !important;-webkit-text-fill-color:#fff !important}
+html:not([data-theme="light"]) body:not(#_) #assistant-dialog :is(#assistant-close, .nelon-question-close){color:#fff !important;-webkit-text-fill-color:#fff !important}
 html:not([data-theme="light"]) body:not(#_) .footer-newsletter-field button, html:not([data-theme="light"]) body:not(#_) .footer-newsletter-field button *{color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
 
 /* Book a call: in the header on desktop, inside the menu on phones/tablets */
@@ -1717,7 +1760,8 @@ html[data-theme="light"] body:not(#_) #assistant-launcher .nelon-orb::after{back
 /* ===== Light mode: Nelon AI chat — white background, black text (inside too) ===== */
 html[data-theme="light"] body:not(#_) #assistant-dialog{background:#fff !important;border-color:rgba(0,0,0,.1) !important;color:#0b0b0e !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .assistant-header{background:#fff !important;border-color:rgba(0,0,0,.08) !important}
-html[data-theme="light"] body:not(#_) #assistant-dialog :is(h2,h3,p,span,strong,small,label,div,button,a,textarea):not(.nelon-orb):not(.assistant-badge){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+html[data-theme="light"] body:not(#_) #assistant-dialog :is(h2,h3,h4,p,span,strong,small,label,div,li,button,a,textarea):not(.nelon-orb):not(.assistant-badge){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+html[data-theme="light"] body:not(#_) #assistant-dialog .chat-assistant a{color:#175cd3 !important;-webkit-text-fill-color:#175cd3 !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .assistant-foot,html[data-theme="light"] body:not(#_) #assistant-dialog .assistant-foot *{color:#52525b !important;-webkit-text-fill-color:#52525b !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .chat-assistant,html[data-theme="light"] body:not(#_) #assistant-dialog .chat-typing{background:#f1f1f3 !important;border-color:rgba(0,0,0,.06) !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .chat-user{background:#0b0b0e !important}
@@ -1729,7 +1773,10 @@ html[data-theme="light"] body:not(#_) #assistant-dialog #assistant-input{backgro
 html[data-theme="light"] body:not(#_) #assistant-dialog #assistant-input::placeholder{color:#71717a !important;-webkit-text-fill-color:#71717a !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .assistant-form button{background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .assistant-form button *{color:#fff !important;-webkit-text-fill-color:#fff !important}
-html[data-theme="light"] body:not(#_) #assistant-dialog #assistant-close{border-color:rgba(0,0,0,.18) !important;background:#fff !important}
+html[data-theme="light"] body:not(#a):not(#b):not(#c) #assistant-dialog :is(#assistant-close, .nelon-question-close, .nelon-welcome-close),
+html[data-theme="light"] body:not(#a):not(#b):not(#c) #assistant-dialog :is(#assistant-close, .nelon-question-close, .nelon-welcome-close):is(:hover,:focus-visible){border-color:rgba(0,0,0,.18) !important;background:transparent !important;color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
+html[data-theme="light"] body:not(#a):not(#b):not(#c) :is(.booking-close, #booking-close, .project-dialog-close),
+html[data-theme="light"] body:not(#a):not(#b):not(#c) :is(.booking-close, #booking-close, .project-dialog-close):is(:hover,:focus-visible){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-orb{background:#fff !important;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.12) !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-orb svg{filter:none !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-orb svg rect{fill:#0b0b0e !important}
@@ -1740,14 +1787,14 @@ html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-welcome{backgroun
 html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-welcome :is(h2,svg){color:#0b0b0e !important;-webkit-text-fill-color:#0b0b0e !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-welcome .nelon-smile{stroke:#0b0b0e !important}
 html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-welcome p{color:#52525b !important;-webkit-text-fill-color:#52525b !important}
-html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-welcome button{background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+html[data-theme="light"] body:not(#_) #assistant-dialog .nelon-welcome button:not(.nelon-welcome-close){background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 
 /* Launcher: icon only, no "Ask Nelon AI" text (still announced to screen readers) */
 html body:not(#_) #assistant-launcher .nelon-label{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important;padding:0 !important;margin:0 !important}
 html body:not(#_) #assistant-launcher{padding:5px !important;gap:0 !important;border-radius:50% !important;width:auto !important}
 
 /* Light mode: buttons inside the chat (welcome "Start chatting" + send) — black with white text */
-html[data-theme="light"] body:not(#_) #assistant-dialog#assistant-dialog .nelon-welcome button,
+html[data-theme="light"] body:not(#_) #assistant-dialog#assistant-dialog .nelon-welcome button:not(.nelon-welcome-close),
 html[data-theme="light"] body:not(#_) #assistant-dialog#assistant-dialog .assistant-form button{background:#0b0b0e !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0 !important}
 /* Light mode: site welcome animation — white background, black "AXIS INVENTIVE" */
 html[data-theme="light"] body:not(#_) #intro{background:#fff !important;color:#0b0b0e !important}
@@ -1817,23 +1864,27 @@ html[data-theme="light"] body:not(#_) :is(.studio-discipline-links a,.studio-abo
 }
 html body:not(#_) a.flipper-action-btn{text-decoration:none;display:grid;place-items:center}
 
-/* HOVER = GREEN only in "How It Works" and "Your vision" sections (overrides site-wide blue) */
+/* HOVER = BLUE in "How It Works" and "Your vision" sections too */
 @media (hover:hover){
-  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) a:hover{color:#00c853 !important;-webkit-text-fill-color:#00c853 !important}
-  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-action-btn,.button,button,.showcase-arrow,[class*="arrow"]):hover{background:#00c853 !important;border-color:#00c853 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works a:hover{color:var(--hb) !important;-webkit-text-fill-color:var(--hb) !important}
+  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-action-btn,.button,button,.showcase-arrow,[class*="arrow"]):hover{background:var(--hb) !important;border-color:var(--hb) !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
   html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-action-btn,.button,button,[class*="arrow"]):hover *{color:#fff !important;-webkit-text-fill-color:#fff !important;stroke:currentColor}
-  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-card,.showcase-card):hover{border-color:#00c853 !important}
+  html body:not(#a):not(#b):not(#c):not(#d) :is(#how-it-works,#service-showcase) :is(.flipper-card,.showcase-card):hover{border-color:var(--hb) !important}
+  /* "Your vision. Every dimension." cards: keep copy white on hover */
+  html body:not(#a):not(#b):not(#c):not(#d):not(#e) #service-showcase .showcase-copy :is(a,h3,p,span):hover,
+  html body:not(#a):not(#b):not(#c):not(#d):not(#e) #service-showcase .showcase-card:hover .showcase-copy,
+  html body:not(#a):not(#b):not(#c):not(#d):not(#e) #service-showcase .showcase-card:hover .showcase-copy *{color:#fff !important;-webkit-text-fill-color:#fff !important}
 }
 
 /* WhatsApp: official logo only, round button */
 html body:not(#a):not(#b):not(#c) .whatsapp-float{width:58px !important;height:58px !important;padding:0 !important;border-radius:50% !important;display:grid !important;place-items:center !important;background:#25d366 !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
 html body:not(#a):not(#b):not(#c) .whatsapp-float span{display:none !important}
-@media (hover:hover){html body:not(#a):not(#b):not(#c) .whatsapp-float:hover{background:#1ebe5b !important;color:#fff !important}}
+@media (hover:hover){html body:not(#a):not(#b):not(#c) .whatsapp-float:hover{background:var(--hb) !important;color:#fff !important}}
 
-/* How It Works cards: green hover */
+/* How It Works cards: blue hover */
 @media (hover:hover){
-  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover{outline:2px solid #00c853;outline-offset:-2px}
-  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover .flipper-card-heading{color:#00c853 !important;-webkit-text-fill-color:#00c853 !important}
+  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover{outline:2px solid var(--hb);outline-offset:-2px}
+  html body:not(#a):not(#b):not(#c):not(#d) #how-it-works .flipper-card:hover .flipper-card-heading{color:var(--hb) !important;-webkit-text-fill-color:var(--hb) !important}
 }
 
 /* WhatsApp button: same size as the Nelon AI launcher (54px) */
@@ -1936,3 +1987,117 @@ html body:not(#plain) #assistant-dialog .nelon-orb::after {
  content:none !important; display:none !important; background:none !important; animation:none !important;
 }
 html body:not(#plain) .project-atmosphere { display:none !important; }
+
+/* Slider arrow controls sit above the cards (Services on mobile, Testimonials when active) */
+html body.home-page :is(#services, #testimonials) .carousel-controls:not([hidden]) {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  margin:0 0 18px;
+}
+html body.home-page :is(#services, #testimonials) .carousel-controls > span {
+  margin-right:auto;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--surface-muted);
+}
+html body.home-page :is(#services, #testimonials) .carousel-controls button {
+  width:44px;
+  height:44px;
+  border:1px solid var(--surface-line);
+  background:var(--surface-card);
+  color:var(--surface-text);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  line-height:1;
+}
+
+/* Mobile: "One studio. Many dimensions." service cards as a horizontal slider */
+@media (min-width:761px) {
+  html body.home-page #services .carousel-controls { display:none !important; }
+}
+@media (max-width:760px) {
+  html body.home-page #services .services-grid {
+    display:flex;
+    flex-wrap:nowrap;
+    gap:14px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    margin-inline:-20px;
+    padding:4px 20px 8px;
+    scroll-padding-inline:20px;
+  }
+  html body.home-page #services .services-grid::-webkit-scrollbar { display:none; }
+  html body.home-page #services .services-grid .service-card {
+    flex:0 0 min(82%, 340px);
+    min-width:0;
+    scroll-snap-align:start;
+    opacity:1 !important;
+    transform:none !important;
+    padding:20px;
+    border-radius:18px;
+  }
+  html body.home-page #services .services-grid .service-card h3 { font-size:clamp(20px, 5.4vw, 25px); }
+}
+@media (max-width:500px) {
+  html body.home-page #services .services-grid {
+    margin-inline:-16px;
+    padding-inline:16px;
+    scroll-padding-inline:16px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body.home-page #services .services-grid { scroll-behavior:auto; }
+}
+
+/* Mobile: in Contact, show heading + form first, then Email / Socials / Address below */
+@media (max-width:760px) {
+  html body #contact .contact-grid { grid-template-columns:1fr; row-gap:0 !important; }
+  html body #contact .contact-direct { display:contents; opacity:1 !important; transform:none !important; }
+  html body #contact .contact-direct > .contact-heading { order:1; margin:0 0 28px; }
+  html body #contact .contact-form { order:2; margin:0 0 44px; }
+  html body #contact .contact-direct > :not(.contact-heading) { order:3; justify-self:start; }
+}
+@media (max-width:600px) {
+  html body .contact-workspace .contact-grid { grid-template-columns:1fr; row-gap:0 !important; }
+  html body .contact-workspace .contact-direct { display:contents; }
+  html body .contact-workspace .contact-direct > .contact-heading { order:1; margin:0 0 28px; }
+  html body .contact-workspace .contact-form { order:2; margin:0 0 40px; }
+  html body .contact-workspace .contact-direct > :not(.contact-heading) { order:3; justify-self:start; }
+}
+
+/* Desktop navbar: hide "Contact Us" and mobile-only footer links (keep them in the mobile hamburger menu) */
+@media (min-width:901px) {
+  html body:not(#_) .site-header .site-nav > a[href$="contact.html"],
+  html body:not(#_) .site-header .site-nav > a.nav-mobile-only { display:none; }
+}
+/* Mobile: remove footer navigation links (moved into the hamburger menu) */
+@media (max-width:900px) {
+  html body:not(#_) .studio-footer .footer-studio { display:none !important; }
+}
+
+/* Round shape for all buttons across the website */
+html body:not(#_) :is(.button,.button-primary,.nav-cta,.nav-cta-menu,.footer-newsletter-field button,.contact-form .button,.booking-dialog .button,.assistant-suggestions button,.chat-intake-submit,.nelon-welcome-start,.services-back,.project-back,.tour-controls button,.portfolio-filter-buttons button,#skip-intro,.video-motion-toggle) { border-radius:999px !important; }
+html body:not(#_) :is(.theme-toggle,.social-icon-btn,#assistant-close,.nelon-question-close,.nelon-welcome-close,.booking-close,#booking-close,.project-dialog-close,.work-viewer-close,.carousel-controls button,.filter-rail-arrow,.portfolio-viewer-navigation button,.assistant-form button) { border-radius:50% !important; }
+
+/* Portfolio: each service type has its own project slider */
+html:not(.c1):not(.c2) body .case-list-grouped { display:grid; gap:clamp(42px, 5.5vw, 68px); }
+html:not(.c1):not(.c2) body .service-case-group { display:grid; gap:18px; min-width:0; }
+html:not(.c1):not(.c2) body .service-case-group[hidden] { display:none; }
+html:not(.c1):not(.c2) body .service-case-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+html:not(.c1):not(.c2) body .service-case-title { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+html:not(.c1):not(.c2) body .service-case-title h3 { margin:0; font-size:clamp(1.35rem, 2.2vw, 1.85rem); letter-spacing:-.03em; line-height:1.15; }
+html:not(.c1):not(.c2) body .service-case-status { font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--surface-muted); }
+html:not(.c1):not(.c2) body .service-case-arrows { display:flex; align-items:center; gap:10px; }
+html:not(.c1):not(.c2) body .service-case-track { display:flex; flex-wrap:nowrap; gap:20px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-behavior:smooth; overscroll-behavior-x:contain; scrollbar-width:none; }
+html:not(.c1):not(.c2) body .service-case-track::-webkit-scrollbar { display:none; }
+html:not(.c1):not(.c2) body .service-case-track > .case-card { flex:0 0 100%; width:100%; min-width:0; scroll-snap-align:start; box-sizing:border-box; }
+@media (prefers-reduced-motion:reduce) { html:not(.c1):not(.c2) body .service-case-track { scroll-behavior:auto; } }

@@ -279,24 +279,27 @@
       "heroImage": "assets/heroes/realtime-interactive.jpg",
       "cases": [
         {
-          "title": "Realtime interactive experiences",
-          "client": "Property & product brands",
+          "title": "Unreal interactive apartments & villa",
+          "client": "Real estate & property tech",
           "slides": [
             {
-              "video": "BCsebombSYE"
+              "video": "BCsebombSYE",
+              "title": "Virtual Haven: Exploring the Unreal Studio Apartment Experience"
             },
             {
-              "video": "jBIJ_bU2q8M"
+              "video": "jBIJ_bU2q8M",
+              "title": "Digital Estates: Explore the Interactive Villa - Realtors' Ultimate Tech Tool"
             },
             {
-              "video": "rk8tACBuW_k"
+              "video": "rk8tACBuW_k",
+              "title": "Unreal Haven: A Walkthrough of the Interactive Apartment Experience"
             }
           ],
-          "summary": "Static images could not show buyers everything. We built realtime interactive experiences where users explore spaces freely, switch finishes and change the time of day — perfect for sales galleries and presentations.",
+          "summary": "Realtors and developers needed more than static renders to present unbuilt properties. We built Unreal Engine interactive walkthroughs for studio apartments and luxury villas so buyers can explore every room freely and experience spaces in real time.",
           "points": [
-            "Free-roam realtime walkthroughs",
-            "Live material and lighting changes",
-            "Built for sales centres and screens"
+            "Virtual Haven: Unreal Studio Apartment Experience",
+            "Digital Estates: Interactive Villa for Realtors",
+            "Unreal Haven: Interactive Apartment Walkthrough"
           ]
         }
       ]
@@ -516,27 +519,67 @@
       "heroImage": "assets/heroes/3d-animations.jpg",
       "cases": [
         {
-          "title": "3D animation showreel",
-          "client": "Developers & product brands",
+          "title": "Stunning Villa Cinematic Walkthrough",
+          "client": "Luxury residential developer",
           "slides": [
             {
-              "video": "oAOiPJLG19s"
-            },
-            {
-              "video": "j6WBk2SlaHs"
-            },
-            {
-              "video": "mJdj-YK6N8A"
-            },
-            {
-              "video": "LNvRpRnPw-c"
+              "video": "oAOiPJLG19s",
+              "title": "Stunning Villa Cinematic Walkthrough | Unreal Engine Masterpiece | Axis Inventive"
             }
           ],
-          "summary": "Clients needed marketing films that make a project or product impossible to ignore. We produced cinematic 3D animations — architectural walkthroughs and product showcases — used across websites, launches and social media.",
+          "summary": "A luxury residential developer needed a cinematic walkthrough to showcase an unbuilt villa's architecture, landscaping, and interior atmosphere before launch.",
           "points": [
-            "Architectural fly-throughs and walkthroughs",
-            "CGI product showcases",
-            "Short cuts for social media"
+            "Unreal Engine photorealistic lighting",
+            "Smooth architectural camera choreography",
+            "Interior and exterior showcase"
+          ]
+        },
+        {
+          "title": "Luxury Mall Extravaganza",
+          "client": "Commercial retail development",
+          "slides": [
+            {
+              "video": "j6WBk2SlaHs",
+              "title": "Luxury Mall Extravaganza | Unreal Engine 5 Cinematic Walkthrough | Axis Inventive"
+            }
+          ],
+          "summary": "A flagship retail destination required an Unreal Engine 5 fly-through to communicate scale, tenant frontage, and visitor flow to investors and brands.",
+          "points": [
+            "Unreal Engine 5 real-time rendering",
+            "Multi-level atrium & facade tour",
+            "Built for investor & leasing pitches"
+          ]
+        },
+        {
+          "title": "Enchanting Forest House",
+          "client": "Residential architecture",
+          "slides": [
+            {
+              "video": "mJdj-YK6N8A",
+              "title": "Enchanting Forest House | Exterior Elevation Cinematic Walkthrough in Unreal Engine | Axis Inventive"
+            }
+          ],
+          "summary": "An architectural retreat set in woodland needed an exterior elevation walkthrough highlighting natural light, timber textures, and surrounding foliage.",
+          "points": [
+            "Exterior elevation cinematic tour",
+            "Natural woodland lighting & foliage",
+            "Material & facade storytelling"
+          ]
+        },
+        {
+          "title": "Stunning CGI Product Showcase",
+          "client": "Consumer & product brands",
+          "slides": [
+            {
+              "video": "LNvRpRnPw-c",
+              "title": "Stunning CGI Product Showcase | Axis Inventive"
+            }
+          ],
+          "summary": "A product launch campaign needed high-impact CGI animation to highlight craftsmanship, materials, and hero angles across web and social channels.",
+          "points": [
+            "Studio-lit CGI product motion",
+            "Hero angles & material close-ups",
+            "Ready for web & social campaigns"
           ]
         }
       ]
@@ -1054,106 +1097,6 @@
         }
       ],
       "heroImage": "assets/heroes/vr-development.jpg"
-    },
-    {
-      "anchor": "service-uiux",
-      "name": "UI / UX Design",
-      "description": "Intuitive, visually appealing digital experiences designed around user needs, seamless interactions, and accessibility.",
-      "features": [
-        "Apple Human Interface Guidelines precision",
-        "Interactive Figma design systems",
-        "Micro-animations & tactile feedback"
-      ],
-      "tag": "Interface Design",
-      "slug": "ux-ui-design",
-      "headline": "Make every interaction count.",
-      "art": "interface",
-      "tags": [
-        "Digital interfaces",
-        "Design systems",
-        "Interactive prototypes"
-      ],
-      "process": [
-        "Understand the people and task",
-        "Map journeys and prototype screens",
-        "Refine the visual system and handoff"
-      ],
-      "projects": [
-        {
-          "id": "ui-ux-design",
-          "title": "UI / UX Design",
-          "kind": "original",
-          "description": "Intuitive, visually appealing digital experiences designed around user needs, seamless interactions, and accessibility.",
-          "art": "interface",
-          "image": "assets/heroes/ux-ui-design.jpg",
-          "imageAlt": "Hand arranging floating app screens and interface cards",
-          "caption": "UI / UX Design / User-centered digital experiences",
-          "overviewHeading": "What is UI / UX Design",
-          "overview": "Crafting intuitive and visually appealing user experiences through expert UX/UI design is essential for ensuring seamless interactions and user satisfaction across digital platforms. Here’s how to achieve it:",
-          "benefitsHeading": "Our Work Process",
-          "benefits": [
-            {
-              "title": "User-Centered Design Approach",
-              "description": "Start by understanding the needs, goals, and behaviors of your target users. Conduct user research, user interviews, and usability testing to gain insights into user preferences, pain points, and expectations."
-            },
-            {
-              "title": "User Experience (UX) Design",
-              "description": "Focus on creating a positive and meaningful user experience by designing intuitive navigation, clear information architecture, and logical user flows. Streamline the user journey to minimize friction and make it easy for users to accomplish their tasks efficiently."
-            },
-            {
-              "title": "User Interface (UI) Design",
-              "description": "Design visually appealing interfaces that are consistent with your brand identity and provide a delightful user experience. Pay attention to typography, color palettes, iconography, and visual hierarchy to create a cohesive and engaging UI design."
-            },
-            {
-              "title": "Responsive Design",
-              "description": "Ensure that your designs are responsive and optimized for different devices and screen sizes. Adopt responsive design principles to provide a consistent and seamless experience across desktops, tablets, and smartphones."
-            },
-            {
-              "title": "Accessibility",
-              "description": "Make your digital platforms accessible to all users, including those with disabilities or impairments. Follow web accessibility standards and guidelines to ensure that your designs are inclusive and can be easily navigated and understood by everyone."
-            },
-            {
-              "title": "Usability Testing",
-              "description": "Conduct usability testing throughout the design process to validate your designs and identify any usability issues or areas for improvement. Gather feedback from real users and iterate on your designs based on their insights and recommendations."
-            }
-          ],
-          "cardImage": "assets/banners/ux-ui-design-01.jpg",
-          "cardImageAlt": "UI / UX Design website banner by Axis Inventive"
-        }
-      ],
-      "image": "assets/banners/ux-ui-design-01.jpg",
-      "imageAlt": "UI / UX Design website banner by Axis Inventive",
-      "imageCaption": "UI / UX DESIGN / DIGITAL EXPERIENCES",
-      "overviewHeading": "What is UI / UX Design",
-      "overview": "Crafting intuitive and visually appealing user experiences through expert UX/UI design is essential for ensuring seamless interactions and user satisfaction across digital platforms. Here’s how to achieve it:",
-      "processHeading": "Our Work Process",
-      "processDetails": [
-        {
-          "title": "User-Centered Design Approach",
-          "description": "Start by understanding the needs, goals, and behaviors of your target users. Conduct user research, user interviews, and usability testing to gain insights into user preferences, pain points, and expectations."
-        },
-        {
-          "title": "User Experience (UX) Design",
-          "description": "Focus on creating a positive and meaningful user experience by designing intuitive navigation, clear information architecture, and logical user flows. Streamline the user journey to minimize friction and make it easy for users to accomplish their tasks efficiently."
-        },
-        {
-          "title": "User Interface (UI) Design",
-          "description": "Design visually appealing interfaces that are consistent with your brand identity and provide a delightful user experience. Pay attention to typography, color palettes, iconography, and visual hierarchy to create a cohesive and engaging UI design."
-        },
-        {
-          "title": "Responsive Design",
-          "description": "Ensure that your designs are responsive and optimized for different devices and screen sizes. Adopt responsive design principles to provide a consistent and seamless experience across desktops, tablets, and smartphones."
-        },
-        {
-          "title": "Accessibility",
-          "description": "Make your digital platforms accessible to all users, including those with disabilities or impairments. Follow web accessibility standards and guidelines to ensure that your designs are inclusive and can be easily navigated and understood by everyone."
-        },
-        {
-          "title": "Usability Testing",
-          "description": "Conduct usability testing throughout the design process to validate your designs and identify any usability issues or areas for improvement. Gather feedback from real users and iterate on your designs based on their insights and recommendations."
-        }
-      ],
-      "heroImage": "assets/heroes/ux-ui-design.jpg"
     },
     {
       "anchor": "service-virtual-staging",

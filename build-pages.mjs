@@ -77,7 +77,7 @@ function serviceDetails(project) {
 }
 function caseSlide(slide, service, index, eager) {
   const lazy = eager && index === 0 ? 'decoding="async"' : 'loading="lazy" decoding="async"';
-  if (slide.video) return `<button type="button" class="case-video" data-youtube="${esc(slide.video)}" aria-label="Play ${esc(service.name)} video"><img src="https://i.ytimg.com/vi/${esc(slide.video)}/hqdefault.jpg" alt="" ${lazy}><span class="case-play" aria-hidden="true"></span></button>`;
+  if (slide.video) return `<button type="button" class="case-video" data-youtube="${esc(slide.video)}" aria-label="Play ${esc(slide.title || service.name)}"><img src="https://i.ytimg.com/vi/${esc(slide.video)}/hqdefault.jpg" alt="${esc(slide.title || '')}" ${lazy}><span class="case-play" aria-hidden="true"></span></button>`;
   if (slide.before) return `<div class="case-pair"><figure><img src="${esc(slide.before)}" alt="${esc(slide.alt)} before virtual staging" ${lazy}><span>Before</span></figure><figure><img src="${esc(slide.after)}" alt="${esc(slide.alt)} after virtual staging" ${lazy}><span>After</span></figure></div>`;
   return `<img src="${esc(slide.image)}" alt="${esc(slide.alt || service.name)}" ${lazy}>`;
 }
@@ -87,16 +87,21 @@ function caseCard(service, item, index) {
   const slides = item.slides.map((slide, i) => `<div class="case-slide" data-case-slide="${i}"${i ? ' hidden' : ''}>${caseSlide(slide, service, i, true)}</div>`).join('');
   const thumbs = many ? `<div class="case-thumbs" role="group" aria-label="${esc(item.title)} images">${item.slides.map((slide, i) => `<button type="button" data-case-thumb="${i}" aria-pressed="${i === 0}" aria-label="Show item ${i + 1} of ${item.slides.length}"><img src="${esc(caseThumb(slide))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : '';
   const count = many ? `<span class="case-count">${item.slides.length} ${item.slides[0].video ? 'videos' : item.slides[0].before ? 'rooms' : 'images'}</span>` : '';
-  return `<article class="case-card${index % 2 ? ' case-flip' : ''}" data-gallery-card data-category="${esc(service.slug)}" data-case><div class="case-media"><div class="case-stage">${slides}${count}</div>${thumbs}</div><div class="case-copy"><div class="case-meta"><span>${esc(service.name)}</span><span>${esc(item.client)}</span></div><h3>${esc(item.title)}</h3><p class="case-label">${esc(T.caseHelpedLabel)}</p><p>${esc(item.summary)}</p><ul>${item.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul><div class="case-actions">${item.link ? `<a class="button button-primary" href="${esc(item.link)}" target="_blank" rel="noopener">${esc(item.linkLabel)} <span aria-hidden="true">↗</span></a>` : ''}<a class="inline-arrow" href="${esc(inquiry(service))}">${esc(T.caseSimilarLabel)} <span aria-hidden="true">↗</span></a></div></div></article>`;
+  return `<article class="case-card${index % 2 ? ' case-flip' : ''}" data-gallery-card data-category="${esc(service.slug)}" data-case><div class="case-media"><div class="case-stage">${slides}${count}</div>${thumbs}</div><div class="case-copy"><div class="case-meta"><span>${esc(service.name)}</span><span>${esc(item.client)}</span></div><h3>${esc(item.title)}</h3><p class="case-label">${esc(T.caseHelpedLabel)}</p><p>${esc(item.summary)}</p><ul>${item.points.map(point => `<li>${esc(point)}</li>`).join('')}</ul>${item.link ? `<div class="case-actions"><a class="button button-primary" href="${esc(item.link)}" target="_blank" rel="noopener">Visit the website <span aria-hidden="true">↗</span></a></div>` : ''}</div></article>`;
 }
 function caseStudies(list) {
   let i = 0;
-  return `<div class="case-list" id="portfolio-work">${list.flatMap(service => (service.cases || []).map(item => caseCard(service, item, i++))).join('')}</div>`;
+  const groups = list.filter(service => service.cases?.length).map(service => {
+    const cards = service.cases.map(item => caseCard(service, item, i++)).join('');
+    const many = service.cases.length > 1;
+    return `<section class="service-case-group" data-service-group="${esc(service.slug)}" data-carousel aria-label="${esc(service.name)} projects"><div class="service-case-head"><div class="service-case-title"><h3>${esc(service.name)}</h3><span class="service-case-status" data-carousel-status aria-live="polite">01 / ${String(service.cases.length).padStart(2, '0')}</span></div>${many ? `<div class="service-case-arrows"><button type="button" class="filter-rail-arrow" data-carousel-prev aria-label="Previous ${esc(service.name)} project">←</button><button type="button" class="filter-rail-arrow" data-carousel-next aria-label="Next ${esc(service.name)} project">→</button></div>` : ''}</div><div class="service-case-track" data-carousel-track tabindex="0" aria-label="${esc(service.name)} slider">${cards}</div></section>`;
+  }).join('');
+  return `<div class="case-list case-list-grouped" id="portfolio-work">${groups}</div>`;
 }
 function serviceSlides(service, project) {
   const fromCases = (service.cases || []).flatMap(item => item.slides.map(slide => ({
     src: slide.video ? `https://i.ytimg.com/vi/${slide.video}/hqdefault.jpg` : slide.after || slide.image,
-    alt: slide.alt || item.title, title: item.title, client: item.client, link: item.link || '', linkLabel: item.linkLabel || '', video: slide.video || '', full: slide.image || '', before: slide.before || '', after: slide.after || '' })));
+    alt: slide.alt || slide.title || item.title, title: slide.title || item.title, client: item.client, link: item.link || '', linkLabel: item.linkLabel || '', video: slide.video || '', full: slide.image || '', before: slide.before || '', after: slide.after || '' })));
   const fallback = [service.heroImage, project.image, service.image, project.cardImage].filter(Boolean)
     .filter((src, i, all) => all.indexOf(src) === i).map(src => ({ src, alt: service.name, title: service.name, client: '', video: '', full: src, before: '', after: '' }));
   let slides = fromCases.length ? fromCases : fallback;
@@ -171,7 +176,19 @@ for (let index = 0; index < services.length; index++) {
   <section class="service-approach"><div class="wrap"><span class="page-kicker">${esc(T.processKicker)}</span><div class="service-process">${service.process.map((step, i) => `<div><span>0${i + 1}</span><h3>${esc(step.title || step)}</h3>${step.description ? `<p>${esc(step.description)}</p>` : ''}</div>`).join('')}</div></div></section>
   <section class="service-cta"><div class="wrap"><span class="page-kicker">${esc(T.ctaKicker)}</span><h2>${head(T.ctaHeading)}</h2><a class="button button-primary" href="${esc(inquiry(service))}">${esc(service.quoteLabel || T.ctaButton)} <span aria-hidden="true">↗</span></a></div></section>
   <nav class="service-pagination wrap" aria-label="More services"><a href="${pagePath(previous)}"><span>${esc(T.previousLabel)}</span><strong>${esc(previous.name)}</strong></a><a href="${pagePath(next)}"><span>${esc(T.nextLabel)}</span><strong>${esc(next.name)}</strong></a></nav>`;
-  const design = ['blueprint','immersive','product','cinema','engineering','panorama','growth','spatial','interface','transformation'][index % 10];
+  const designs = {
+    'architecture-visualization': 'blueprint',
+    'realtime-interactive': 'immersive',
+    '3d-web-configurators': 'product',
+    '3d-animations': 'cinema',
+    'web-software-development': 'engineering',
+    '360-virtual-tours': 'panorama',
+    'seo-digital-growth': 'growth',
+    'vr-development': 'spatial',
+    'ux-ui-design': 'interface',
+    'virtual-staging': 'transformation'
+  };
+  const design = designs[service.slug] || ['blueprint','immersive','product','cinema','engineering','panorama','growth','spatial','interface','transformation'][index % 10];
   const cover = service.image || projects[0]?.image || 'assets/banners/360-virtual-tours-01.jpg';
   const photo = `<figure class="unique-cover"><img src="${esc(cover)}" alt="${esc(service.imageAlt || projects[0]?.imageAlt || service.name)}" fetchpriority="high"><figcaption>${esc(service.tag)}</figcaption></figure>`;
   const title = `<div class="unique-title"><p class="unique-name">${esc(service.name)}</p><h1>${esc(service.headline)}</h1></div>`;
@@ -230,7 +247,7 @@ const aboutMain = `<section class="studio-about-hero"><div class="wrap">
 ['A culture of craft','Thoughtful refinement throughout the process, from the first concept to the final handoff.'],
 ['Client partnership','Clear communication, shared direction, and collaboration around the goals of your project.']
 ].map(([title,copy],i)=>`<article><span class="studio-principle-symbol" aria-hidden="true">${['◈','↗','⌘','↔','✳','↔'][i]}</span><div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}</div></div></section>
-<section class="studio-capabilities"><div class="wrap studio-split"><div class="studio-capabilities-intro"><h2>One studio.<br>Connected<br>by possibility.</h2><p>Explore the disciplines that bring our ideas to life.</p><img src="assets/about/realtime-courtyard-studio.svg" alt="A designer previews brick finishes on a real-time 3D courtyard model" width="1536" height="1024" loading="lazy"></div><nav class="studio-discipline-links" aria-label="Explore our ten disciplines">${services.map(service=>`<a href="${pagePath(service)}"><span>${esc(service.name)}</span><span aria-hidden="true">↗</span></a>`).join('')}</nav></div></section>
+<section class="studio-capabilities"><div class="wrap studio-split"><div class="studio-capabilities-intro"><h2>One studio.<br>Connected<br>by possibility.</h2><p>Explore the disciplines that bring our ideas to life.</p><img src="assets/about/realtime-courtyard-studio.svg" alt="A designer previews brick finishes on a real-time 3D courtyard model" width="1536" height="1024" loading="lazy"></div><nav class="studio-discipline-links" aria-label="Explore our disciplines">${services.map(service=>`<a href="${pagePath(service)}"><span>${esc(service.name)}</span><span aria-hidden="true">↗</span></a>`).join('')}</nav></div></section>
 `;
 await writeFile(new URL('about.html', root), page('About Us', 'Meet Axis Inventive, the visualization, spatial computing and digital engineering studio based in Karachi.', aboutMain));
 const contactSection = home.match(/<section class="contact section-pad" id="contact">[\s\S]*?<\/section>/)[0]
@@ -244,4 +261,4 @@ const contactMain = `<section class="connect-hero has-hero-media"><div class="he
 await writeFile(new URL('contact.html', root), page('Contact Us', 'Start a project with Axis Inventive. Contact the Karachi studio by email, WhatsApp, or project inquiry.', contactMain));
 
 await writeFile(new URL('public-pages.json', root), JSON.stringify(published, null, 2));
-console.log(`Created ${published.length - 1} pages: 10 service portfolios, About Us, Contact Us, services directory, portfolio, privacy policy and terms.`);
+console.log(`Created ${published.length - 1} pages: ${services.length} service portfolios, About Us, Contact Us, services directory, portfolio, privacy policy and terms.`);

@@ -19,7 +19,7 @@ export const PAGE_TEXT = [
     ['portfolioHeading', 'Top heading', 'Our creative\n_works._', 'heading'],
     ['portfolioIntro', 'Intro under the heading', 'Spaces, experiences, and digital ideas.\nExplore the work through a different lens.', 'text'],
     ['portfolioExploreLabel', 'Scroll link', 'Explore the collection', 'short'],
-    ['portfolioHeroImages', 'Background photos (one path per line)', 'assets/heroes/portfolio-team-brainstorm.jpg\nassets/portfolio/admin-building-exterior.jpg\nassets/portfolio/3d-animation-healthcare.jpg\nassets/heroes/ux-ui-design.jpg', 'images'],
+    ['portfolioHeroImages', 'Background photos (one path per line)', 'assets/heroes/portfolio-team-brainstorm.jpg\nassets/portfolio/admin-building-exterior.jpg\nassets/portfolio/3d-animation-healthcare.jpg', 'images'],
     ['collectionKicker', 'Collection label', 'THE COLLECTION', 'short'],
     ['collectionText', 'Collection text', 'Choose your perspective.', 'short'],
     ['caseKicker', 'Case studies label', 'CASE STUDIES', 'short'],

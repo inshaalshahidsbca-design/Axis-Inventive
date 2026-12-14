@@ -58,7 +58,7 @@ test('form endpoints limit repeated requests', async t => {
 test('all generated service and portfolio pages are served while their source data stays private', async t => {
   const app = await start(t);
   const pages = JSON.parse(await readFile(new URL('../public-pages.json', import.meta.url), 'utf8'));
-  assert.equal(pages.filter(page => page.startsWith('service-')).length, 10);
+  assert.equal(pages.filter(page => page.startsWith('service-')).length, 9);
   for (const page of pages) {
     const response = await fetch(app.base + '/' + page);
     assert.equal(response.status, 200, page);

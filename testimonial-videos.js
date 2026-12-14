@@ -8,22 +8,37 @@ if (testimonialTrack) {
   fetch('testimonials.json', { cache: 'no-cache' }).then(response => response.ok ? response.json() : []).then(render).catch(() => {});
 }
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-// Silent looping preview: no controls, clickable. Reduced-motion visitors see a still frame.
+let activePreviewVideo = null;
+function pauseOtherVideos(current) {
+  testimonialTrack.querySelectorAll('video').forEach(other => {
+    if (other === current) return;
+    other.pause();
+    other.classList.remove('is-playing');
+    if (!other.classList.contains('is-preview')) {
+      other.classList.add('is-preview');
+      other.muted = true; other.loop = true; other.controls = false;
+      other.tabIndex = 0; other.setAttribute('role', 'button');
+    }
+  });
+}
+// Silent looping preview: no controls, clickable. Only one video plays at a time.
 function makePreview(video) {
   video.classList.add('is-preview');
   video.muted = true; video.loop = true; video.controls = false;
   video.tabIndex = 0; video.setAttribute('role', 'button');
   video.setAttribute('aria-label', video.getAttribute('aria-label') + ' (play with sound)');
+  video.addEventListener('play', () => {
+    video.classList.add('is-playing');
+    pauseOtherVideos(video);
+  });
+  video.addEventListener('pause', () => { video.classList.remove('is-playing'); });
+  video.addEventListener('ended', () => { video.classList.remove('is-playing'); });
   const activate = () => {
     if (!video.classList.contains('is-preview')) return;
-    // Any other reel playing with sound goes back to its silent preview.
-    testimonialTrack.querySelectorAll('video:not(.is-preview)').forEach(other => {
-      other.classList.add('is-preview'); other.muted = true; other.loop = true; other.controls = false;
-      other.tabIndex = 0; other.setAttribute('role', 'button');
-      if (reducedMotion.matches) other.pause(); else other.play().catch(() => {});
-    });
+    pauseOtherVideos(video);
+    activePreviewVideo = null;
     video.classList.remove('is-preview');
-    video.loop = false; video.muted = false; video.controls = true;
+    video.loop = true; video.muted = false; video.controls = true;
     video.removeAttribute('role'); video.removeAttribute('tabindex');
     video.play().catch(() => {});
   };
@@ -56,13 +71,35 @@ function render(testimonialVideos) {
     testimonialTrack.replaceChildren(...cards);
     document.getElementById('testimonial-controls').hidden = cards.length < 2;
     testimonialTrack.dispatchEvent(new Event('carousel:update'));
-    // Previews only run while the reels are on screen.
+    // Only one silent preview plays at a time while on screen.
     if ('IntersectionObserver' in window) {
-      const previewObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-        const video = entry.target;
-        if (!video.classList.contains('is-preview') || reducedMotion.matches) return;
-        if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
-      }), { threshold: 0.25 });
+      const visible = new Set();
+      const syncPreview = () => {
+        if (reducedMotion.matches) return;
+        const activeSound = testimonialTrack.querySelector('video:not(.is-preview)');
+        if (activeSound) return;
+        if (activePreviewVideo && visible.has(activePreviewVideo) && activePreviewVideo.classList.contains('is-preview')) return;
+        const next = [...testimonialTrack.querySelectorAll('video.is-preview')].find(video => visible.has(video));
+        if (next) {
+          activePreviewVideo = next;
+          pauseOtherVideos(next);
+          next.play().catch(() => {});
+        } else if (activePreviewVideo) {
+          activePreviewVideo.pause();
+          activePreviewVideo = null;
+        }
+      };
+      const previewObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else {
+            visible.delete(entry.target);
+            if (entry.target.classList.contains('is-preview')) entry.target.pause();
+            if (entry.target === activePreviewVideo) activePreviewVideo = null;
+          }
+        });
+        syncPreview();
+      }, { threshold: 0.25 });
       testimonialTrack.querySelectorAll('video').forEach(video => previewObserver.observe(video));
     }
   }
