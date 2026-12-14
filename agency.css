@@ -79,22 +79,17 @@ body :is(h1,h2) {
 .home-page .services-grid .service-card h3 { font-size: clamp(23px,2.2vw,30px); line-height: 1.2; letter-spacing: -.03em; }
 .home-page .services-grid .service-card p { line-height: 1.8; }
 
-.home-page .service-card:hover { background: #ffffff; }
 .home-page .service-card > p { border-bottom: 1px solid var(--surface-line); padding-bottom: 16px; margin-bottom: 16px; }
 .home-page .service-page-link.button.button-primary,
-.home-page .service-card:hover .service-page-link.button.button-primary,
-.home-page .service-page-link.button.button-primary:hover { margin-top: auto; padding: 8px 14px; font-size: 13px; border: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: #0d121c !important; color: #ffffff !important; transition: none !important; text-decoration: none !important; }
+.home-page .service-card:hover .service-page-link.button.button-primary { margin-top: auto; padding: 8px 14px; font-size: 13px; border: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: #0d121c !important; color: #ffffff !important; transition: none !important; text-decoration: none !important; }
+.home-page .service-page-link.button.button-primary:hover { background: #ffffff !important; color: #0d121c !important; }
 .button, .button:hover, .button-primary, .button-primary:hover { text-decoration: none !important; }
-html[data-theme="dark"] .home-page .service-card:hover { background: #ffffff; }
-.home-page .service-card > p { border-bottom: 1px solid var(--surface-line); padding-bottom: 16px; margin-bottom: 16px; }
-.home-page .service-page-link.button.button-primary,
+html[data-theme="dark"] .home-page .service-page-link.button.button-primary,
 html[data-theme="dark"] .home-page .service-card:hover .service-page-link.button.button-primary,
+html.dark .home-page .service-page-link.button.button-primary,
+html.dark .home-page .service-card:hover .service-page-link.button.button-primary { background: #ffffff !important; color: #0d121c !important; }
 html[data-theme="dark"] .home-page .service-page-link.button.button-primary:hover,
-html.dark .home-page .service-card:hover { background: #ffffff; }
-.home-page .service-card > p { border-bottom: 1px solid var(--surface-line); padding-bottom: 16px; margin-bottom: 16px; }
-.home-page .service-page-link.button.button-primary,
-html.dark .home-page .service-card:hover .service-page-link.button.button-primary,
-html.dark .home-page .service-page-link.button.button-primary:hover { background: #ffffff !important; color: #0d121c !important; }
+html.dark .home-page .service-page-link.button.button-primary:hover { background: #0d121c !important; color: #ffffff !important; }
 
 .home-page .contact h2 { font-size: clamp(46px,6.5vw,88px); line-height: 1.08; letter-spacing: -.05em; margin-top: 38px; }
 .home-page .contact-grid { margin-top: 54px; padding-top: 42px; }
