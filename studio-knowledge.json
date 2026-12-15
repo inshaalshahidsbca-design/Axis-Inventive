@@ -1,57 +1,93 @@
 {
   "studio": "Axis Inventive",
+  "tagline": "Creative 3D visualization, interactive real-time experiences, VR, and bespoke web & digital growth studio.",
+  "location": "Karachi, Pakistan (serving clients globally)",
   "services": [
     {
       "name": "Architecture Visualization",
       "description": "Hyper-photorealistic 3D interior & exterior renders, lighting studies, and CGI imagery for architects and luxury developers.",
+      "deliverables": ["4K/8K interior & exterior stills", "Lighting & mood studies", "Aerial & masterplan CGI", "Print & marketing-ready assets"],
+      "ideal_for": "Architects, real estate developers, interior designers",
       "page": "/service-architecture-visualization.html"
     },
     {
       "name": "Realtime Interactive Solutions",
       "description": "High-performance realtime 3D walkthroughs and interactive architectural simulations powered by Unreal Engine 5.",
+      "deliverables": ["Interactive UE5 walkthroughs", "Real-time lighting & material switching", "Pixel-streaming or desktop builds"],
+      "ideal_for": "Property sales centers, urban planners, experiential marketing",
       "page": "/service-realtime-interactive.html"
     },
     {
       "name": "3D Web Configurators",
       "description": "Zero-install WebGL & Three.js real-time product customizers enabling buyers to customize materials, colors, and features instantly.",
+      "deliverables": ["Browser-based Three.js/WebGL configurator", "Material, color & part switching", "E-commerce & quote integration"],
+      "ideal_for": "Product brands, furniture, automotive, luxury retail",
       "page": "/service-3d-web-configurators.html"
     },
     {
       "name": "3D Animations",
       "description": "Cinematic camera choreography, promotional commercial animations, architectural fly-throughs, and exploded mechanical views.",
+      "deliverables": ["Architectural fly-throughs", "Product launch & commercial films", "Exploded mechanical/technical animations"],
+      "ideal_for": "Marketing teams, developers, hardware & product brands",
       "page": "/service-3d-animations.html"
     },
     {
       "name": "Web & Software Development",
       "description": "Bespoke high-performance web platforms, enterprise software, interactive web portals, and custom API integrations.",
+      "deliverables": ["Custom websites & web apps", "Client portals & dashboards", "API integrations & automation"],
+      "ideal_for": "Startups, enterprises, agencies needing custom platforms",
       "page": "/service-web-software-development.html"
     },
     {
       "name": "360 Virtual Tours",
       "description": "Interactive spherical panoramas and seamless navigational hotspots for luxury properties, galleries, and resorts.",
+      "deliverables": ["360° interactive panoramas", "Custom UI hotspots & floorplans", "Web & mobile-ready tour embeds"],
+      "ideal_for": "Real estate, hospitality, resorts, galleries",
       "page": "/service-360-virtual-tours.html"
     },
     {
       "name": "SEO & Digital Growth",
       "description": "Data-driven technical SEO, search engine visibility, schema architecture, and conversion rate optimization.",
+      "deliverables": ["Technical SEO & Core Web Vitals", "Schema & search architecture", "Conversion rate optimization"],
+      "ideal_for": "Businesses looking to grow organic traffic and leads",
       "page": "/service-seo-digital-growth.html"
     },
     {
       "name": "VR Development",
       "description": "Next-generation spatial computing and fully immersive virtual reality applications built for Apple Vision Pro & Meta Quest.",
+      "deliverables": ["Apple Vision Pro & Meta Quest apps", "Immersive architectural & training simulations", "Multi-user VR experiences"],
+      "ideal_for": "Enterprise training, luxury real estate, spatial computing",
       "page": "/service-vr-development.html"
     },
     {
       "name": "Virtual Staging",
       "description": "Digitally furnishing and restyling empty or outdated spaces with contemporary designer furniture and decor to accelerate sales.",
+      "deliverables": ["Photorealistic furnished room renders", "Style & decor variations", "Before/after listing assets"],
+      "ideal_for": "Real estate agents, property developers, interior stylists",
       "page": "/service-virtual-staging.html"
     }
+  ],
+  "process": [
+    "1. Discovery & Brief: Gather project goals, reference files/drawings, scope, and timeline.",
+    "2. Concept & Lookdev: Align on camera angles, lighting, materials, or UX wireframes.",
+    "3. Production & Review: Iterative milestones with client feedback rounds.",
+    "4. Delivery & Integration: Final high-res renders, interactive builds, or live deployment."
+  ],
+  "questionnaire_fields": [
+    "Contact details (email and phone)",
+    "Selected services",
+    "Project scope & deliverables (e.g., number of renders, rooms, product SKUs, or pages)",
+    "Existing assets (CAD/Revit/3D models, floorplans, brand guidelines, or starting from scratch)",
+    "Target timeline or launch date",
+    "Estimated budget range (optional, helps tailor the proposal)"
   ],
   "contact": {
     "email": "info@axisinventive.com",
     "whatsapp": "https://wa.me/923718064140",
-    "address": "Office # 3, Ground Floor Plot 1, 1-P Shahra-e-Faisal, PECHS Extension Block 6 P.E.C.H.S., Karachi, 74500"
+    "address": "Office # 3, Ground Floor Plot 1, 1-P Shahra-e-Faisal, PECHS Extension Block 6 P.E.C.H.S., Karachi, 74500",
+    "contact_page": "/contact.html",
+    "services_page": "/services.html",
+    "portfolio_page": "/portfolio.html"
   },
-  "pricing": "A tailored quote requires a project brief and confirmation from the studio. No fixed prices or timelines are provided.",
-  "portfolio_page": "/portfolio.html"
+  "pricing": "A tailored quote requires a project brief and confirmation from the studio. No fixed prices or timelines are provided."
 }
