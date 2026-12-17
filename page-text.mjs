@@ -9,7 +9,7 @@ export const PAGE_TEXT = [
     ['servicesJumpLabel', 'Scroll link', 'Find your starting point', 'short'],
     ['servicesListHeading', 'List heading', 'Different disciplines.\nConnected thinking.', 'heading'],
     ['servicesListIntro', 'List intro', 'Explore each discipline, look through the work, and find the right starting point for your idea.', 'text'],
-    ['servicesCardLink', 'Link on each service card', 'Explore service & portfolio', 'short'],
+    ['servicesCardLink', 'Link on each service card', 'See details', 'short'],
     ['servicesCtaHeading', 'Bottom heading', "Big idea?\nLet's build it together.", 'heading'],
     ['servicesCtaText', 'Bottom text', "Tell us what you have in mind. We'll help connect the right capabilities to your project.", 'text'],
     ['servicesCtaButton', 'Bottom button', 'Discuss your project', 'short']

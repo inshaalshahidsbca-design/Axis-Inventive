@@ -885,6 +885,10 @@ html:not(.c1):not(.c2) body :is(.portfolio-card-body h3, .discipline-copy h2) { 
 html:not(.c1):not(.c2) body .discipline-copy h2 a { color:inherit; text-decoration:none; }
 html:not(.c1):not(.c2) body :is(.portfolio-card-body, .discipline-copy) > p { order:2; margin:0; }
 html:not(.c1):not(.c2) body .discipline-copy ul { display:none; }
+html:not(.c1):not(.c2) body .discipline-copy .service-card-action {
+  order:3; display:flex; align-items:center; width:100%; margin-top:auto; padding-top:16px;
+  border-top:1px solid var(--surface-line);
+}
 /* Link row */
 html:not(.c1):not(.c2) body :is(.portfolio-card .portfolio-open, .discipline-row .discipline-explore) {
   order:3; display:flex; justify-content:space-between; align-items:center; width:100%; margin:auto 0 0; padding:22px 0 0; min-height:0; height:auto;
@@ -2089,9 +2093,8 @@ html body.home-page :is(#services, #testimonials) .carousel-controls button {
   html body .contact-workspace .contact-direct > :not(.contact-heading) { order:3; justify-self:start; }
 }
 
-/* Desktop navbar: hide "Contact Us" and mobile-only footer links (keep them in the mobile hamburger menu) */
+/* Desktop navbar: keep mobile-only footer links in the hamburger menu */
 @media (min-width:901px) {
-  html body:not(#_) .site-header .site-nav > a[href$="contact.html"],
   html body:not(#_) .site-header .site-nav > a.nav-mobile-only { display:none; }
 }
 /* Mobile: remove footer navigation links (moved into the hamburger menu) */
@@ -2260,9 +2263,9 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
 html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary span { font-size: 10px !important; }
 html body.home-page:not(#a):not(#b):not(#c) #services .carousel-controls button { width: 34px !important; height: 34px !important; font-size: 14px !important; }
 
-/* Homepage service-card action: keep the link as a compact button instead of stretching
-   the full card width or inheriting the generic blue button hover. */
-html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary {
+/* Keep service-card actions compact and consistent on the homepage and directory. */
+html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary {
+  order: 3;
   width: fit-content !important;
   min-width: 118px;
   min-height: 38px !important;
@@ -2271,6 +2274,7 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
   align-self: flex-start;
   justify-content: space-between !important;
   gap: 12px !important;
+  font-weight: 600 !important;
   border: 0 !important;
   border-radius: 999px !important;
   font-size: 11px !important;
@@ -2283,7 +2287,7 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
   transform: none;
 }
 
-html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary span {
+html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary span {
   color: inherit !important;
   -webkit-text-fill-color: inherit !important;
   font-size: 14px !important;
@@ -2293,7 +2297,7 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
   user-select: none;
 }
 
-html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary:focus-visible {
+html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary:focus-visible {
   background: #0d121c !important;
   border-color: #0d121c !important;
   color: #fff !important;
@@ -2303,7 +2307,7 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
 }
 
 @media (hover:hover) {
-  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary:hover {
+  html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary:hover {
     background: #0d121c !important;
     border-color: #0d121c !important;
     color: #fff !important;
@@ -2314,19 +2318,19 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
 }
 
 @media (hover:none), (pointer:coarse), (max-width:760px) {
-  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary,
-  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary span {
+  html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary,
+  html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary span {
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
   }
 
-  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary {
+  html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary {
     -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
   }
 
-  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary:active {
+  html body:not(#a):not(#b):not(#c) :is(.home-page .service-card, .discipline-row) .service-page-link.button.button-primary:active {
     background: #0d121c !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
