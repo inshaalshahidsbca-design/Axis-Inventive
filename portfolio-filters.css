@@ -8,9 +8,26 @@
 html body .filter-rail-arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--surface-line); background: var(--surface-card); color: var(--surface-text) !important; font-size: 18px; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .2s; }
 html body .filter-rail-arrow:disabled { opacity: .35; cursor: default; }
 @media (hover: hover) {
-  html body .filter-rail-arrow:not(:disabled):hover { background: #175cd3 !important; border-color: #175cd3 !important; color: #fff !important; transform: translateY(-2px); }
+  html body:not(#a):not(#b):not(#c) .filter-rail-arrow:not(:disabled):hover,
+  html body:not(#a):not(#b):not(#c) .filter-rail-arrow:not(:disabled):focus-visible {
+    background: #175cd3 !important;
+    border-color: #175cd3 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    text-shadow: none;
+    transform: translateY(-2px);
+  }
 }
 html body .filter-rail-arrow:focus-visible { outline: 2px solid #175cd3; outline-offset: 3px; }
+
+@media (hover: none), (pointer: coarse), (max-width: 760px) {
+  html body:not(#a):not(#b):not(#c) .filter-rail-arrow:not(:disabled):active {
+    background: #175cd3 !important;
+    border-color: #175cd3 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+}
 
 /* One scrolling row instead of a wrapped box. */
 html body .all-portfolio .portfolio-filter-buttons,

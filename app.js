@@ -212,17 +212,6 @@ let nelonWelcome;
 let nelonQuestionPage;
 let nelonIntakeEmail;
 let nelonIntakeDone = false;
-const NELON_SERVICES = [
-  'Architecture Visualization',
-  'Realtime Interactive Solutions',
-  '3D Web Configurators',
-  '3D Animations',
-  'Web & Software Development',
-  '360 Virtual Tours',
-  'SEO & Digital Growth',
-  'VR Development',
-  'Virtual Staging'
-];
 if (assistantDialog) {
   nelonQuestionPage = document.createElement('form');
   nelonQuestionPage.className = 'nelon-question-page';
@@ -256,7 +245,7 @@ if (assistantDialog) {
 
   const qIntro = document.createElement('p');
   qIntro.className = 'nelon-question-intro';
-  qIntro.textContent = 'Share your email, phone number, and the services you need, then Nelon AI will open with your details.';
+  qIntro.textContent = 'Share your email and phone number, then Nelon AI will open with your details.';
 
   const emailLabel = document.createElement('label');
   emailLabel.textContent = 'Email address';
@@ -278,32 +267,6 @@ if (assistantDialog) {
   phoneInput.placeholder = '+92 300 0000000';
   phoneLabel.append(phoneInput);
 
-  const servicesWrap = document.createElement('div');
-  servicesWrap.className = 'chat-intake-services-group';
-  const servicesLabel = document.createElement('span');
-  servicesLabel.className = 'chat-intake-label';
-  servicesLabel.textContent = 'Services needed';
-  const servicesGrid = document.createElement('div');
-  servicesGrid.className = 'chat-intake-services';
-  servicesGrid.setAttribute('role', 'group');
-  servicesGrid.setAttribute('aria-label', 'Services needed');
-  const selectedServices = new Set();
-  for (const serviceName of NELON_SERVICES) {
-    const pill = document.createElement('button');
-    pill.type = 'button';
-    pill.className = 'chat-service-pill';
-    pill.setAttribute('aria-pressed', 'false');
-    pill.textContent = serviceName;
-    pill.addEventListener('click', () => {
-      const next = pill.getAttribute('aria-pressed') !== 'true';
-      pill.setAttribute('aria-pressed', String(next));
-      if (next) selectedServices.add(serviceName);
-      else selectedServices.delete(serviceName);
-    });
-    servicesGrid.append(pill);
-  }
-  servicesWrap.append(servicesLabel, servicesGrid);
-
   const intakeError = document.createElement('p');
   intakeError.className = 'chat-intake-error';
   intakeError.setAttribute('role', 'status');
@@ -313,7 +276,7 @@ if (assistantDialog) {
   submitBtn.className = 'chat-intake-submit';
   submitBtn.textContent = 'Open Nelon AI ↗';
 
-  nelonQuestionPage.append(qTop, qIntro, emailLabel, phoneLabel, servicesWrap, intakeError, submitBtn);
+  nelonQuestionPage.append(qTop, qIntro, emailLabel, phoneLabel, intakeError, submitBtn);
   nelonQuestionPage.addEventListener('submit', event => {
     event.preventDefault();
     const email = nelonIntakeEmail.value.trim();
@@ -328,16 +291,11 @@ if (assistantDialog) {
       phoneInput.focus();
       return;
     }
-    if (!selectedServices.size) {
-      intakeError.textContent = 'Please choose at least one service.';
-      return;
-    }
     intakeError.textContent = '';
     nelonIntakeDone = true;
     nelonQuestionPage.classList.add('is-hidden');
     setTimeout(() => { nelonQuestionPage.classList.add('is-gone'); assistantDialog.scrollTop = 0; }, 320);
-    const servicesList = [...selectedServices].join(', ');
-    sendAssistantMessage(`Email: ${email}\nPhone: ${phone}\nServices needed: ${servicesList}`);
+    sendAssistantMessage(`Email: ${email}\nPhone: ${phone}`);
   });
   assistantDialog.append(nelonQuestionPage);
 
@@ -483,7 +441,8 @@ async function sendAssistantMessage(text) {
   const content = text.trim();
   if (!content || assistantBusy) return;
   assistantBusy = true;
-  assistantForm.querySelector('button').disabled = true;
+  const submitBtn = assistantForm.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
   document.querySelectorAll('[data-prompt]').forEach(button => { button.disabled = true; });
   chatBubble(content, 'user');
   assistantInput.value = '';
@@ -506,7 +465,8 @@ async function sendAssistantMessage(text) {
   } finally {
     typing.remove();
     assistantBusy = false;
-    assistantForm.querySelector('button').disabled = false;
+    const submitBtn = assistantForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = false;
     document.querySelectorAll('[data-prompt]').forEach(button => { button.disabled = false; });
     if (assistantDialog.open) assistantInput.focus();
   }

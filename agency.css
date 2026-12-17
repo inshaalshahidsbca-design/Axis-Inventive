@@ -2237,3 +2237,99 @@ body .booking-dialog .button {
     align-self: flex-start;
   }
 }
+
+html[data-theme="light"] body:not(#a):not(#b):not(#c) #assistant-dialog #assistant-messages .chat-user, html[data-theme="light"] body:not(#a):not(#b):not(#c) #assistant-dialog #assistant-messages .chat-user * { background: #0b0b0e !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #assistant-dialog #assistant-form button.assistant-voice-btn:hover,
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #assistant-dialog #assistant-form button.assistant-voice-btn:hover { background: transparent !important; border-color: transparent !important; color: #9aafa8 !important; box-shadow: none !important; transform: none !important; opacity: 1 !important; filter: none !important; outline: none !important; }
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #assistant-dialog #assistant-form button.assistant-voice-btn:hover *,
+html[data-theme="light"] body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #assistant-dialog #assistant-form button.assistant-voice-btn:hover * { color: #9aafa8 !important; -webkit-text-fill-color: #9aafa8 !important; }
+
+html body:not(#a):not(#b):not(#c) .service-card p { max-width: 24ch !important; line-height: 1.6 !important; min-height: 4.8em !important; }
+
+html[data-theme="light"] body:not(#a):not(#b):not(#c) #services .carousel-controls button { background: #fff !important; color: #000 !important; -webkit-text-fill-color: #000 !important; border: 1px solid #000 !important; }
+
+html[data-theme="light"] body:not(#a):not(#b):not(#c) .service-card .service-page-link span { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+@media (max-width: 640px) {
+  html, body { overflow-x: hidden; }
+  html body:not(#a):not(#b):not(#c) .service-card p { max-width: 100% !important; min-height: auto !important; }
+  #assistant-dialog { width: calc(100vw - 24px) !important; max-width: 100% !important; }
+}
+html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary { width: 100% !important; justify-content: center !important; padding: 8px 14px !important; min-height: 0 !important; line-height: 1.1 !important; font-size: 11px !important; gap: 4px !important; }
+html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary span { font-size: 10px !important; }
+html body.home-page:not(#a):not(#b):not(#c) #services .carousel-controls button { width: 34px !important; height: 34px !important; font-size: 14px !important; }
+
+/* Homepage service-card action: keep the link as a compact button instead of stretching
+   the full card width or inheriting the generic blue button hover. */
+html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary {
+  width: fit-content !important;
+  min-width: 118px;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 9px 16px !important;
+  align-self: flex-start;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  background: #fff !important;
+  color: #0d121c !important;
+  -webkit-text-fill-color: #0d121c !important;
+  box-shadow: none;
+  transform: none;
+}
+
+html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary span {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+  font-size: 14px !important;
+  line-height: 1;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary:focus-visible {
+  background: #0d121c !important;
+  border-color: #0d121c !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .24) !important;
+  transform: translateY(-2px);
+}
+
+@media (hover:hover) {
+  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary:hover {
+    background: #0d121c !important;
+    border-color: #0d121c !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .24) !important;
+    transform: translateY(-2px);
+  }
+}
+
+@media (hover:none), (pointer:coarse), (max-width:760px) {
+  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary,
+  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary span {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary {
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.button.button-primary:active {
+    background: #0d121c !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    transform: none;
+  }
+}

@@ -147,7 +147,11 @@ export async function createApp(options = {}) {
         if (activeChats >= 4 || !allow('global-chat', 100, 60 * 60 * 1000)) throw fail(429, 'The assistant is busy. Please try again shortly or contact our team.');
         activeChats++;
         try {
-          const payload = JSON.stringify({ systemInstruction: { parts: [{ text: instructions }] }, contents: messages.map(message => ({ role: message.role === 'assistant' ? 'model' : 'user', parts: [{ text: message.content }] })), generationConfig: { maxOutputTokens: 1024 } });
+          const contents = messages.map(message => ({ role: message.role === 'assistant' ? 'model' : 'user', parts: [{ text: message.content }] }));
+          if (body.audio && typeof body.audio.data === 'string' && typeof body.audio.mimeType === 'string' && body.audio.data.length < 4_000_000) {
+            contents[contents.length - 1].parts.push({ inlineData: { mimeType: body.audio.mimeType.split(';')[0], data: body.audio.data } });
+          }
+          const payload = JSON.stringify({ systemInstruction: { parts: [{ text: instructions }] }, contents, generationConfig: { maxOutputTokens: 1024 } });
           const deadline = Date.now() + 45000;
           let upstream;
           for (const name of [model, ...fallbackModels]) {
