@@ -2276,9 +2276,9 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
   font-size: 11px !important;
   line-height: 1.2 !important;
   white-space: nowrap;
-  background: #fff !important;
-  color: #0d121c !important;
-  -webkit-text-fill-color: #0d121c !important;
+  background: var(--surface-text) !important;
+  color: var(--surface) !important;
+  -webkit-text-fill-color: var(--surface) !important;
   box-shadow: none;
   transform: none;
 }
@@ -2332,4 +2332,11 @@ html body.home-page:not(#a):not(#b):not(#c) .service-card .service-page-link.but
     -webkit-text-fill-color: #fff !important;
     transform: none;
   }
+}
+
+html body .site-header .nav-cta:not(:hover):not(:active):not([aria-pressed="true"]):not([aria-current="page"]) {
+  background: var(--surface-text) !important;
+  border-color: var(--surface-text) !important;
+  color: var(--surface) !important;
+  -webkit-text-fill-color: var(--surface) !important;
 }
